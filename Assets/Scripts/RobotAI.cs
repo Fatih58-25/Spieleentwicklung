@@ -64,7 +64,7 @@ public class RobotAI : MonoBehaviour
                 agent.isStopped = true;
                 FaceTarget(player.position);
 
-                if (distanceToPlayer <= detectionRange)
+                if (distanceToPlayer <= detectionRange * (PlayerFaehigkeiten.Schleicht ? 0.4f : 1f))
                 {
                     currentState = State.Approach;
                 }

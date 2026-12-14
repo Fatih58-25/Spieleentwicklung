@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class WeltLader : MonoBehaviour
 {
     const string Startszene = "TEST SCENE";
-    static readonly string[] Weitere = { "Samo", "Stadt", "Forest", "Wueste", "DemoScene" };
+    static readonly string[] Weitere = { "Samo", "Slum", "Labyrinth", "DemoScene" };
 
     bool laedt = true;
     float fortschritt;

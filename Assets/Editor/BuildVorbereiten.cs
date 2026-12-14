@@ -10,9 +10,8 @@ public static class BuildVorbereiten
     {
         "Assets/Scenes/TEST SCENE.unity",
         "Assets/Scenes/Samo.unity",
-        "Assets/Scenes/Stadt.unity",
-        "Assets/Scenes/Forest.unity",
-        "Assets/Scenes/Wueste.unity",
+        "Assets/Scenes/Slum.unity",
+        "Assets/Scenes/Labyrinth.unity",
         "Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene.unity"
     };
 

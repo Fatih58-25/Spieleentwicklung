@@ -294,7 +294,7 @@ public class MaschinenPatrouille : MonoBehaviour
             var c = sammel[i];
             if (c == null || Eigenes(c)) continue;
             if (c.bounds.max.y < transform.position.y + stufenHoehe + 0.3f) continue;
-            Vector3 nahe = c.ClosestPoint(mitte);
+            Vector3 nahe = c is MeshCollider netz && !netz.convex ? c.bounds.ClosestPoint(mitte) : c.ClosestPoint(mitte);
             Vector3 d = mitte - nahe;
             if (d.sqrMagnitude < 0.0001f) d = mitte - c.bounds.center;
             d.y = 0f;
@@ -404,11 +404,20 @@ public class MaschinenPatrouille : MonoBehaviour
         if (animatorHatParameter) animator.SetFloat(animatorParameter, tempoAktuell);
     }
 
+    [HideInInspector] public bool pausiert;
+
     public void Schritt(float dt)
     {
         Vorbereiten();
         uhr += dt;
         bool nav = NavMeshAktiv();
+        if (pausiert)
+        {
+            tempoAktuell = 0f;
+            if (nav) agent.isStopped = true;
+            AnimatorSetzen();
+            return;
+        }
         if (!nav && !fliegend && Befreien(dt))
         {
             AnimatorSetzen();

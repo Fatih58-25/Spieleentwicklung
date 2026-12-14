@@ -87,6 +87,12 @@ public class Inventar : MonoBehaviour
     GUIStyle briefTextStil;
     GUIStyle hinweisEcke;
 
+    public static void Neu()
+    {
+        if (instanz != null) Destroy(instanz.gameObject);
+        instanz = null;
+    }
+
     public static bool Hat(string id)
     {
         return instanz != null && instanz.Suche(id) != null;
@@ -162,7 +168,7 @@ public class Inventar : MonoBehaviour
     {
         var k = Keyboard.current;
         if (k == null) return;
-        if (k.iKey.wasPressedThisFrame)
+        if (Tasten.Gedrueckt(Tasten.Aktion.Inventar))
         {
             if (offen) Schliessen();
             else if (!InteraktionsZone.GlobalGesperrt) Oeffnen();

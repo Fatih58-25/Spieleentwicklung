@@ -12,14 +12,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Samo.unity
     guid: 03a12130067c99e4ba1718e7a9ebf378
   - enabled: 1
-    path: Assets/Scenes/Stadt.unity
-    guid: f1639763afaa06c45b2ea652e25e2906
+    path: Assets/Scenes/Slum.unity
+    guid: d69d1f59ad8f64b4b91e7916dd47a7bb
   - enabled: 1
-    path: Assets/Scenes/Forest.unity
-    guid: 24e188bd3315d714db6c3befe1c78cee
-  - enabled: 1
-    path: Assets/Scenes/Wueste.unity
-    guid: 270676c4301683b43bd340c85547f9d9
+    path: Assets/Scenes/Labyrinth.unity
+    guid: ddd63480baac3a0449c0fad5bb615ce7
   - enabled: 1
     path: Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene.unity
     guid: 6d3319254791ae841bbd846289ce2358

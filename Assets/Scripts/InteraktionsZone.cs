@@ -95,7 +95,7 @@ public abstract class InteraktionsZone : MonoBehaviour
         if (!imBereich) return;
         if (!KannInteragieren()) return;
         if (!IstNaechste()) return;
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) Interagieren();
+        if (Tasten.Gedrueckt(Tasten.Aktion.Interagieren)) Interagieren();
     }
 
     void LateUpdate()

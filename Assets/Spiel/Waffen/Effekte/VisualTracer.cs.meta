@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: b0981908368bb60448525662b330f07e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421028
+  packageName: Bullet Tracers & Smoke Trails VFX
+  packageVersion: 1.3.0
+  assetPath: Assets/SwitchbackGames/BulletTracers/Scripts/VisualTracer.cs
+  uploadId: 1076608

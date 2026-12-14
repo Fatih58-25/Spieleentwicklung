@@ -11,6 +11,8 @@ public static class SpielStand
         besitz.Clear();
     }
 
+    public static void Neu() => besitz.Clear();
+
     public static void Setze(string name)
     {
         besitz.Add(name);

@@ -10,19 +10,18 @@ using UnityEngine.SceneManagement;
 public static class KarteErzeugen
 {
     const string Ordner = "Assets/Karte/Resources";
-    const int Aufloesung = 2048;
+    const int Aufloesung = 4096;
 
     static readonly string[] Szenen =
     {
         "Assets/Scenes/TEST SCENE.unity",
         "Assets/Scenes/Samo.unity",
-        "Assets/Scenes/Stadt.unity",
-        "Assets/Scenes/Forest.unity",
-        "Assets/Scenes/Wueste.unity",
+        "Assets/Scenes/Labyrinth.unity",
+        "Assets/Scenes/Slum.unity",
         "Assets/Altar_Ruins_FREE/Demo_Scenes/DemoScene.unity"
     };
 
-    static readonly string[] Ausblenden = { "Stars", "Moon", "Luftverkehr", "Sky", "Himmel", "Dunst", "Fernboden" };
+    static readonly string[] Ausblenden = { "Stars", "Moon", "Luftverkehr", "Sky", "Himmel", "Dunst", "Fernboden", "Innenraeume", "Schmuck", "Tueren" };
 
     [MenuItem("Spiel/Karte erstellen (Weltkarte von oben)")]
     public static void Erstellen()
@@ -116,26 +115,20 @@ public static class KarteErzeugen
             string name = null;
             string grenze = null;
             Color farbe = Color.white;
-            if (s.name == "Wueste")
-            {
-                name = "Wüste";
-                grenze = "Wueste_Grenze";
-                farbe = new Color(1f, 0.7f, 0.3f);
-            }
-            else if (s.name == "Forest")
-            {
-                name = "Forest-Biom";
-                grenze = "Biom_Grenze";
-                farbe = new Color(0.45f, 1f, 0.45f);
-            }
-            else if (s.name == "Stadt")
+            if (s.name == "Labyrinth")
             {
                 name = "Stadt";
                 farbe = new Color(0.45f, 0.75f, 1f);
             }
+            else if (s.name == "Slum")
+            {
+                name = "Slums";
+                farbe = new Color(1f, 0.65f, 0.35f);
+            }
             if (name == null) continue;
             Bounds b;
-            if (!SzenenGrenzen(s, grenze, out b))
+            if (s.name == "Slum") b = new Bounds(SlumBauen.Mitte + Vector3.back * 1095f, new Vector3(560f, 0f, 230f));
+            else if (!SzenenGrenzen(s, grenze, out b))
             {
                 Debug.LogWarning("Karte: Für " + name + " wurden keine Objekte gefunden.");
                 continue;
@@ -146,6 +139,7 @@ public static class KarteErzeugen
             r.groesse = new Vector2(b.size.x, b.size.z);
             r.farbe = farbe;
             regionen.Add(r);
+            if (s.name == "Slum") b = new Bounds(SlumBauen.Mitte, new Vector3(3720f, 0f, 3720f));
             if (ersteRegion)
             {
                 gesamt = b;
@@ -156,7 +150,7 @@ public static class KarteErzeugen
         }
         if (regionen.Count == 0)
         {
-            Debug.LogWarning("Karte: Es wurde keine Region gefunden. Sind die Szenen Wueste, Forest und Stadt geladen?");
+            Debug.LogWarning("Karte: Es wurde keine Region gefunden. Ist die Szene Stadt geladen?");
             return;
         }
 
@@ -207,7 +201,10 @@ public static class KarteErzeugen
 
         var rt = new RenderTexture(Aufloesung, Aufloesung, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         kam.targetTexture = rt;
+        float lod = QualitySettings.lodBias;
+        QualitySettings.lodBias = 1000f;
         kam.Render();
+        QualitySettings.lodBias = lod;
         RenderTexture.active = rt;
         var tex = new Texture2D(Aufloesung, Aufloesung, TextureFormat.RGB24, false);
         tex.ReadPixels(new Rect(0, 0, Aufloesung, Aufloesung), 0, 0);
@@ -236,7 +233,7 @@ public static class KarteErzeugen
             ti.textureType = TextureImporterType.Default;
             ti.mipmapEnabled = false;
             ti.wrapMode = TextureWrapMode.Clamp;
-            ti.maxTextureSize = 2048;
+            ti.maxTextureSize = 4096;
             ti.textureCompression = TextureImporterCompression.Compressed;
             ti.SaveAndReimport();
         }

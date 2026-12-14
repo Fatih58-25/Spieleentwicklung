@@ -1,8 +1,16 @@
+using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class Karte : MonoBehaviour
 {
+    const int Hoechstzahl = 9;
+    const float Hoechstzoom = 16f;
+    const string Speicher = "Wegpunkte";
+
     static Karte instanz;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -34,22 +42,361 @@ public class Karte : MonoBehaviour
     GegenstandAufheben[] schluessel;
     Texture2D pfeil;
 
+    readonly List<Vector3> punkte = new List<Vector3>();
+    bool dreiD;
+    float zoom = 1f;
+    Vector2 blick = new Vector2(0.5f, 0.5f);
+    Vector3 ziel;
+    float drehung;
+    float neigung = 50f;
+    float abstand = 500f;
+
+    Camera kartenKamera;
+    RenderTexture bild;
+    bool neuZeichnen;
+    float lodVorher;
+    bool nebelVorher;
+
+    int maustaste = -1;
+    Vector2 druckOrt;
+    Vector2 letzterOrt;
+    bool gezogen;
+
     GUIStyle titelStil;
     GUIStyle regionStil;
     GUIStyle textStil;
+    GUIStyle mitteStil;
     GUIStyle ecke;
+
+    public bool Offen => offen;
+    public bool DreiD => dreiD;
+    public float Zoom => zoom;
+    public IReadOnlyList<Vector3> Wegpunkte => punkte;
+
+    static Rect Ansicht => new Rect(20f, 62f, Screen.width - 40f, Screen.height - 130f);
+    static Rect Umschalter => new Rect(Screen.width - 220f, 14f, 200f, 38f);
+
+    void Awake()
+    {
+        Laden();
+        RenderPipelineManager.beginCameraRendering += VorDemBild;
+        RenderPipelineManager.endCameraRendering += NachDemBild;
+    }
+
+    void OnDestroy()
+    {
+        if (offen) Schliessen();
+        RenderPipelineManager.beginCameraRendering -= VorDemBild;
+        RenderPipelineManager.endCameraRendering -= NachDemBild;
+        if (bild != null) bild.Release();
+        if (instanz == this) instanz = null;
+    }
 
     void Update()
     {
         var k = Keyboard.current;
         if (k == null) return;
-        if (k.mKey.wasPressedThisFrame)
+        if (global::Tasten.Gedrueckt(global::Tasten.Aktion.Karte))
         {
             if (offen) Schliessen();
             else if (!InteraktionsZone.GlobalGesperrt) Oeffnen();
             return;
         }
-        if (offen && k.escapeKey.wasPressedThisFrame) Schliessen();
+        if (!offen) return;
+        if (k.escapeKey.wasPressedThisFrame)
+        {
+            Schliessen();
+            return;
+        }
+        if (k.vKey.wasPressedThisFrame) Umschalten();
+        if (k.fKey.wasPressedThisFrame) ZumSpieler();
+        if (k.deleteKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame)
+        {
+            punkte.Clear();
+            Sichern();
+        }
+        Tasten(k);
+        Maus();
+        Bildpflege();
+    }
+
+    void Tasten(Keyboard k)
+    {
+        float x = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1f : 0f) - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1f : 0f);
+        float y = (k.wKey.isPressed || k.upArrowKey.isPressed ? 1f : 0f) - (k.sKey.isPressed || k.downArrowKey.isPressed ? 1f : 0f);
+        float dreh = (k.eKey.isPressed ? 1f : 0f) - (k.qKey.isPressed ? 1f : 0f);
+        float dt = Time.unscaledDeltaTime;
+        if (x != 0f || y != 0f) Schieben(new Vector2(x, -y) * (-700f * dt));
+        if (dreiD && dreh != 0f)
+        {
+            drehung += dreh * 90f * dt;
+            neuZeichnen = true;
+        }
+    }
+
+    void Maus()
+    {
+        var m = Mouse.current;
+        if (m == null) return;
+        var roh = m.position.ReadValue();
+        var ort = new Vector2(roh.x, Screen.height - roh.y);
+        float rad = m.scroll.ReadValue().y;
+        if (rad != 0f && Ansicht.Contains(ort)) Zoomen(rad > 0f ? 1 : -1, ort);
+
+        if (maustaste < 0)
+        {
+            int neu = m.leftButton.wasPressedThisFrame ? 0 : m.rightButton.wasPressedThisFrame ? 1 : -1;
+            if (neu < 0) return;
+            if (neu == 0 && Umschalter.Contains(ort))
+            {
+                Umschalten();
+                return;
+            }
+            if (!Ansicht.Contains(ort)) return;
+            maustaste = neu;
+            druckOrt = letzterOrt = ort;
+            gezogen = false;
+            return;
+        }
+
+        var taste = maustaste == 0 ? m.leftButton : m.rightButton;
+        var weg = ort - letzterOrt;
+        letzterOrt = ort;
+        if (!gezogen && (ort - druckOrt).sqrMagnitude > 36f) gezogen = true;
+        if (gezogen)
+        {
+            if (maustaste == 0 || !dreiD) Schieben(weg);
+            else
+            {
+                drehung += weg.x * 0.3f;
+                neigung = Mathf.Clamp(neigung + weg.y * 0.25f, 12f, 89f);
+                neuZeichnen = true;
+            }
+        }
+        if (taste.isPressed) return;
+        if (!gezogen)
+        {
+            if (maustaste == 0) Markieren(ort);
+            else Entfernen(ort, 40f);
+        }
+        maustaste = -1;
+    }
+
+    void Zoomen(int richtung, Vector2 ort)
+    {
+        if (dreiD)
+        {
+            abstand = Mathf.Clamp(abstand * (richtung > 0 ? 0.82f : 1.22f), 40f, 4500f);
+            neuZeichnen = true;
+            return;
+        }
+        if (daten == null) return;
+        var vorher = ZuUv(ort);
+        zoom = Mathf.Clamp(zoom * (richtung > 0 ? 1.25f : 0.8f), 1f, Hoechstzoom);
+        var ab = (ort - Ansicht.center) / Massstab();
+        blick = new Vector2(Mathf.Clamp01(vorher.x - ab.x), Mathf.Clamp01(vorher.y + ab.y));
+    }
+
+    void Schieben(Vector2 pixel)
+    {
+        if (dreiD)
+        {
+            float je = abstand * 1.2f / Mathf.Max(1f, Ansicht.height);
+            var dreh = Quaternion.Euler(0f, drehung, 0f);
+            ziel -= dreh * new Vector3(pixel.x * je, 0f, -pixel.y * je);
+            neuZeichnen = true;
+            return;
+        }
+        float s = Massstab();
+        blick = new Vector2(Mathf.Clamp01(blick.x - pixel.x / s), Mathf.Clamp01(blick.y + pixel.y / s));
+    }
+
+    void Umschalten()
+    {
+        dreiD = !dreiD;
+        if (dreiD && daten != null)
+        {
+            if (spieler != null && Vector2.Distance(blick, new Vector2(0.5f, 0.5f)) < 0.001f && zoom <= 1f) ziel = spieler.position;
+            else ziel = new Vector3(daten.ursprung.x + blick.x * daten.groesse, 0f, daten.ursprung.y + blick.y * daten.groesse);
+            ziel.y = 0f;
+            neuZeichnen = true;
+        }
+        else if (daten != null)
+        {
+            blick = new Vector2(Mathf.Clamp01((ziel.x - daten.ursprung.x) / daten.groesse), Mathf.Clamp01((ziel.z - daten.ursprung.y) / daten.groesse));
+        }
+    }
+
+    void ZumSpieler()
+    {
+        if (spieler == null || daten == null) return;
+        if (zoom < 3f) zoom = 3f;
+        blick = new Vector2((spieler.position.x - daten.ursprung.x) / daten.groesse, (spieler.position.z - daten.ursprung.y) / daten.groesse);
+        ziel = new Vector3(spieler.position.x, 0f, spieler.position.z);
+        abstand = Mathf.Min(abstand, 350f);
+        neuZeichnen = true;
+    }
+
+    bool AufSchirm(Vector3 welt, out Vector2 gui)
+    {
+        gui = Vector2.zero;
+        if (dreiD)
+        {
+            if (kartenKamera == null) return false;
+            var v = kartenKamera.WorldToViewportPoint(welt);
+            if (v.z <= 0f) return false;
+            gui = new Vector2(Ansicht.x + v.x * Ansicht.width, Ansicht.y + (1f - v.y) * Ansicht.height);
+        }
+        else
+        {
+            if (daten == null) return false;
+            float u = (welt.x - daten.ursprung.x) / daten.groesse;
+            float w = (welt.z - daten.ursprung.y) / daten.groesse;
+            gui = Ansicht.center + new Vector2((u - blick.x) * Massstab(), -(w - blick.y) * Massstab());
+        }
+        return Ansicht.Contains(gui);
+    }
+
+    float Massstab()
+    {
+        return Mathf.Min(Ansicht.width, Ansicht.height) * zoom;
+    }
+
+    Vector2 ZuUv(Vector2 gui)
+    {
+        var ab = (gui - Ansicht.center) / Massstab();
+        return new Vector2(blick.x + ab.x, blick.y - ab.y);
+    }
+
+    bool ZuWelt(Vector2 gui, out Vector3 welt)
+    {
+        welt = Vector3.zero;
+        if (!dreiD)
+        {
+            if (daten == null) return false;
+            var uv = ZuUv(gui);
+            if (uv.x < 0f || uv.x > 1f || uv.y < 0f || uv.y > 1f) return false;
+            welt = new Vector3(daten.ursprung.x + uv.x * daten.groesse, 0f, daten.ursprung.y + uv.y * daten.groesse);
+            return true;
+        }
+        if (kartenKamera == null) return false;
+        var strahl = kartenKamera.ViewportPointToRay(new Vector3((gui.x - Ansicht.x) / Ansicht.width, 1f - (gui.y - Ansicht.y) / Ansicht.height, 0f));
+        float naechster = float.MaxValue;
+        foreach (var h in Physics.RaycastAll(strahl, 12000f, ~0, QueryTriggerInteraction.Ignore))
+        {
+            if (h.distance >= naechster || h.collider.name == "Grenze") continue;
+            naechster = h.distance;
+            welt = h.point;
+        }
+        if (naechster < float.MaxValue) return true;
+        if (!new Plane(Vector3.up, Vector3.zero).Raycast(strahl, out float d)) return false;
+        welt = strahl.GetPoint(d);
+        return true;
+    }
+
+    void Markieren(Vector2 ort)
+    {
+        if (Entfernen(ort, 18f)) return;
+        if (!ZuWelt(ort, out var welt)) return;
+        if (punkte.Count >= Hoechstzahl) punkte.RemoveAt(0);
+        punkte.Add(welt);
+        Sichern();
+    }
+
+    bool Entfernen(Vector2 ort, float umkreis)
+    {
+        int treffer = -1;
+        float naechster = umkreis;
+        for (int i = 0; i < punkte.Count; i++)
+        {
+            if (!AufSchirm(punkte[i], out var p)) continue;
+            float d = Vector2.Distance(p, ort);
+            if (d > naechster) continue;
+            naechster = d;
+            treffer = i;
+        }
+        if (treffer < 0) return false;
+        punkte.RemoveAt(treffer);
+        Sichern();
+        return true;
+    }
+
+    void Laden()
+    {
+        punkte.Clear();
+        foreach (var eintrag in PlayerPrefs.GetString(Speicher, "").Split('|'))
+        {
+            var t = eintrag.Split(';');
+            if (t.Length != 3) continue;
+            if (float.TryParse(t[0], NumberStyles.Float, CultureInfo.InvariantCulture, out float x)
+                && float.TryParse(t[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float y)
+                && float.TryParse(t[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float z))
+                punkte.Add(new Vector3(x, y, z));
+        }
+    }
+
+    void Sichern()
+    {
+        var teile = punkte.ConvertAll(p => string.Format(CultureInfo.InvariantCulture, "{0:F1};{1:F1};{2:F1}", p.x, p.y, p.z));
+        PlayerPrefs.SetString(Speicher, string.Join("|", teile));
+        PlayerPrefs.Save();
+    }
+
+    void Bildpflege()
+    {
+        if (!dreiD)
+        {
+            if (kartenKamera != null) kartenKamera.enabled = false;
+            return;
+        }
+        if (kartenKamera == null)
+        {
+            var go = new GameObject("KartenKamera3D");
+            go.transform.SetParent(transform, false);
+            kartenKamera = go.AddComponent<Camera>();
+            kartenKamera.enabled = false;
+            kartenKamera.clearFlags = CameraClearFlags.SolidColor;
+            kartenKamera.backgroundColor = new Color(0.45f, 0.55f, 0.66f);
+            kartenKamera.nearClipPlane = 2f;
+            kartenKamera.farClipPlane = 15000f;
+            kartenKamera.fieldOfView = 45f;
+            var zusatz = kartenKamera.GetUniversalAdditionalCameraData();
+            zusatz.renderShadows = false;
+            zusatz.renderPostProcessing = false;
+            neuZeichnen = true;
+        }
+        int b = Mathf.Max(64, Mathf.RoundToInt(Ansicht.width));
+        int h = Mathf.Max(64, Mathf.RoundToInt(Ansicht.height));
+        if (bild == null || bild.width != b || bild.height != h)
+        {
+            if (bild != null) bild.Release();
+            bild = new RenderTexture(b, h, 24);
+            kartenKamera.targetTexture = bild;
+            neuZeichnen = true;
+        }
+        if (neuZeichnen)
+        {
+            var dreh = Quaternion.Euler(neigung, drehung, 0f);
+            kartenKamera.transform.SetPositionAndRotation(ziel - dreh * Vector3.forward * abstand, dreh);
+        }
+        kartenKamera.enabled = neuZeichnen;
+        neuZeichnen = false;
+    }
+
+    void VorDemBild(ScriptableRenderContext kontext, Camera cam)
+    {
+        if (cam != kartenKamera) return;
+        lodVorher = QualitySettings.lodBias;
+        nebelVorher = RenderSettings.fog;
+        QualitySettings.lodBias = lodVorher * 8f;
+        RenderSettings.fog = false;
+    }
+
+    void NachDemBild(ScriptableRenderContext kontext, Camera cam)
+    {
+        if (cam != kartenKamera) return;
+        QualitySettings.lodBias = lodVorher;
+        RenderSettings.fog = nebelVorher;
     }
 
     void Oeffnen()
@@ -60,6 +407,7 @@ public class Karte : MonoBehaviour
             datenGeladen = true;
         }
         offen = true;
+        maustaste = -1;
         InteraktionsZone.GlobalGesperrt = true;
         vorherigeZeit = Time.timeScale > 0f ? Time.timeScale : 1f;
         Time.timeScale = 0f;
@@ -82,24 +430,24 @@ public class Karte : MonoBehaviour
         var s = GameObject.FindGameObjectWithTag("Player");
         spieler = s != null ? s.transform : null;
         schluessel = FindObjectsByType<GegenstandAufheben>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        if (spieler != null) ziel = new Vector3(spieler.position.x, 0f, spieler.position.z);
+        if (Camera.main != null) drehung = Camera.main.transform.eulerAngles.y;
+        if (zoom > 1f) ZumSpieler();
+        else blick = new Vector2(0.5f, 0.5f);
+        neuZeichnen = true;
     }
 
     void Schliessen()
     {
         if (!offen) return;
         offen = false;
+        if (kartenKamera != null) kartenKamera.enabled = false;
         InteraktionsZone.GlobalGesperrt = false;
         Time.timeScale = vorherigeZeit;
         Cursor.lockState = vorherigeSperre;
         Cursor.visible = vorherigSichtbar;
         if (spielerBewegung != null) spielerBewegung.enabled = bewegungWarAn;
         if (kamera != null) kamera.enabled = kameraWarAn;
-    }
-
-    void OnDestroy()
-    {
-        if (offen) Schliessen();
-        if (instanz == this) instanz = null;
     }
 
     void StileErzeugen()
@@ -116,8 +464,10 @@ public class Karte : MonoBehaviour
         regionStil.fontStyle = FontStyle.Bold;
         textStil = new GUIStyle(GUI.skin.label);
         textStil.alignment = TextAnchor.MiddleLeft;
-        textStil.fontSize = 20;
+        textStil.fontSize = 18;
         textStil.normal.textColor = Color.white;
+        mitteStil = new GUIStyle(textStil);
+        mitteStil.alignment = TextAnchor.MiddleCenter;
         ecke = new GUIStyle(GUI.skin.label);
         ecke.alignment = TextAnchor.MiddleRight;
         ecke.fontSize = 18;
@@ -153,6 +503,21 @@ public class Karte : MonoBehaviour
         Flaeche(new Rect(r.xMax - dicke, r.y, dicke, r.height), farbe);
     }
 
+    static void Linie(Rect r, Rect grenze, Color farbe)
+    {
+        var s = Rect.MinMaxRect(Mathf.Max(r.xMin, grenze.xMin), Mathf.Max(r.yMin, grenze.yMin), Mathf.Min(r.xMax, grenze.xMax), Mathf.Min(r.yMax, grenze.yMax));
+        if (s.width > 0f && s.height > 0f) Flaeche(s, farbe);
+    }
+
+    static void Raute(Vector2 p, float groesse, Color farbe)
+    {
+        var alt = GUI.matrix;
+        GUIUtility.RotateAroundPivot(45f, p);
+        Flaeche(new Rect(p.x - groesse / 2f - 3f, p.y - groesse / 2f - 3f, groesse + 6f, groesse + 6f), Color.black);
+        Flaeche(new Rect(p.x - groesse / 2f, p.y - groesse / 2f, groesse, groesse), farbe);
+        GUI.matrix = alt;
+    }
+
     void Beschriften(Rect r, string text, GUIStyle stil, Color farbe)
     {
         var alt = stil.normal.textColor;
@@ -163,11 +528,16 @@ public class Karte : MonoBehaviour
         stil.normal.textColor = alt;
     }
 
-    Vector2 ZuGui(Rect karte, Vector3 welt)
+    static Color Punktfarbe(int i)
     {
-        float u = (welt.x - daten.ursprung.x) / daten.groesse;
-        float v = (welt.z - daten.ursprung.y) / daten.groesse;
-        return new Vector2(karte.x + u * karte.width, karte.yMax - v * karte.height);
+        return Color.HSVToRGB((0.83f + i * 0.13f) % 1f, 0.75f, 1f);
+    }
+
+    string Entfernung(Vector3 p)
+    {
+        if (spieler == null) return "";
+        float d = Vector2.Distance(new Vector2(p.x, p.z), new Vector2(spieler.position.x, spieler.position.z));
+        return d < 1000f ? Mathf.RoundToInt(d) + " m" : (d / 1000f).ToString("F1") + " km";
     }
 
     void OnGUI()
@@ -175,70 +545,132 @@ public class Karte : MonoBehaviour
         StileErzeugen();
         if (!offen)
         {
-            if (!InteraktionsZone.GlobalGesperrt) GUI.Label(new Rect(Screen.width - 260f, Screen.height - 74f, 240f, 30f), "[M] Karte", ecke);
+            if (InteraktionsZone.GlobalGesperrt) return;
+            Wegweiser();
+            GUI.Label(new Rect(Screen.width - 260f, Screen.height - 74f, 240f, 30f), "[M] Karte", ecke);
             return;
         }
         Flaeche(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, 0.85f));
-        Beschriften(new Rect(0f, 12f, Screen.width, 44f), "Weltkarte", titelStil, new Color(0.95f, 0.85f, 0.6f));
-        if (daten == null || daten.karte == null)
-        {
-            Beschriften(new Rect(0f, Screen.height * 0.45f, Screen.width, 80f), "Es gibt noch keine Karte. Im Menü Spiel > Karte erstellen wählen.", textStil, Color.white);
-            return;
-        }
-        float seite = Mathf.Min(Screen.width - 40f, Screen.height - 140f);
-        var karte = new Rect((Screen.width - seite) * 0.5f, 62f, seite, seite);
-        Flaeche(karte, new Color(0.05f, 0.07f, 0.09f, 1f));
-        GUI.DrawTexture(karte, daten.karte, ScaleMode.StretchToFill, false);
-        Rahmen(karte, new Color(0.95f, 0.85f, 0.6f, 0.9f), 3f);
+        Beschriften(new Rect(0f, 12f, Screen.width, 44f), dreiD ? "Weltkarte in 3D" : "Weltkarte", titelStil, new Color(0.95f, 0.85f, 0.6f));
+        Flaeche(Umschalter, new Color(0.15f, 0.18f, 0.24f, 1f));
+        Rahmen(Umschalter, new Color(0.95f, 0.85f, 0.6f, 0.9f), 2f);
+        Beschriften(Umschalter, dreiD ? "[V] 2D-Ansicht" : "[V] 3D-Ansicht", mitteStil, Color.white);
 
-        if (daten.regionen != null)
+        var ansicht = Ansicht;
+        Flaeche(ansicht, new Color(0.05f, 0.07f, 0.09f, 1f));
+        if (dreiD)
         {
-            foreach (var r in daten.regionen)
+            if (bild != null) GUI.DrawTexture(ansicht, bild, ScaleMode.StretchToFill, false);
+        }
+        else
+        {
+            if (daten == null || daten.karte == null)
             {
-                var a = ZuGui(karte, new Vector3(r.mitte.x - r.groesse.x * 0.5f, 0f, r.mitte.y - r.groesse.y * 0.5f));
-                var b = ZuGui(karte, new Vector3(r.mitte.x + r.groesse.x * 0.5f, 0f, r.mitte.y + r.groesse.y * 0.5f));
-                var rechteck = new Rect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Abs(b.x - a.x), Mathf.Abs(b.y - a.y));
-                Rahmen(rechteck, new Color(r.farbe.r, r.farbe.g, r.farbe.b, 0.9f), 3f);
-                Beschriften(new Rect(rechteck.x, rechteck.y + rechteck.height * 0.5f - 20f, rechteck.width, 40f), r.name, regionStil, r.farbe);
+                Beschriften(new Rect(0f, Screen.height * 0.45f, Screen.width, 80f), "Es gibt noch keine Karte. Im Menü Spiel > Karte erstellen wählen.", mitteStil, Color.white);
+                return;
             }
+            Kartenbild();
         }
+        Rahmen(ansicht, new Color(0.95f, 0.85f, 0.6f, 0.9f), 3f);
+        Schluesselzeichen();
+        Spielerzeichen();
+        Punktezeichen();
 
-        if (SpielStand.Hat("BriefGelesen") && schluessel != null)
+        float y = ansicht.yMax + 8f;
+        Beschriften(new Rect(ansicht.x, y, ansicht.width, 26f), dreiD
+            ? "Mausrad: Zoom   Links ziehen: verschieben   Rechts ziehen oder [Q]/[E]: drehen   [F] zu mir"
+            : "Mausrad: Zoom   Ziehen oder [WASD]: verschieben   [F] zu mir", textStil, Color.white);
+        Beschriften(new Rect(ansicht.x, y + 28f, ansicht.width, 26f), "Linksklick: Wegpunkt setzen oder entfernen   Rechtsklick: entfernen   [Entf] alle löschen   [M]/[Esc] schließen", textStil, new Color(0.8f, 0.85f, 0.9f));
+    }
+
+    void Kartenbild()
+    {
+        var ansicht = Ansicht;
+        float s = Massstab();
+        var ganz = new Rect(ansicht.center.x - blick.x * s, ansicht.center.y - (1f - blick.y) * s, s, s);
+        var teil = Rect.MinMaxRect(Mathf.Max(ganz.xMin, ansicht.xMin), Mathf.Max(ganz.yMin, ansicht.yMin), Mathf.Min(ganz.xMax, ansicht.xMax), Mathf.Min(ganz.yMax, ansicht.yMax));
+        if (teil.width <= 0f || teil.height <= 0f) return;
+        var uv = new Rect((teil.x - ganz.x) / s, (ganz.yMax - teil.yMax) / s, teil.width / s, teil.height / s);
+        GUI.DrawTextureWithTexCoords(teil, daten.karte, uv, false);
+
+        if (daten.regionen == null) return;
+        foreach (var r in daten.regionen)
         {
-            foreach (var g in schluessel)
-            {
-                if (g == null || g.Genommen) continue;
-                if (g.gegenstandName == null || !g.gegenstandName.StartsWith("Schluessel_")) continue;
-                var p = ZuGui(karte, g.transform.position);
-                if (!karte.Contains(p)) continue;
-                var alt = GUI.matrix;
-                GUIUtility.RotateAroundPivot(45f, p);
-                Flaeche(new Rect(p.x - 11f, p.y - 11f, 22f, 22f), Color.black);
-                Flaeche(new Rect(p.x - 8f, p.y - 8f, 16f, 16f), new Color(1f, 0.82f, 0.2f));
-                GUI.matrix = alt;
-                string buchstabe = g.gegenstandName.Substring(g.gegenstandName.Length - 1);
-                Beschriften(new Rect(p.x + 14f, p.y - 14f, 200f, 28f), "Schlüssel " + buchstabe, textStil, new Color(1f, 0.9f, 0.4f));
-            }
+            var mitte = ansicht.center + new Vector2(((r.mitte.x - daten.ursprung.x) / daten.groesse - blick.x) * s, -((r.mitte.y - daten.ursprung.y) / daten.groesse - blick.y) * s);
+            var gr = r.groesse / daten.groesse * s;
+            var k = new Rect(mitte.x - gr.x / 2f, mitte.y - gr.y / 2f, gr.x, gr.y);
+            var farbe = new Color(r.farbe.r, r.farbe.g, r.farbe.b, 0.9f);
+            Linie(new Rect(k.x, k.y, k.width, 3f), ansicht, farbe);
+            Linie(new Rect(k.x, k.yMax - 3f, k.width, 3f), ansicht, farbe);
+            Linie(new Rect(k.x, k.y, 3f, k.height), ansicht, farbe);
+            Linie(new Rect(k.xMax - 3f, k.y, 3f, k.height), ansicht, farbe);
+            if (zoom < 3f && ansicht.Contains(k.center)) Beschriften(new Rect(k.x - 100f, k.center.y - 20f, k.width + 200f, 40f), r.name, regionStil, r.farbe);
         }
+    }
 
-        if (spieler != null)
+    void Schluesselzeichen()
+    {
+        if (!SpielStand.Hat("BriefGelesen") || schluessel == null) return;
+        foreach (var g in schluessel)
         {
-            var p = ZuGui(karte, spieler.position);
-            var alt = GUI.matrix;
-            GUIUtility.RotateAroundPivot(spieler.eulerAngles.y, p);
-            var alteFarbe = GUI.color;
-            GUI.color = Color.black;
-            GUI.DrawTexture(new Rect(p.x - 17f, p.y - 17f, 34f, 34f), pfeil);
-            GUI.color = new Color(0.3f, 0.9f, 1f);
-            GUI.DrawTexture(new Rect(p.x - 13f, p.y - 13f, 26f, 26f), pfeil);
-            GUI.color = alteFarbe;
-            GUI.matrix = alt;
+            if (g == null || g.Genommen) continue;
+            if (g.gegenstandName == null || !g.gegenstandName.StartsWith("Schluessel_")) continue;
+            if (!AufSchirm(g.transform.position, out var p)) continue;
+            Raute(p, 16f, new Color(1f, 0.82f, 0.2f));
+            string buchstabe = g.gegenstandName.Substring(g.gegenstandName.Length - 1);
+            Beschriften(new Rect(p.x + 14f, p.y - 14f, 200f, 28f), "Schlüssel " + buchstabe, textStil, new Color(1f, 0.9f, 0.4f));
         }
+    }
 
-        float y = karte.yMax + 10f;
-        Beschriften(new Rect(karte.x, y, 400f, 28f), "Pfeil: Du", textStil, new Color(0.3f, 0.9f, 1f));
-        if (SpielStand.Hat("BriefGelesen")) Beschriften(new Rect(karte.x + 200f, y, 500f, 28f), "Raute: gesuchter Schlüssel", textStil, new Color(1f, 0.9f, 0.4f));
-        else Beschriften(new Rect(karte.x + 200f, y, 600f, 28f), "Lies den Brief, um die Schlüssel zu finden.", textStil, new Color(0.8f, 0.8f, 0.8f));
-        Beschriften(new Rect(karte.xMax - 320f, y, 320f, 28f), "[M] oder [Esc] schließen", ecke, new Color(0.9f, 0.9f, 0.9f));
+    void Spielerzeichen()
+    {
+        if (spieler == null || !AufSchirm(spieler.position, out var p)) return;
+        var alt = GUI.matrix;
+        GUIUtility.RotateAroundPivot(spieler.eulerAngles.y - (dreiD ? drehung : 0f), p);
+        var alteFarbe = GUI.color;
+        GUI.color = Color.black;
+        GUI.DrawTexture(new Rect(p.x - 17f, p.y - 17f, 34f, 34f), pfeil);
+        GUI.color = new Color(0.3f, 0.9f, 1f);
+        GUI.DrawTexture(new Rect(p.x - 13f, p.y - 13f, 26f, 26f), pfeil);
+        GUI.color = alteFarbe;
+        GUI.matrix = alt;
+    }
+
+    void Punktezeichen()
+    {
+        for (int i = 0; i < punkte.Count; i++)
+        {
+            if (!AufSchirm(punkte[i], out var p)) continue;
+            var farbe = Punktfarbe(i);
+            Flaeche(new Rect(p.x - 1.5f, p.y - 22f, 3f, 22f), farbe);
+            Raute(new Vector2(p.x, p.y - 26f), 13f, farbe);
+            Flaeche(new Rect(p.x - 4f, p.y - 3f, 8f, 6f), farbe);
+            Beschriften(new Rect(p.x + 14f, p.y - 40f, 220f, 28f), (i + 1) + "  " + Entfernung(punkte[i]), textStil, farbe);
+        }
+    }
+
+    void Wegweiser()
+    {
+        if (punkte.Count == 0) return;
+        var cam = Camera.main;
+        if (cam == null) return;
+        if (spieler == null)
+        {
+            var s = GameObject.FindGameObjectWithTag("Player");
+            if (s == null) return;
+            spieler = s.transform;
+        }
+        if (spieler.position.y > 1000f) return;
+        for (int i = 0; i < punkte.Count; i++)
+        {
+            var v = cam.WorldToScreenPoint(punkte[i] + Vector3.up * 3f);
+            var p = new Vector2(v.x, Screen.height - v.y);
+            if (v.z < 0f) p = new Vector2(Screen.width - p.x, Screen.height - 40f);
+            p.x = Mathf.Clamp(p.x, 40f, Screen.width - 40f);
+            p.y = Mathf.Clamp(p.y, 60f, Screen.height - 140f);
+            var farbe = Punktfarbe(i);
+            Raute(p, 12f, farbe);
+            Beschriften(new Rect(p.x - 100f, p.y + 10f, 200f, 26f), (i + 1) + "  " + Entfernung(punkte[i]), mitteStil, farbe);
+        }
     }
 }

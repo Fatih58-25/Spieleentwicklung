@@ -56,7 +56,7 @@ public class ChestOpen : MonoBehaviour
     {
         if (!playerInZone) return;
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (Tasten.Gedrueckt(Tasten.Aktion.Interagieren))
         {
             if (!isOpened)
             {

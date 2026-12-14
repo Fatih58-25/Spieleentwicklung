@@ -86,6 +86,37 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Kilic klipleri root motion (ileri atilma) iceriyorsa ac")]
     public bool useAttackRootMotion = false;
 
+    public AttackStep schwererSchlag = new AttackStep { stateName = "SchwerSchlag", comboWindowStart = 1f, endTime = 0.9f, crossFadeIn = 0.1f,
+        hitWindowStart = 0.2f, hitWindowEnd = 0.65f, damage = 30f, poiseDamage = 60f, knockbackDistance = 3f, forwardImpulse = 5f, hitStopTime = 0.14f, cameraShake = 0.45f };
+
+    [HideInInspector] public bool gesperrt;
+    [HideInInspector] public bool angriffGesperrt;
+    [HideInInspector] public float tempoFaktor = 1f;
+    [HideInInspector] public float animationsFaktor = 1f;
+    [HideInInspector] public float staerke = 1f;
+    public float renntempo = 1.5f;
+    public float laufAnimTempo = 1f;
+    public float gehAnimWert = 2f;
+    public float gehAnimTempo = 1f;
+
+    AttackStep Schritt => comboIndex >= attacks.Length ? schwererSchlag : attacks[comboIndex];
+
+    void OnLand() { }
+
+    void OnFootstep() { }
+
+    public void FallStoppen()
+    {
+        verticalVelocity = -2f;
+        bufferTimer = 0f;
+    }
+
+    public void SchwerenSchlagStarten()
+    {
+        if (isAttacking || gesperrt || !animator.HasState(0, attackHashes[attacks.Length])) return;
+        StartAttack(attacks.Length, Vector3.zero);
+    }
+
     // --- KOMBO DURUMU ---
     private bool isAttacking = false;
     private int comboIndex = -1;
@@ -112,7 +143,7 @@ public class PlayerMovement : MonoBehaviour
         float progress;
         if (!GetAttackProgress(out progress)) return false;
 
-        AttackStep s = attacks[comboIndex];
+        AttackStep s = Schritt;
         if (progress < s.hitWindowStart || progress > s.hitWindowEnd) return false;
 
         step = s;
@@ -131,7 +162,8 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // State isimlerini onceden hash'le ve Animator'da var mi diye dogrula
-        attackHashes = new int[attacks.Length];
+        attackHashes = new int[attacks.Length + 1];
+        attackHashes[attacks.Length] = Animator.StringToHash(schwererSchlag.stateName);
         for (int i = 0; i < attacks.Length; i++)
         {
             attackHashes[i] = Animator.StringToHash(attacks[i].stateName);
@@ -150,7 +182,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (controller == null || !controller.enabled) return;
+        if (Time.timeScale <= 0f || gesperrt || controller == null || !controller.enabled) return;
 
         // --- GIRIS ---
         float horizontal = 0f;
@@ -158,10 +190,10 @@ public class PlayerMovement : MonoBehaviour
 
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) horizontal -= 1f;
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) horizontal += 1f;
-            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) vertical -= 1f;
-            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) vertical += 1f;
+            if (Tasten.Gehalten(Tasten.Aktion.Links) || Keyboard.current.leftArrowKey.isPressed) horizontal -= 1f;
+            if (Tasten.Gehalten(Tasten.Aktion.Rechts) || Keyboard.current.rightArrowKey.isPressed) horizontal += 1f;
+            if (Tasten.Gehalten(Tasten.Aktion.Zurueck) || Keyboard.current.downArrowKey.isPressed) vertical -= 1f;
+            if (Tasten.Gehalten(Tasten.Aktion.Vor) || Keyboard.current.upArrowKey.isPressed) vertical += 1f;
         }
 
         Vector3 inputDir = new Vector3(horizontal, 0f, vertical).normalized;
@@ -182,7 +214,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // --- KOMBO ---
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (!angriffGesperrt && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             bufferTimer = inputBufferTime;
         }
@@ -191,11 +223,11 @@ public class PlayerMovement : MonoBehaviour
         HandleCombo(desiredDir);
 
         // --- ZIPLAMA / KOSMA ---
-        bool isRunning = Keyboard.current != null && (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
-        float currentSpeed = isRunning ? moveSpeed * 1.5f : moveSpeed;
+        bool isRunning = Tasten.Gehalten(Tasten.Aktion.Rennen);
+        float currentSpeed = (isRunning ? moveSpeed * renntempo : moveSpeed) * tempoFaktor * animationsFaktor * staerke;
 
         // Vurus sirasinda zıplama yok
-        bool jumpPressed = !isAttacking && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+        bool jumpPressed = !isAttacking && Tasten.Gedrueckt(Tasten.Aktion.Springen);
         bool jumpAnimationState = false;
 
         if (controller.isGrounded)
@@ -204,7 +236,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (jumpPressed)
             {
-                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                verticalVelocity = Mathf.Sqrt(jumpHeight * staerke * -2f * gravity);
                 jumpAnimationState = true;
             }
         }
@@ -230,11 +262,11 @@ public class PlayerMovement : MonoBehaviour
             float progress;
             if (GetAttackProgress(out progress))
             {
-                AttackStep currentStep = attacks[comboIndex];
+                AttackStep currentStep = Schritt;
                 // Hasar penceresi boyunca ileri doğru itme uygula ki düşmanı kovalasın
                 if (progress >= currentStep.hitWindowStart && progress <= currentStep.hitWindowEnd)
                 {
-                    moveDirection = transform.forward * currentStep.forwardImpulse;
+                    moveDirection = transform.forward * (currentStep.forwardImpulse * staerke);
                 }
             }
         }
@@ -243,6 +275,12 @@ public class PlayerMovement : MonoBehaviour
             moveDirection = desiredDir;
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        }
+        else if (tpsCamera != null && tpsCamera.IsLockedOn && tpsCamera.LockedTarget != null)
+        {
+            Vector3 zumGegner = tpsCamera.LockedTarget.position - transform.position;
+            zumGegner.y = 0f;
+            if (zumGegner.sqrMagnitude > 0.01f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(zumGegner), rotationSpeed * Time.deltaTime);
         }
 
         Vector3 finalMove = moveDirection;
@@ -261,10 +299,10 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(finalMove * Time.deltaTime);
 
         // --- ANIMATOR PARAMETRELERI ---
-        float animationSpeed = inputDir.magnitude * (isRunning ? 6.0f : 2.0f);
+        float animationSpeed = inputDir.magnitude * (isRunning ? 6.0f : gehAnimWert);
 
         animator.SetFloat("Speed", animationSpeed, 0.1f, Time.deltaTime);
-        animator.SetFloat("MotionSpeed", 1f);
+        animator.SetFloat("MotionSpeed", isRunning ? laufAnimTempo : gehAnimTempo);
         animator.SetBool("Grounded", controller.isGrounded);
         animator.SetBool("Jump", jumpAnimationState);
         animator.SetBool("FreeFall", !controller.isGrounded && verticalVelocity < 0f && !isAttacking);
@@ -289,7 +327,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 // Pencere acildiysa sonraki vurusa VEYA son vuruştaysak tekrar 1. vurusa geç
                 float progress;
-                if (GetAttackProgress(out progress) && progress >= attacks[comboIndex].comboWindowStart)
+                if (comboIndex < attacks.Length && GetAttackProgress(out progress) && progress >= attacks[comboIndex].comboWindowStart)
                 {
                     if (comboIndex < attacks.Length - 1)
                     {
@@ -311,7 +349,7 @@ public class PlayerMovement : MonoBehaviour
             float progress;
             if (GetAttackProgress(out progress))
             {
-                if (progress >= attacks[comboIndex].endTime) EndCombo();
+                if (progress >= Schritt.endTime) EndCombo();
             }
             else if (Time.time - attackStartTime > 0.5f)
             {
@@ -355,7 +393,7 @@ public class PlayerMovement : MonoBehaviour
             turnTimer = 0f;
         }
 
-        animator.CrossFadeInFixedTime(attackHashes[index], attacks[index].crossFadeIn, 0, 0f);
+        animator.CrossFadeInFixedTime(attackHashes[index], Schritt.crossFadeIn, 0, 0f);
     }
 
     private void EndCombo()

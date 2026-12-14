@@ -59,6 +59,7 @@ public class TPSCamera : MonoBehaviour
 
     private Transform lockedTarget = null;
     private Transform actualLockPoint = null;
+    private EnemyHitReceiver gesperrtesZiel;
     private bool isLockedOn = false;
 
     private Camera cam;
@@ -69,6 +70,7 @@ public class TPSCamera : MonoBehaviour
     private Transform eigenerKoerper;
     private static readonly RaycastHit[] castPuffer = new RaycastHit[24];
 
+    float Abstand => distance * PlayerPrefs.GetFloat("Sichtfeld", 1f);
     public bool IsLockedOn => isLockedOn;
     public Transform LockedTarget => lockedTarget;
 
@@ -95,7 +97,7 @@ public class TPSCamera : MonoBehaviour
 
     void Update()
     {
-        bool lockPressed = Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame;
+        bool lockPressed = Time.timeScale > 0f && Tasten.Gedrueckt(Tasten.Aktion.Zielen);
 
         if (lockPressed)
         {
@@ -105,20 +107,22 @@ public class TPSCamera : MonoBehaviour
 
         if (isLockedOn)
         {
-            if (lockedTarget == null || Vector3.Distance(target.position, lockedTarget.position) > maxLockOnDistance)
+            bool weg = !Waehlbar(gesperrtesZiel);
+            if (weg || Vector3.Distance(target.position, lockedTarget.position) > maxLockOnDistance * 1.2f)
             {
                 UnlockTarget();
+                if (weg) FindBestTarget();
             }
         }
     }
 
     void LateUpdate()
     {
-        if (!target) return;
+        if (!target || Time.timeScale <= 0f) return;
 
         if (isLockedOn && lockedTarget != null)
         {
-            Vector3 aimPosition = actualLockPoint != null ? actualLockPoint.position : (lockedTarget.position + Vector3.up * lockOnHeightOffset);
+            Vector3 aimPosition = AktuellerZielpunkt();
             Vector3 dirToEnemy = aimPosition - target.position;
             dirToEnemy.y = 0;
 
@@ -151,8 +155,9 @@ public class TPSCamera : MonoBehaviour
                 mouseY = mouseDelta.y;
             }
 
-            currentRotationY += mouseX * mouseSensitivity;
-            currentRotationX -= mouseY * mouseSensitivity;
+            float maus = mouseSensitivity * PlayerPrefs.GetFloat("Maus", 1f);
+            currentRotationY += mouseX * maus;
+            currentRotationX -= mouseY * maus;
             currentRotationX = Mathf.Clamp(currentRotationX, yMinLimit, yMaxLimit);
         }
 
@@ -170,7 +175,7 @@ public class TPSCamera : MonoBehaviour
 
         // 2. DUVAR CARPISMA HESABI
         float desiredShoulder = cameraXOffset;
-        float desiredDistance = distance;
+        float desiredDistance = Abstand;
 
         if (enableCollision)
         {
@@ -206,6 +211,13 @@ public class TPSCamera : MonoBehaviour
     //  KAMERA SARSINTISI (trauma tabanli)
     // ------------------------------------------------------------
 
+    public void Blickrichtung(float grad)
+    {
+        currentRotationY = grad;
+        currentRotationX = 12f;
+        pivotInit = false;
+    }
+
     /// <summary>0-1 arasi deger ekler. Sarsinti siddeti trauma^2 ile artar, yani buyuk vuruslar belirgin sert hisseder.</summary>
     public void AddShake(float amount)
     {
@@ -237,7 +249,7 @@ public class TPSCamera : MonoBehaviour
     private void ResolveCollision(Vector3 pivot, Quaternion rotation, out float shoulder, out float dist)
     {
         shoulder = cameraXOffset;
-        dist = distance;
+        dist = Abstand;
         RaycastHit hit;
 
         // A) Omuz offseti kontrolu
@@ -257,9 +269,9 @@ public class TPSCamera : MonoBehaviour
         Vector3 shoulderPivot = pivot + rotation * Vector3.right * shoulder;
         Vector3 backDir = rotation * Vector3.back;
 
-        if (CastGefiltert(shoulderPivot, cameraRadius, backDir, distance + collisionBuffer, out hit))
+        if (CastGefiltert(shoulderPivot, cameraRadius, backDir, Abstand + collisionBuffer, out hit))
         {
-            dist = Mathf.Clamp(hit.distance - collisionBuffer, minDistance, distance);
+            dist = Mathf.Clamp(hit.distance - collisionBuffer, minDistance, Abstand);
         }
     }
 
@@ -296,43 +308,84 @@ public class TPSCamera : MonoBehaviour
     {
         if (cam == null) return;
 
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag(enemyTag);
-        Transform bestTarget = null;
-        Transform bestLockPoint = null;
-        float bestScore = Mathf.Infinity;
+        EnemyHitReceiver bester = null;
+        Transform besterPunkt = null;
+        float besteWertung = Mathf.Infinity;
 
-        foreach (GameObject enemy in enemies)
+        foreach (var gegner in FindObjectsByType<EnemyHitReceiver>(FindObjectsSortMode.None))
         {
-            Transform childLockPoint = FindChildLockPoint(enemy.transform);
-            Transform aimTransform = (childLockPoint != null) ? childLockPoint : enemy.transform;
+            if (!Waehlbar(gegner)) continue;
+            Transform punkt = FindChildLockPoint(gegner.transform);
+            Vector3 ort = punkt != null ? punkt.position : Zielpunkt(gegner);
 
-            float physicalDist = Vector3.Distance(target.position, aimTransform.position);
-            if (physicalDist > maxLockOnDistance) continue;
+            float weite = Vector3.Distance(target.position, ort);
+            if (weite > maxLockOnDistance) continue;
 
-            Vector3 screenPos = cam.WorldToViewportPoint(aimTransform.position);
-            if (screenPos.z < 0) continue;
+            Vector3 bild = cam.WorldToViewportPoint(ort);
+            if (bild.z < 0 || bild.x < 0 || bild.x > 1 || bild.y < 0 || bild.y > 1) continue;
 
-            if (screenPos.x < 0 || screenPos.x > 1 || screenPos.y < 0 || screenPos.y > 1) continue;
+            Vector3 von = cam.transform.position;
+            if (CastGefiltert(von, 0f, (ort - von).normalized, Vector3.Distance(von, ort), out var hindernis) && !hindernis.transform.IsChildOf(gegner.transform)) continue;
 
-            float distanceScore = physicalDist / maxLockOnDistance;
-            float screenScore = Vector2.Distance(new Vector2(0.5f, 0.5f), new Vector2(screenPos.x, screenPos.y)) * 2f;
-            float finalScore = (distanceScore * 0.6f) + (screenScore * 0.4f);
-
-            if (finalScore < bestScore)
+            float wertung = weite / maxLockOnDistance * 0.6f + Vector2.Distance(new Vector2(0.5f, 0.5f), bild) * 2f * 0.4f;
+            if (wertung < besteWertung)
             {
-                bestScore = finalScore;
-                bestTarget = enemy.transform;
-                bestLockPoint = childLockPoint;
+                besteWertung = wertung;
+                bester = gegner;
+                besterPunkt = punkt;
             }
         }
 
-        if (bestTarget != null)
+        if (bester != null)
         {
-            lockedTarget = bestTarget;
-            actualLockPoint = bestLockPoint;
+            gesperrtesZiel = bester;
+            lockedTarget = bester.transform;
+            actualLockPoint = besterPunkt;
             isLockedOn = true;
             if (lockOnUI != null) lockOnUI.gameObject.SetActive(true);
         }
+    }
+
+    private bool Waehlbar(EnemyHitReceiver gegner)
+    {
+        if (gegner == null || !gegner.isActiveAndEnabled || gegner.IsDead) return false;
+        var waechter = gegner.GetComponent<Waechter>();
+        return waechter == null || (waechter.Sichtbar && !waechter.Tot);
+    }
+
+    private Vector3 Zielpunkt(EnemyHitReceiver gegner)
+    {
+        var koerper = gegner.GetComponentInChildren<Collider>();
+        return koerper != null ? koerper.bounds.center : gegner.transform.position + Vector3.up * lockOnHeightOffset;
+    }
+
+    private Vector3 AktuellerZielpunkt()
+    {
+        return actualLockPoint != null ? actualLockPoint.position : Zielpunkt(gesperrtesZiel);
+    }
+
+    void OnGUI()
+    {
+        if (!isLockedOn || gesperrtesZiel == null || cam == null || Time.timeScale <= 0f) return;
+        if (lockOnUI != null && lockOnUI.gameObject.activeInHierarchy) return;
+        Vector3 bild = cam.WorldToViewportPoint(AktuellerZielpunkt());
+        if (bild.z <= 0f) return;
+        float s = Screen.height / 1080f;
+        var mitte = new Vector2(bild.x * Screen.width, (1f - bild.y) * Screen.height);
+        var farbe = GUI.color;
+        GUI.color = new Color(1f, 0.25f, 0.2f, 0.95f);
+        float r = 26f * s, lang = 14f * s, dick = 3f * s;
+        for (int x = -1; x <= 1; x += 2)
+        {
+            for (int y = -1; y <= 1; y += 2)
+            {
+                var ecke = mitte + new Vector2(x * r, y * r);
+                GUI.DrawTexture(new Rect(x < 0 ? ecke.x : ecke.x - lang, ecke.y - dick * 0.5f, lang, dick), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(ecke.x - dick * 0.5f, y < 0 ? ecke.y : ecke.y - lang, dick, lang), Texture2D.whiteTexture);
+            }
+        }
+        GUI.DrawTexture(new Rect(mitte.x - dick, mitte.y - dick, dick * 2f, dick * 2f), Texture2D.whiteTexture);
+        GUI.color = farbe;
     }
 
     private Transform FindChildLockPoint(Transform parent)
@@ -349,6 +402,7 @@ public class TPSCamera : MonoBehaviour
 
     private void UnlockTarget()
     {
+        gesperrtesZiel = null;
         lockedTarget = null;
         actualLockPoint = null;
         isLockedOn = false;
