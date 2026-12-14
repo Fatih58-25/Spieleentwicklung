@@ -37,12 +37,28 @@ public class RoboterWaffe : MonoBehaviour
     float zieltBis;
     float anschlag;
     bool greiftAn;
+    float gereiztBis;
+
+    public bool Gereizt => Time.time < gereiztBis;
+
+    public void Reizen(float dauer)
+    {
+        gereiztBis = Mathf.Max(gereiztBis, Time.time + dauer);
+    }
+
+    void Getroffen()
+    {
+        Reizen(30f);
+        foreach (var w in FindObjectsByType<RoboterWaffe>(FindObjectsSortMode.None))
+            if (w != this && (w.transform.position - transform.position).sqrMagnitude < 400f) w.Reizen(20f);
+    }
 
     void Start()
     {
         leben = GetComponent<EnemyHitReceiver>();
         patrouille = GetComponent<MaschinenPatrouille>();
         figur = GetComponentInChildren<Animator>();
+        if (leben != null) leben.onHit.AddListener(Getroffen);
         if (figur != null && figur.isHuman)
         {
             schulter = figur.GetBoneTransform(HumanBodyBones.RightUpperArm);
@@ -107,7 +123,9 @@ public class RoboterWaffe : MonoBehaviour
             held = FindFirstObjectByType<SpielerLeben>();
         }
         float weite = reichweite * (PlayerFaehigkeiten.Schleicht ? 0.4f : 1f);
-        greiftAn = held != null && !held.Tot && (held.transform.position - transform.position).sqrMagnitude < weite * weite && Frei(held.transform);
+        greiftAn = held != null && !held.Tot && (held.transform.position - transform.position).sqrMagnitude < weite * weite
+            && (Gereizt || !Friedenszone.Gilt(transform.position)) && Frei(held.transform);
+        if (greiftAn && Gereizt) Reizen(6f);
         bool benommen = leben != null && leben.IsStaggered;
         if (patrouille != null) patrouille.pausiert = greiftAn || benommen;
         if (!greiftAn || benommen)

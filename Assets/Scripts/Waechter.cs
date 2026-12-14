@@ -137,7 +137,7 @@ public class Waechter : MonoBehaviour
             float weite = Vector3.Distance(transform.position, spieler.transform.position);
             float sicht = sichtweite * (PlayerFaehigkeiten.Schleicht ? 0.4f : 1f);
             bool sieht = weite < sicht && Frei(spieler.transform);
-            if (immerFeindlich && sieht) wutBis = Mathf.Max(wutBis, Time.time + 6f);
+            if (immerFeindlich && sieht && !Friedenszone.Gilt(transform.position)) wutBis = Mathf.Max(wutBis, Time.time + 6f);
             else if (Wuetend && sieht) wutBis = Mathf.Max(wutBis, Time.time + 6f);
             if (Wuetend && weite < sichtweite * 1.8f) ziel = spieler.transform;
         }

@@ -27,8 +27,12 @@ public class RobotAI : MonoBehaviour
     private float stateTimer = 0f;
     private float orbitDirection = 2f; 
 
+    private float gereiztBis;
+
     void Start()
     {
+        var leben = GetComponent<EnemyHitReceiver>();
+        if (leben != null) leben.onHit.AddListener(() => gereiztBis = Time.time + 30f);
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
         
@@ -45,6 +49,14 @@ public class RobotAI : MonoBehaviour
     {
         if (agent == null || !agent.isOnNavMesh) return;
         if (player == null) return;
+
+        if (Friedenszone.Gilt(transform.position) && Time.time >= gereiztBis)
+        {
+            currentState = State.Idle;
+            agent.isStopped = true;
+            animator.SetFloat("Speed", 0f);
+            return;
+        }
 
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 

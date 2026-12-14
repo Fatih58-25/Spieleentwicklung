@@ -6860,13 +6860,13 @@ MonoBehaviour:
   hindernisse:
     serializedVersion: 2
     m_Bits: 4294967295
-  koerperRadius: 3.537258
-  koerperHoehe: 7.4999976
+  koerperRadius: 4.480527
+  koerperHoehe: 9.499998
   sichtweite: 15.5615425
   sicherheitsabstand: 4.149745
   ausweichwinkel: 35
   festhaengZeit: 4
-  stufenHoehe: 0.6
+  stufenHoehe: 4.275
   bewegteHindernisse: 1
   geschwindigkeitParameter: Speed
   pausiert: 0
@@ -6886,7 +6886,7 @@ MonoBehaviour:
   animationsWurzel: {fileID: 0}
   laufClip: {fileID: 0}
   stehClip: {fileID: 0}
-  schrittLaenge: 8.999998
+  schrittLaenge: 11.399999
   ueberblendZeit: 0.25
   stehZustand: Idle
   gehZustand: Walk
@@ -15749,13 +15749,13 @@ MonoBehaviour:
   hindernisse:
     serializedVersion: 2
     m_Bits: 4294967295
-  koerperRadius: 3.537258
-  koerperHoehe: 7.4999976
+  koerperRadius: 4.480527
+  koerperHoehe: 9.499998
   sichtweite: 15.5615425
   sicherheitsabstand: 4.149745
   ausweichwinkel: 35
   festhaengZeit: 4
-  stufenHoehe: 0.6
+  stufenHoehe: 4.275
   bewegteHindernisse: 1
   geschwindigkeitParameter: Speed
   pausiert: 0
@@ -15775,7 +15775,7 @@ MonoBehaviour:
   animationsWurzel: {fileID: 0}
   laufClip: {fileID: 0}
   stehClip: {fileID: 0}
-  schrittLaenge: 8.999998
+  schrittLaenge: 11.399999
   ueberblendZeit: 0.25
   stehZustand: Idle
   gehZustand: Walk
@@ -24606,7 +24606,7 @@ Transform:
   m_GameObject: {fileID: 749171513}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0000021851658, y: 4.38, z: 3.160026}
+  m_LocalPosition: {x: 0.000002229761, y: 4.3800006, z: 3.1599982}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46690,15 +46690,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalScale.x
-      value: 13.638459
+      value: 17.275383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalScale.y
-      value: 13.638459
+      value: 17.275383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalScale.z
-      value: 13.638459
+      value: 17.275383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalPosition.x
@@ -49939,15 +49939,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3173b4c6551cec9e09f12a243aee4ce9, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.3458381
+      value: 1.8352337
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3173b4c6551cec9e09f12a243aee4ce9, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3458381
+      value: 1.8352337
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3173b4c6551cec9e09f12a243aee4ce9, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3458381
+      value: 1.8352337
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3173b4c6551cec9e09f12a243aee4ce9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -59258,7 +59258,7 @@ Transform:
   m_GameObject: {fileID: 1696804664}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.000012486663, y: 4.3800006, z: 3.1600091}
+  m_LocalPosition: {x: -0.000014716428, y: 4.38, z: 3.1599975}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -64492,13 +64492,13 @@ MonoBehaviour:
   hindernisse:
     serializedVersion: 2
     m_Bits: 4294967295
-  koerperRadius: 2.3703885
-  koerperHoehe: 2.2
+  koerperRadius: 3.232348
+  koerperHoehe: 3
   sichtweite: 10.567638
   sicherheitsabstand: 2.818037
   ausweichwinkel: 35
   festhaengZeit: 4
-  stufenHoehe: 0.6
+  stufenHoehe: 1.3499999
   bewegteHindernisse: 1
   geschwindigkeitParameter: Speed
   pausiert: 0
@@ -64518,7 +64518,7 @@ MonoBehaviour:
   animationsWurzel: {fileID: 0}
   laufClip: {fileID: 0}
   stehClip: {fileID: 0}
-  schrittLaenge: 2.64
+  schrittLaenge: 3.6000001
   ueberblendZeit: 0.25
   stehZustand: idle
   gehZustand: Walk
@@ -67625,15 +67625,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalScale.x
-      value: 13.638459
+      value: 17.275383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalScale.y
-      value: 13.638459
+      value: 17.275383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalScale.z
-      value: 13.638459
+      value: 17.275383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 11918f99a1afef868b32cde2834f10be, type: 3}
       propertyPath: m_LocalPosition.x
@@ -74515,7 +74515,7 @@ RectTransform:
   m_GameObject: {fileID: 919132148952491359}
   m_LocalRotation: {x: -0, y: 0.9266724, z: -0, w: 0.37587008}
   m_LocalPosition: {x: 0, y: 0, z: -188}
-  m_LocalScale: {x: 0.3818772, y: 0.3818772, z: 0.3818772}
+  m_LocalScale: {x: 0.5346281, y: 0.5346281, z: 0.5346281}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8436404374745285154}
@@ -74560,7 +74560,7 @@ RectTransform:
   m_GameObject: {fileID: 919132148623115536}
   m_LocalRotation: {x: -0, y: 0.4471995, z: -0, w: 0.89443433}
   m_LocalPosition: {x: 0, y: 0, z: -168}
-  m_LocalScale: {x: 0.38187718, y: 0.38187718, z: 0.38187718}
+  m_LocalScale: {x: 0.5346279, y: 0.5346279, z: 0.5346279}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8436404374465962605}
@@ -75648,13 +75648,13 @@ MonoBehaviour:
   hindernisse:
     serializedVersion: 2
     m_Bits: 4294967295
-  koerperRadius: 1.5146558
-  koerperHoehe: 2
+  koerperRadius: 2.1205175
+  koerperHoehe: 2.7999992
   sichtweite: 10
   sicherheitsabstand: 2.5
   ausweichwinkel: 35
   festhaengZeit: 4
-  stufenHoehe: 0.6
+  stufenHoehe: 1.26
   bewegteHindernisse: 1
   geschwindigkeitParameter: Speed
   pausiert: 0
@@ -75674,7 +75674,7 @@ MonoBehaviour:
   animationsWurzel: {fileID: 0}
   laufClip: {fileID: 0}
   stehClip: {fileID: 0}
-  schrittLaenge: 2.4
+  schrittLaenge: 3.3599992
   ueberblendZeit: 0.25
   stehZustand: Idle
   gehZustand: Walk
@@ -75794,13 +75794,13 @@ MonoBehaviour:
   hindernisse:
     serializedVersion: 2
     m_Bits: 4294967295
-  koerperRadius: 1.5249472
-  koerperHoehe: 2.0000005
+  koerperRadius: 2.134926
+  koerperHoehe: 2.8000007
   sichtweite: 10
   sicherheitsabstand: 2.5
   ausweichwinkel: 35
   festhaengZeit: 4
-  stufenHoehe: 0.6
+  stufenHoehe: 1.26
   bewegteHindernisse: 1
   geschwindigkeitParameter: Speed
   pausiert: 0
@@ -75820,7 +75820,7 @@ MonoBehaviour:
   animationsWurzel: {fileID: 0}
   laufClip: {fileID: 0}
   stehClip: {fileID: 0}
-  schrittLaenge: 2.4000006
+  schrittLaenge: 3.3600008
   ueberblendZeit: 0.25
   stehZustand: Idle
   gehZustand: Walk
@@ -79118,7 +79118,7 @@ RectTransform:
   m_GameObject: {fileID: 2328756035303594317}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -207.7}
-  m_LocalScale: {x: 1.1530263, y: 1.1530263, z: 1.1530263}
+  m_LocalScale: {x: 1.515406, y: 1.515406, z: 1.515406}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1453202980598076404}
@@ -79581,7 +79581,7 @@ MonoBehaviour:
   animationsWurzel: {fileID: 3105997108782629879}
   laufClip: {fileID: 1827226128182048838, guid: bcd8311f3cc123e46842998d1325c216, type: 3}
   stehClip: {fileID: 1827226128182048838, guid: 40f61618b7da72a468c944bcc7136bee, type: 3}
-  schrittLaenge: 2.6903949
+  schrittLaenge: 3.5359473
   ueberblendZeit: 0.25
   stehZustand: Idle1
   gehZustand: WalkB
@@ -79623,13 +79623,13 @@ MonoBehaviour:
   hindernisse:
     serializedVersion: 2
     m_Bits: 4294967295
-  koerperRadius: 1.5692371
-  koerperHoehe: 3.5
+  koerperRadius: 2.0624259
+  koerperHoehe: 4.6
   sichtweite: 10
   sicherheitsabstand: 2.5
   ausweichwinkel: 35
   festhaengZeit: 4
-  stufenHoehe: 0.6
+  stufenHoehe: 2.07
   bewegteHindernisse: 1
   geschwindigkeitParameter: Speed
   pausiert: 0

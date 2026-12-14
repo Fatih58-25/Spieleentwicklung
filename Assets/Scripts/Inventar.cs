@@ -7,7 +7,8 @@ public enum GegenstandArt
     Sonstiges,
     Brief,
     Ring,
-    Schluessel
+    Schluessel,
+    Ruestung
 }
 
 public class InventarEintrag
@@ -254,6 +255,11 @@ public class Inventar : MonoBehaviour
     {
         if (e.art == GegenstandArt.Brief) return "Linksklick: lesen";
         if (e.art == GegenstandArt.Ring) return RingTraeger.HatRing ? "Linksklick: ausziehen (wird getragen)" : "Linksklick: anziehen";
+        if (e.art == GegenstandArt.Ruestung)
+        {
+            var r = FindFirstObjectByType<Ruestung>();
+            return r != null && r.Angelegt ? "Linksklick: ausziehen (wird getragen)" : "Linksklick: anziehen";
+        }
         return "Linksklick: ansehen";
     }
 
@@ -271,6 +277,11 @@ public class Inventar : MonoBehaviour
             if (rt == null) return;
             if (rt.traegtRing) rt.RingAblegen();
             else rt.RingAnlegen();
+        }
+        else if (e.art == GegenstandArt.Ruestung)
+        {
+            var r = FindFirstObjectByType<Ruestung>();
+            if (r != null) r.Setzen(!r.Angelegt);
         }
         else
         {
@@ -413,12 +424,12 @@ public class Inventar : MonoBehaviour
         for (int i = 0; i < eintraege.Count; i++)
         {
             var e = eintraege[i];
-            var zeile = new Rect(r.x + 30f, r.y + 80f + i * 68f, r.width - 60f, 60f);
+            var zeile = new Rect(r.x + 30f, r.y + 80f + i * 56f, r.width - 60f, 50f);
             if (zeile.Contains(Event.current.mousePosition)) hover = e;
             if (GUI.Button(zeile, e.anzeigeName + "   (" + AktionText(e) + ")", knopfStil)) Aktion(e);
         }
         string info = hover != null ? hover.beschreibung : "Klicke einen Gegenstand mit der linken Maustaste an.";
-        GUI.Label(new Rect(r.x + 40f, r.y + 80f + 5 * 68f + 6f, r.width - 80f, 80f), info, textStil);
+        GUI.Label(new Rect(r.x + 40f, r.y + 80f + Mathf.Max(5, eintraege.Count) * 56f + 8f, r.width - 80f, 80f), info, textStil);
         GUI.Label(new Rect(r.x, r.yMax - 44f, r.width, 36f), "[I] oder [Esc] schließen", kleinStil);
     }
 

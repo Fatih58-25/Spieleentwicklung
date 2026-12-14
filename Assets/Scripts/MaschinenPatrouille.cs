@@ -61,6 +61,7 @@ public class MaschinenPatrouille : MonoBehaviour
     float wartenBis;
     float tempoAktuell;
     float blockiertSeit;
+    float klemmSeit;
     float lenkSeite = 1f;
     Vector3 letzteRichtung = Vector3.forward;
 
@@ -499,11 +500,22 @@ public class MaschinenPatrouille : MonoBehaviour
             float freiVorn = FreieStrecke(vor);
             float erlaubt = freiVorn < koerperRadius * 0.7f ? 0f : 1f;
             Vector3 neuePos = transform.position + vor * tempoAktuell * ausrichtung * erlaubt * dt;
-            if (!fliegend && Eingeklemmt(neuePos + (Koerpermitte() - transform.position)))
+            if (!fliegend && Eingeklemmt(neuePos + (Koerpermitte() - transform.position)) && !Eingeklemmt(Koerpermitte()))
             {
                 neuePos = transform.position;
                 tempoAktuell = 0f;
+                klemmSeit += dt;
+                if (klemmSeit > 1f)
+                {
+                    klemmSeit = 0f;
+                    lenkSeite = -lenkSeite;
+                    hatZiel = false;
+                    wartenBis = uhr + 0.3f;
+                    Vector3 zurueck = neuePos - vor * 0.6f;
+                    if (!Eingeklemmt(zurueck + (Koerpermitte() - transform.position))) neuePos = zurueck;
+                }
             }
+            else if ((neuePos - transform.position).sqrMagnitude > 0.000001f) klemmSeit = 0f;
             float hoehe;
             if (fliegend)
             {

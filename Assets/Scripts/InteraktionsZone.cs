@@ -140,6 +140,7 @@ public abstract class InteraktionsZone : MonoBehaviour
     protected virtual void OnGUI()
     {
         if (promptText != null || promptGruppe != null) return;
+        if (Time.timeScale <= 0f) return;
         string text = AktuellerText();
         if (string.IsNullOrEmpty(text)) return;
         if (stil == null)

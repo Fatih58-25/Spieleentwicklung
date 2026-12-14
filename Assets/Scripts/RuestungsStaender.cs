@@ -7,17 +7,23 @@ public class RuestungsStaender : InteraktionsZone
 
     protected override string HinweisText()
     {
-        return ruestung != null && ruestung.Angelegt ? "E: Rüstung ablegen" : "E: Rüstung anziehen";
+        return "[" + Tasten.Anzeige(Tasten.Aktion.Interagieren) + "] Rüstung anziehen";
     }
 
     protected override bool KannInteragieren()
     {
-        return ruestung != null;
+        return ruestung != null && !Inventar.Hat(Ruestung.Kennung);
     }
 
     protected override void Interagieren()
     {
-        ruestung.Setzen(!ruestung.Angelegt);
-        if (anzeige != null) anzeige.SetActive(!ruestung.Angelegt);
+        ruestung.Setzen(true);
+        Meldung("Rüstung angelegt. Im Inventar [" + Tasten.Anzeige(Tasten.Aktion.Inventar) + "] kannst du sie aus- und wieder anziehen.", 4f);
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+        if (anzeige != null && anzeige.activeSelf == Inventar.Hat(Ruestung.Kennung)) anzeige.SetActive(!anzeige.activeSelf);
     }
 }

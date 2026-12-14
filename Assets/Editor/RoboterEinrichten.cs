@@ -64,10 +64,10 @@ public static class RoboterEinrichten
         var animator = w.animator;
         bool mensch = animator != null && animator.avatar != null && animator.avatar.isHuman;
         int.TryParse(w.name.Substring(w.name.LastIndexOf('_') + 1), out int nummer);
-        w.transform.localScale = Vector3.one * (mensch ? 1.25f : 1.18f);
-        w.gehTempo = mensch ? 2.2f : 1.9f;
-        w.laufTempo = mensch ? 7.5f : 6f;
-        w.nahBereich = mensch ? 2.9f : 3.7f;
+        w.transform.localScale = Vector3.one * (mensch ? 1.65f : 1.55f);
+        w.gehTempo = mensch ? 2.8f : 2.4f;
+        w.laufTempo = mensch ? 8.5f : 7f;
+        w.nahBereich = mensch ? 3.6f : 4.7f;
         EditorUtility.SetDirty(w.transform);
         if (mensch && nummer % 4 == 2)
         {
@@ -120,8 +120,8 @@ public static class RoboterEinrichten
         w.lichtschwert = traeger;
         w.animator.runtimeAnimatorController = Schwertsteuerung();
         w.schiesst = false;
-        w.nahBereich = 3.3f;
-        w.laufTempo = 8.5f;
+        w.nahBereich = 4.2f;
+        w.laufTempo = 9.5f;
         w.schlagDauer = 1.1f;
         w.schlagVarianten = 3;
         w.schlagPause = new Vector2(0.15f, 0.6f);
@@ -308,13 +308,13 @@ public static class RoboterEinrichten
     static void Groesse(MaschinenPatrouille p)
     {
         var go = p.gameObject;
-        float ziel = go.name.StartsWith("robot-spider") ? 2f
-            : go.name.StartsWith("RedEye") ? 2.2f
-            : go.name.Contains("Trooper") ? 2.5f
-            : go.name.Contains("Beast") ? 3.5f
-            : go.name.StartsWith("flyin") ? 7.5f
-            : go.name.Contains("Props") ? 1.4f
-            : go.name.Contains("ToiletMech") ? 3f : 0f;
+        float ziel = go.name.StartsWith("robot-spider") ? 2.8f
+            : go.name.StartsWith("RedEye") ? 3f
+            : go.name.Contains("Trooper") ? 3.3f
+            : go.name.Contains("Beast") ? 4.6f
+            : go.name.StartsWith("flyin") ? 9.5f
+            : go.name.Contains("Props") ? 1.9f
+            : go.name.Contains("ToiletMech") ? 4f : 0f;
         if (ziel <= 0f) return;
         var b = new Bounds();
         bool erst = true;
@@ -329,6 +329,8 @@ public static class RoboterEinrichten
         if (erst || b.size.y < 0.05f) return;
         float f = ziel / b.size.y;
         Debug.Log("Spiel: Groesse " + go.name + " " + b.size.y.ToString("F2") + " -> " + ziel);
+        p.stufenHoehe = Mathf.Max(p.stufenHoehe, ziel * 0.45f);
+        EditorUtility.SetDirty(p);
         if (Mathf.Abs(f - 1f) < 0.03f) return;
         go.transform.localScale *= f;
         p.koerperRadius *= f;

@@ -24,6 +24,7 @@ public class Ruestung : MonoBehaviour
     public Vector3 rueckenVersatz;
 
     public const float Verbesserung = 1.25f;
+    public const string Kennung = "Ruestung";
 
     public bool Angelegt { get; private set; }
 
@@ -42,6 +43,8 @@ public class Ruestung : MonoBehaviour
     {
         if (an != Angelegt) Verstaerken(an ? Verbesserung : 1f);
         Angelegt = an;
+        if (an && Application.isPlaying && !Inventar.Hat(Kennung))
+            Inventar.Hinzufuegen(Kennung, "Titanrüstung", "Schwere Rüstung mit zwei Armschilden. Mit ihr bist du stärker und kannst blocken.", GegenstandArt.Ruestung, null);
         if (angelegt != null) angelegt.SetActive(an);
         if (faehigkeiten.rueckenHalter != null) faehigkeiten.rueckenHalter.localPosition = rueckenRuhe + (an ? rueckenVersatz : Vector3.zero);
     }

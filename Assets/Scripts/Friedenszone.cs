@@ -1,0 +1,16 @@
+using UnityEngine;
+
+public static class Friedenszone
+{
+    const float MitteX = -165f;
+    const float MitteZ = -1261f;
+    const float Innen = 920f;
+    const float Aussen = 1600f;
+
+    public static bool Gilt(Vector3 ort)
+    {
+        float x = ort.x - MitteX, z = ort.z - MitteZ;
+        float weite = x * x + z * z;
+        return weite > Innen * Innen && weite < Aussen * Aussen;
+    }
+}
