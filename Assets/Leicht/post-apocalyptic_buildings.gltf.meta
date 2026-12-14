@@ -1,0 +1,88 @@
+fileFormatVersion: 2
+guid: 69cece2b0f2c55a4cbd67d11a4f5c1e6
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\post-apocalyptic_buildings.bin
+    assetPath: Assets\Leicht\post-apocalyptic_buildings.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_2.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_2.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_0.jpg
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_0.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_1.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_7.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_7.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_5.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_5.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_6.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_6.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_10.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_10.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_8.jpg
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_8.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_9.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_9.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_13.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_13.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_11.jpg
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_11.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_12.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_12.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_3.jpg
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_3.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_4.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_4.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_16.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_16.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_14.jpg
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_14.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_15.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_15.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_17.png
+    assetPath: Assets\Leicht\Bilder\post-apocalyptic_buildings\Image_17.png
+  reportItems:
+  - type: 2
+    code: 31
+    messages: []

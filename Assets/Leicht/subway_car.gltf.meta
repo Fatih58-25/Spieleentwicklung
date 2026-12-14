@@ -1,0 +1,136 @@
+fileFormatVersion: 2
+guid: 153bea1896cf46e44a7f1167c7ef5117
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\subway_car.bin
+    assetPath: Assets\Leicht\subway_car.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_26.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_26.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_24.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_24.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_25.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_25.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_2.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_2.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_3.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_3.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_1.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_0.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_0.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_19.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_19.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_18.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_18.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_16.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_16.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_17.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_17.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_14.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_14.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_15.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_15.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_30.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_30.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_29.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_29.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_28.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_28.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_27.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_27.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_6.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_6.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_5.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_5.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_4.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_4.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_23.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_23.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_22.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_22.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_20.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_20.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_21.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_21.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_13.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_13.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_12.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_12.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_11.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_11.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_10.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_10.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_9.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_9.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_7.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_7.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\subway_car\Image_8.png
+    assetPath: Assets\Leicht\Bilder\subway_car\Image_8.png
+  reportItems:
+  - type: 2
+    code: 31
+    messages: []
+  - type: 2
+    code: 31
+    messages: []
+  - type: 2
+    code: 31
+    messages: []
+  - type: 2
+    code: 31
+    messages: []

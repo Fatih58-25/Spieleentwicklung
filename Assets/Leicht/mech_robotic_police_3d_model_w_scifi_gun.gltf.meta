@@ -1,0 +1,167 @@
+fileFormatVersion: 2
+guid: af709fb508df9e345822df46ac559f54
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\mech_robotic_police_3d_model_w_scifi_gun.bin
+    assetPath: Assets\Leicht\mech_robotic_police_3d_model_w_scifi_gun.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_2.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_2.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_3.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_3.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_0.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_0.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_1.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_6.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_6.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_7.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_7.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_4.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_4.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_5.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_5.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_10.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_10.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_11.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_11.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_8.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_8.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_9.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_9.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_22.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_22.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_23.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_23.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_20.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_20.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_21.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_21.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_26.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_26.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_27.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_27.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_24.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_24.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_25.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_25.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_30.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_30.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_31.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_31.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_28.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_28.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_29.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_29.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_38.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_38.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_39.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_39.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_36.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_36.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_37.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_37.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_42.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_42.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_43.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_43.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_40.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_40.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_41.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_41.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_14.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_14.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_15.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_15.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_12.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_12.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_13.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_13.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_18.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_18.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_19.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_19.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_16.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_16.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_17.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_17.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_34.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_34.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_35.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_35.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_32.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_32.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_33.png
+    assetPath: Assets\Leicht\Bilder\mech_robotic_police_3d_model_w_scifi_gun\Image_33.png
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_emissive_strength

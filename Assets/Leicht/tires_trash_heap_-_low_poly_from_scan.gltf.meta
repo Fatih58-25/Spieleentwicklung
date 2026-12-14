@@ -1,0 +1,53 @@
+fileFormatVersion: 2
+guid: a504350a12518b241b90d83353d9f2cc
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\tires_trash_heap_-_low_poly_from_scan.bin
+    assetPath: Assets\Leicht\tires_trash_heap_-_low_poly_from_scan.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_5.jpg
+    assetPath: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_5.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_4.png
+    assetPath: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_4.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_3.jpg
+    assetPath: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_3.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_2.jpg
+    assetPath: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_2.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_1.png
+    assetPath: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_0.jpg
+    assetPath: Assets\Leicht\Bilder\tires_trash_heap_-_low_poly_from_scan\Image_0.jpg
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular

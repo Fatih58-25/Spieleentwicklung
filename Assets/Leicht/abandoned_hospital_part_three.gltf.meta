@@ -1,0 +1,530 @@
+fileFormatVersion: 2
+guid: d24dc1307c131024d98469a9f59a4d67
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\abandoned_hospital_part_three.bin
+    assetPath: Assets\Leicht\abandoned_hospital_part_three.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_162.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_162.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_161.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_161.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_164.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_164.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_163.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_163.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_33.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_33.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_32.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_32.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_116.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_116.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_115.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_115.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_1.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_0.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_0.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_3.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_3.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_2.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_2.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_120.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_120.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_119.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_119.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_122.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_122.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_121.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_121.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_28.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_28.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_27.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_27.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_39.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_39.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_38.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_38.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_124.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_124.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_123.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_123.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_112.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_112.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_111.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_111.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_126.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_126.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_125.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_125.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_128.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_128.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_127.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_127.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_135.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_135.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_134.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_134.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_69.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_69.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_68.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_68.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_37.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_37.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_36.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_36.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_47.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_47.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_46.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_46.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_90.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_90.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_89.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_89.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_73.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_73.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_72.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_72.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_75.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_75.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_74.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_74.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_11.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_11.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_10.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_10.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_35.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_35.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_34.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_34.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_94.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_94.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_93.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_93.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_92.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_92.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_91.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_91.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_108.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_108.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_107.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_107.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_5.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_5.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_4.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_4.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_7.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_7.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_6.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_6.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_137.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_137.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_136.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_136.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_148.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_148.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_147.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_147.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_156.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_156.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_155.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_155.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_154.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_154.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_157.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_157.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_158.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_158.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_160.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_160.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_159.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_159.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_13.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_13.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_12.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_12.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_19.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_19.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_18.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_18.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_81.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_81.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_80.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_80.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_41.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_41.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_40.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_40.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_43.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_43.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_42.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_42.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_49.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_49.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_48.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_48.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_31.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_31.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_57.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_57.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_56.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_56.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_114.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_114.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_113.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_113.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_9.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_9.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_8.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_8.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_15.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_15.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_14.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_14.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_17.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_17.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_16.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_16.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_21.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_21.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_20.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_20.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_24.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_24.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_23.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_23.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_26.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_26.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_25.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_25.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_30.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_30.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_29.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_29.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_45.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_45.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_44.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_44.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_51.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_51.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_50.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_50.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_53.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_53.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_52.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_52.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_55.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_55.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_54.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_54.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_59.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_59.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_58.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_58.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_61.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_61.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_60.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_60.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_63.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_63.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_62.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_62.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_65.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_65.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_64.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_64.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_67.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_67.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_66.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_66.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_71.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_71.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_70.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_70.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_77.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_77.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_76.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_76.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_79.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_79.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_78.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_78.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_82.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_82.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_84.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_84.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_83.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_83.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_86.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_86.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_85.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_85.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_88.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_88.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_87.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_87.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_96.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_96.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_95.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_95.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_98.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_98.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_97.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_97.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_100.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_100.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_99.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_99.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_102.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_102.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_101.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_101.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_104.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_104.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_103.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_103.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_106.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_106.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_105.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_105.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_110.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_110.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_109.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_109.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_118.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_118.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_117.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_117.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_130.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_130.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_129.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_129.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_131.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_131.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_133.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_133.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_132.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_132.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_139.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_139.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_138.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_138.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_141.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_141.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_140.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_140.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_144.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_144.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_143.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_143.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_146.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_146.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_145.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_145.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_150.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_150.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_149.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_149.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_152.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_152.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_153.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_153.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_151.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_151.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_142.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_142.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_22.png
+    assetPath: Assets\Leicht\Bilder\abandoned_hospital_part_three\Image_22.png
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_emissive_strength

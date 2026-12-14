@@ -1,0 +1,55 @@
+fileFormatVersion: 2
+guid: f8f8d3c63a173a3409f8ae401fb5d1a0
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\abandoned_city_street_for_games-2.bin
+    assetPath: Assets\Leicht\abandoned_city_street_for_games-2.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_3.png
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_3.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_2.png
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_2.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_1.png
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_0.png
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_0.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_4.png
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_4.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_5.png
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_5.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_6.jpg
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_6.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_7.png
+    assetPath: Assets\Leicht\Bilder\abandoned_city_street_for_games-2\Image_7.png
+  reportItems: []

@@ -1,0 +1,76 @@
+fileFormatVersion: 2
+guid: 32e07763118423f4d8db4b78aaf81a48
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\realistic_scene_3d.bin
+    assetPath: Assets\Leicht\realistic_scene_3d.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_2.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_2.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_0.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_0.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_1.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_5.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_5.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_3.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_3.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_4.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_4.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_8.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_8.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_6.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_6.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_7.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_7.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_11.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_11.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_9.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_9.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_10.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_10.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_14.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_14.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_12.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_12.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\realistic_scene_3d\Image_13.png
+    assetPath: Assets\Leicht\Bilder\realistic_scene_3d\Image_13.png
+  reportItems: []

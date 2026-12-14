@@ -1,0 +1,87 @@
+fileFormatVersion: 2
+guid: 38da4938152a14643acc1c0edc773a49
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\restro_old.bin
+    assetPath: Assets\Leicht\restro_old.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_7.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_7.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_8.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_8.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_6.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_6.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_7.001.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_7.001.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_4.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_4.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_5.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_5.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_3.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_3.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_4.001.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_4.001.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_1.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_1.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_2.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_2.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_0.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_0.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_1.001.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_1.001.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_10.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_10.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_11.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_11.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_9.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_9.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\restro_old\Image_10.001.png
+    assetPath: Assets\Leicht\Bilder\restro_old\Image_10.001.png
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_ior

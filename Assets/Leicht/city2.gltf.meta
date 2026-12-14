@@ -1,0 +1,305 @@
+fileFormatVersion: 2
+guid: 4cbe39754cc6e7649919d6f84b29e8de
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\city2.bin
+    assetPath: Assets\Leicht\city2.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_0.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_0.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_1.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_1.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_2.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_2.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_4.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_4.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_3.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_3.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_5.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_5.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_7.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_7.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_6.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_6.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_9.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_9.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_8.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_8.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_11.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_11.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_10.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_10.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_13.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_13.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_12.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_12.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_15.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_15.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_14.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_14.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_17.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_17.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_16.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_16.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_20.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_20.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_19.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_19.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_18.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_18.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_22.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_22.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_21.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_21.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_24.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_24.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_23.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_23.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_26.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_26.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_25.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_25.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_28.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_28.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_27.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_27.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_30.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_30.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_29.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_29.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_33.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_33.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_32.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_32.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_31.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_31.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_35.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_35.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_34.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_34.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_37.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_37.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_36.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_36.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_39.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_39.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_38.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_38.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_43.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_43.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_42.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_42.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_41.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_41.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_40.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_40.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_45.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_45.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_44.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_44.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_46.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_46.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_47.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_47.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_50.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_50.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_48.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_48.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_49.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_49.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_51.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_51.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_52.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_52.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_54.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_54.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_53.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_53.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_56.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_56.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_55.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_55.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_58.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_58.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_57.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_57.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_59.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_59.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_62.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_62.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_61.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_61.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_60.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_60.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_63.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_63.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_64.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_64.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_66.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_66.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_65.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_65.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_68.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_68.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_67.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_67.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_70.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_70.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_69.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_69.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_71.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_71.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_73.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_73.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_72.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_72.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_75.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_75.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_74.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_74.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_77.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_77.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_76.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_76.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_79.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_79.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_78.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_78.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_81.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_81.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_80.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_80.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_82.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_82.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_83.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_83.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_84.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_84.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_85.png
+    assetPath: Assets\Leicht\Bilder\city2\Image_85.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_87.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_87.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_86.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_86.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_89.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_89.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\city2\Image_88.jpg
+    assetPath: Assets\Leicht\Bilder\city2\Image_88.jpg
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular

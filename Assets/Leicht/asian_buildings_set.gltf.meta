@@ -1,0 +1,626 @@
+fileFormatVersion: 2
+guid: 9119329896d2cc9489ba8377351249e4
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Leicht\asian_buildings_set.bin
+    assetPath: Assets\Leicht\asian_buildings_set.bin
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_157.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_157.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_156.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_156.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_159.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_159.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_158.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_158.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_161.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_161.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_160.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_160.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_163.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_163.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_162.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_162.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_165.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_165.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_164.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_164.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_167.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_167.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_166.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_166.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_169.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_169.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_168.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_168.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_171.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_171.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_170.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_170.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_173.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_173.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_172.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_172.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_175.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_175.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_174.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_174.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_177.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_177.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_176.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_176.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_179.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_179.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_178.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_178.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_181.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_181.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_180.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_180.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_183.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_183.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_182.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_182.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_185.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_185.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_184.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_184.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_187.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_187.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_186.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_186.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_189.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_189.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_188.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_188.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_191.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_191.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_190.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_190.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_196.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_196.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_195.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_195.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_194.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_194.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_192.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_192.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_193.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_193.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_104.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_104.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_103.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_103.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_106.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_106.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_105.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_105.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_108.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_108.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_107.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_107.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_110.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_110.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_109.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_109.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_112.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_112.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_111.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_111.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_114.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_114.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_113.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_113.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_115.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_115.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_117.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_117.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_116.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_116.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_119.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_119.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_118.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_118.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_121.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_121.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_120.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_120.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_123.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_123.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_122.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_122.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_125.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_125.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_124.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_124.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_127.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_127.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_126.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_126.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_129.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_129.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_128.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_128.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_131.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_131.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_130.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_130.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_133.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_133.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_132.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_132.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_135.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_135.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_134.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_134.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_137.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_137.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_136.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_136.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_139.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_139.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_138.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_138.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_141.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_141.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_140.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_140.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_143.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_143.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_142.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_142.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_145.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_145.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_144.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_144.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_147.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_147.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_146.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_146.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_149.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_149.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_148.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_148.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_151.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_151.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_150.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_150.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_153.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_153.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_152.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_152.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_155.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_155.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_154.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_154.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_44.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_44.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_43.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_43.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_46.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_46.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_45.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_45.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_48.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_48.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_47.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_47.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_50.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_50.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_49.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_49.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_52.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_52.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_51.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_51.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_54.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_54.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_53.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_53.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_1.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_1.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_0.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_0.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_56.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_56.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_55.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_55.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_58.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_58.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_57.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_57.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_60.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_60.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_59.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_59.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_64.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_64.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_63.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_63.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_66.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_66.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_65.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_65.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_62.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_62.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_61.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_61.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_68.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_68.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_67.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_67.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_70.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_70.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_69.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_69.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_72.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_72.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_71.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_71.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_74.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_74.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_73.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_73.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_76.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_76.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_75.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_75.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_78.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_78.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_77.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_77.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_80.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_80.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_79.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_79.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_82.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_82.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_81.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_81.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_84.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_84.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_83.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_83.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_86.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_86.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_85.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_85.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_88.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_88.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_87.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_87.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_90.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_90.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_89.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_89.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_92.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_92.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_91.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_91.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_94.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_94.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_93.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_93.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_96.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_96.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_95.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_95.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_98.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_98.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_97.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_97.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_100.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_100.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_99.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_99.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_102.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_102.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_101.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_101.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_3.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_3.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_2.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_2.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_5.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_5.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_4.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_4.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_7.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_7.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_6.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_6.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_9.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_9.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_8.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_8.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_11.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_11.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_10.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_10.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_15.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_15.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_14.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_14.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_17.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_17.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_16.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_16.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_21.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_21.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_20.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_20.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_23.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_23.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_22.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_22.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_19.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_19.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_18.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_18.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_25.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_25.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_24.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_24.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_27.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_27.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_26.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_26.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_29.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_29.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_28.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_28.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_31.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_31.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_30.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_30.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_33.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_33.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_32.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_32.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_35.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_35.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_34.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_34.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_37.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_37.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_36.png
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_36.png
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_39.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_39.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_38.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_38.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_41.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_41.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_40.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_40.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_42.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_42.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_13.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_13.jpg
+  - type: 1
+    originalUri: Assets\Leicht\Bilder\asian_buildings_set\Image_12.jpg
+    assetPath: Assets\Leicht\Bilder\asian_buildings_set\Image_12.jpg
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular
