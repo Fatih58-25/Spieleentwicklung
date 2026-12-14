@@ -14,6 +14,7 @@ public abstract class InteraktionsZone : MonoBehaviour
 
     static readonly List<InteraktionsZone> inReichweite = new List<InteraktionsZone>();
     static Transform spielerTransform;
+    static InteraktionsZone sprecher;
 
     protected bool imBereich;
     string meldung;
@@ -25,6 +26,7 @@ public abstract class InteraktionsZone : MonoBehaviour
     {
         inReichweite.Clear();
         spielerTransform = null;
+        sprecher = null;
         GlobalGesperrt = false;
     }
 
@@ -40,6 +42,20 @@ public abstract class InteraktionsZone : MonoBehaviour
     {
         meldung = text;
         meldungBis = Time.unscaledTime + sekunden;
+        sprecher = this;
+    }
+
+    public static void AlleVerlassen()
+    {
+        foreach (var z in inReichweite)
+            if (z != null) z.imBereich = false;
+        inReichweite.Clear();
+    }
+
+    protected void Verlassen()
+    {
+        imBereich = false;
+        inReichweite.Remove(this);
     }
 
     protected void Beenden()
@@ -113,6 +129,7 @@ public abstract class InteraktionsZone : MonoBehaviour
     protected string AktuellerText()
     {
         if (Time.unscaledTime < meldungBis) return meldung;
+        if (sprecher != null && sprecher != this && sprecher.isActiveAndEnabled && Time.unscaledTime < sprecher.meldungBis) return null;
         if (GlobalGesperrt) return null;
         if (!imBereich) return null;
         if (!KannInteragieren()) return null;

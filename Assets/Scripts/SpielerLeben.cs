@@ -53,6 +53,11 @@ public class SpielerLeben : MonoBehaviour, IDamageable
         if (!Tot && Time.time - letzterTreffer > 4f) Leben = Mathf.Min(maxLeben, Leben + erholung * Time.deltaTime);
     }
 
+    public void Ausruhen()
+    {
+        if (!Tot) Leben = maxLeben;
+    }
+
     public bool TakeHit(HitInfo hit)
     {
         if (Tot) return false;

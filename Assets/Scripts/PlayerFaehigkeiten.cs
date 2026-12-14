@@ -115,19 +115,6 @@ public class PlayerFaehigkeiten : MonoBehaviour
             float ziel = Blockt || stoss ? 1f : 0f;
             animator.SetLayerWeight(ebene, Mathf.MoveTowards(animator.GetLayerWeight(ebene), ziel, Time.deltaTime * 8f));
         }
-        if (schild != null)
-        {
-            bool sichtbar = SchildOben && (ruestung == null || !ruestung.Angelegt);
-            if (schild.activeSelf != sichtbar) schild.SetActive(sichtbar);
-            var hand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
-            if (sichtbar && hand != null)
-            {
-                Vector3 mitte = transform.position + transform.forward * 0.55f;
-                mitte.y = Mathf.Lerp(hand.position.y, transform.position.y + controller.center.y + 0.15f, 0.6f);
-                schild.transform.position = mitte;
-                schild.transform.rotation = transform.rotation;
-            }
-        }
         if (kamera != null)
         {
             float ziel = Schleicht ? kameraHoehe - kameraAbsenkung : kameraHoehe;
@@ -164,6 +151,7 @@ public class PlayerFaehigkeiten : MonoBehaviour
 
     public void Blocken(bool an)
     {
+        an &= ruestung != null && ruestung.Angelegt;
         if (an && !Blockt && ebene >= 0) animator.CrossFadeInFixedTime(SchildState, 0.1f, ebene);
         Blockt = an;
     }

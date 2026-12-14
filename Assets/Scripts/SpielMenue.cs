@@ -393,7 +393,7 @@ public class SpielMenue : MonoBehaviour
             if (Knopf(new Rect(sx + 280f * s, sy, 180f * s, 48f * s), warten == a ? "Taste drücken" : global::Tasten.Anzeige(a), warten == a)) warten = a;
         }
         float unten = y + je * 56f * s + 10f * s;
-        GUI.Label(new Rect(x, unten, b, 40f * s), "Fest: linke Maustaste Angriff, rechte Maustaste Schild, ESC Menü", text);
+        GUI.Label(new Rect(x, unten, b, 40f * s), "Fest: linke Maustaste Angriff, rechte Maustaste Schild (mit Rüstung), ESC Menü", text);
         if (Knopf(new Rect(x + b - 300f * s, unten + 46f * s, 300f * s, 50f * s), "Standardtasten")) global::Tasten.Zuruecksetzen();
     }
 

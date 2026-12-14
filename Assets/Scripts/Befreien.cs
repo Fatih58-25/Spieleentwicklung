@@ -78,6 +78,7 @@ public class Befreien : MonoBehaviour
 
     void Versetzen(Vector3 ziel)
     {
+        InteraktionsZone.AlleVerlassen();
         controller.enabled = false;
         transform.position = ziel + Vector3.up * 0.3f;
         controller.enabled = true;

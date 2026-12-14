@@ -42,6 +42,7 @@ public static class RoboterEinrichten
             }
             foreach (var p in Object.FindObjectsByType<MaschinenPatrouille>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
+                Groesse(p);
                 if (p.name.Contains("Props")) continue;
                 if (Gang(p.gameObject)) gang++;
                 Effekte(Treffbar(p.gameObject));
@@ -63,6 +64,11 @@ public static class RoboterEinrichten
         var animator = w.animator;
         bool mensch = animator != null && animator.avatar != null && animator.avatar.isHuman;
         int.TryParse(w.name.Substring(w.name.LastIndexOf('_') + 1), out int nummer);
+        w.transform.localScale = Vector3.one * (mensch ? 1.25f : 1.18f);
+        w.gehTempo = mensch ? 2.2f : 1.9f;
+        w.laufTempo = mensch ? 7.5f : 6f;
+        w.nahBereich = mensch ? 2.9f : 3.7f;
+        EditorUtility.SetDirty(w.transform);
         if (mensch && nummer % 4 == 2)
         {
             SchwertGeben(w, nummer);
@@ -114,8 +120,8 @@ public static class RoboterEinrichten
         w.lichtschwert = traeger;
         w.animator.runtimeAnimatorController = Schwertsteuerung();
         w.schiesst = false;
-        w.nahBereich = 2.8f;
-        w.laufTempo = 7.5f;
+        w.nahBereich = 3.3f;
+        w.laufTempo = 8.5f;
         w.schlagDauer = 1.1f;
         w.schlagVarianten = 3;
         w.schlagPause = new Vector2(0.15f, 0.6f);
@@ -277,7 +283,7 @@ public static class RoboterEinrichten
         waffe.selbststaendig = true;
         if (spinne)
         {
-            waffe.muendung = Punkt(go.transform, "Muendung", go.transform.position + go.transform.rotation * new Vector3(0f, 1.22f, 0.88f));
+            waffe.muendung = Punkt(go.transform, "Muendung", go.transform.TransformPoint(new Vector3(0f, 4.38f, 3.16f)));
         }
         else if (mech)
         {
@@ -297,6 +303,45 @@ public static class RoboterEinrichten
         }
         EditorUtility.SetDirty(waffe);
         return true;
+    }
+
+    static void Groesse(MaschinenPatrouille p)
+    {
+        var go = p.gameObject;
+        float ziel = go.name.StartsWith("robot-spider") ? 2f
+            : go.name.StartsWith("RedEye") ? 2.2f
+            : go.name.Contains("Trooper") ? 2.5f
+            : go.name.Contains("Beast") ? 3.5f
+            : go.name.StartsWith("flyin") ? 7.5f
+            : go.name.Contains("Props") ? 1.4f
+            : go.name.Contains("ToiletMech") ? 3f : 0f;
+        if (ziel <= 0f) return;
+        var b = new Bounds();
+        bool erst = true;
+        foreach (var r in go.GetComponentsInChildren<Renderer>())
+        {
+            if (!(r is MeshRenderer) && !(r is SkinnedMeshRenderer)) continue;
+            bool waffe = false;
+            for (var k = r.transform; k != go.transform; k = k.parent) waffe |= k.name == "Gewehr" || k.name == "Lichtschwert";
+            if (waffe) continue;
+            if (erst) { b = r.bounds; erst = false; } else b.Encapsulate(r.bounds);
+        }
+        if (erst || b.size.y < 0.05f) return;
+        float f = ziel / b.size.y;
+        Debug.Log("Spiel: Groesse " + go.name + " " + b.size.y.ToString("F2") + " -> " + ziel);
+        if (Mathf.Abs(f - 1f) < 0.03f) return;
+        go.transform.localScale *= f;
+        p.koerperRadius *= f;
+        p.koerperHoehe *= f;
+        p.bodenAbstand *= f;
+        var lauf = go.GetComponent<MaschinenLaufanimation>();
+        if (lauf != null)
+        {
+            lauf.schrittLaenge *= f;
+            EditorUtility.SetDirty(lauf);
+        }
+        EditorUtility.SetDirty(go.transform);
+        EditorUtility.SetDirty(p);
     }
 
     static RoboterWaffe Waffe(GameObject go)

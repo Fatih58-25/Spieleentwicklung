@@ -95,6 +95,14 @@ public class TPSCamera : MonoBehaviour
         if (lockOnUI != null) lockOnUI.gameObject.SetActive(false);
     }
 
+    public void Springen(float drehung)
+    {
+        currentRotationY = drehung;
+        currentRotationX = 18f;
+        pivotYVelocity = 0f;
+        pivotInit = false;
+    }
+
     void Update()
     {
         bool lockPressed = Time.timeScale > 0f && Tasten.Gedrueckt(Tasten.Aktion.Zielen);

@@ -10,6 +10,7 @@ public class Karte : MonoBehaviour
     const int Hoechstzahl = 9;
     const float Hoechstzoom = 16f;
     const string Speicher = "Wegpunkte";
+    const string Zielspeicher = "Wegziel";
 
     static Karte instanz;
 
@@ -41,6 +42,9 @@ public class Karte : MonoBehaviour
     Transform spieler;
     GegenstandAufheben[] schluessel;
     Texture2D pfeil;
+    string wegziel = "";
+    float angekommenBis;
+    string angekommen = "";
 
     readonly List<Vector3> punkte = new List<Vector3>();
     bool dreiD;
@@ -72,6 +76,7 @@ public class Karte : MonoBehaviour
     public bool DreiD => dreiD;
     public float Zoom => zoom;
     public IReadOnlyList<Vector3> Wegpunkte => punkte;
+    public string Wegziel => wegziel;
 
     static Rect Ansicht => new Rect(20f, 62f, Screen.width - 40f, Screen.height - 130f);
     static Rect Umschalter => new Rect(Screen.width - 220f, 14f, 200f, 38f);
@@ -110,9 +115,11 @@ public class Karte : MonoBehaviour
         }
         if (k.vKey.wasPressedThisFrame) Umschalten();
         if (k.fKey.wasPressedThisFrame) ZumSpieler();
+        if (k.hKey.wasPressedThisFrame) NachHause();
         if (k.deleteKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame)
         {
             punkte.Clear();
+            wegziel = "";
             Sichern();
         }
         Tasten(k);
@@ -287,6 +294,7 @@ public class Karte : MonoBehaviour
             if (h.distance >= naechster || h.collider.name == "Grenze") continue;
             naechster = h.distance;
             welt = h.point;
+            if (welt.y > 400f) welt.y = 0f;
         }
         if (naechster < float.MaxValue) return true;
         if (!new Plane(Vector3.up, Vector3.zero).Raycast(strahl, out float d)) return false;
@@ -294,8 +302,52 @@ public class Karte : MonoBehaviour
         return true;
     }
 
+    KartenZiel ZielFinden(string titel)
+    {
+        foreach (var z in KartenZiel.Alle)
+            if (z.titel == titel) return z;
+        return null;
+    }
+
+    KartenZiel ZielUnter(Vector2 ort, float umkreis)
+    {
+        KartenZiel beste = null;
+        float naechster = umkreis;
+        foreach (var z in KartenZiel.Alle)
+        {
+            if (!AufSchirm(z.Ort, out var p)) continue;
+            float d = Vector2.Distance(p, ort);
+            if (d > naechster) continue;
+            naechster = d;
+            beste = z;
+        }
+        return beste;
+    }
+
+    void Waehlen(KartenZiel z)
+    {
+        wegziel = wegziel == z.titel ? "" : z.titel;
+        Sichern();
+    }
+
+    void NachHause()
+    {
+        foreach (var z in KartenZiel.Alle)
+        {
+            if (!z.haus) continue;
+            Waehlen(z);
+            return;
+        }
+    }
+
     void Markieren(Vector2 ort)
     {
+        var marke = ZielUnter(ort, 22f);
+        if (marke != null)
+        {
+            Waehlen(marke);
+            return;
+        }
         if (Entfernen(ort, 18f)) return;
         if (!ZuWelt(ort, out var welt)) return;
         if (punkte.Count >= Hoechstzahl) punkte.RemoveAt(0);
@@ -305,6 +357,13 @@ public class Karte : MonoBehaviour
 
     bool Entfernen(Vector2 ort, float umkreis)
     {
+        var marke = ZielUnter(ort, umkreis);
+        if (marke != null && marke.titel == wegziel)
+        {
+            wegziel = "";
+            Sichern();
+            return true;
+        }
         int treffer = -1;
         float naechster = umkreis;
         for (int i = 0; i < punkte.Count; i++)
@@ -324,6 +383,7 @@ public class Karte : MonoBehaviour
     void Laden()
     {
         punkte.Clear();
+        wegziel = PlayerPrefs.GetString(Zielspeicher, "");
         foreach (var eintrag in PlayerPrefs.GetString(Speicher, "").Split('|'))
         {
             var t = eintrag.Split(';');
@@ -339,6 +399,7 @@ public class Karte : MonoBehaviour
     {
         var teile = punkte.ConvertAll(p => string.Format(CultureInfo.InvariantCulture, "{0:F1};{1:F1};{2:F1}", p.x, p.y, p.z));
         PlayerPrefs.SetString(Speicher, string.Join("|", teile));
+        PlayerPrefs.SetString(Zielspeicher, wegziel);
         PlayerPrefs.Save();
     }
 
@@ -573,6 +634,7 @@ public class Karte : MonoBehaviour
         }
         Rahmen(ansicht, new Color(0.95f, 0.85f, 0.6f, 0.9f), 3f);
         Schluesselzeichen();
+        Zielzeichen();
         Spielerzeichen();
         Punktezeichen();
 
@@ -580,7 +642,7 @@ public class Karte : MonoBehaviour
         Beschriften(new Rect(ansicht.x, y, ansicht.width, 26f), dreiD
             ? "Mausrad: Zoom   Links ziehen: verschieben   Rechts ziehen oder [Q]/[E]: drehen   [F] zu mir"
             : "Mausrad: Zoom   Ziehen oder [WASD]: verschieben   [F] zu mir", textStil, Color.white);
-        Beschriften(new Rect(ansicht.x, y + 28f, ansicht.width, 26f), "Linksklick: Wegpunkt setzen oder entfernen   Rechtsklick: entfernen   [Entf] alle löschen   [M]/[Esc] schließen", textStil, new Color(0.8f, 0.85f, 0.9f));
+        Beschriften(new Rect(ansicht.x, y + 28f, ansicht.width, 26f), "Linksklick: Wegpunkt (auch auf Haus oder Freund)   [H] Weg nach Hause   Rechtsklick: entfernen   [Entf] alle löschen   [M]/[Esc] schließen", textStil, new Color(0.8f, 0.85f, 0.9f));
     }
 
     void Kartenbild()
@@ -622,6 +684,43 @@ public class Karte : MonoBehaviour
         }
     }
 
+    void Symbol(Vector2 p, KartenZiel z)
+    {
+        var alt = GUI.color;
+        if (z.haus)
+        {
+            GUI.color = Color.black;
+            GUI.DrawTexture(new Rect(p.x - 18f, p.y - 20f, 36f, 22f), pfeil);
+            Flaeche(new Rect(p.x - 12f, p.y - 3f, 24f, 17f), Color.black);
+            GUI.color = z.farbe;
+            GUI.DrawTexture(new Rect(p.x - 14f, p.y - 16f, 28f, 17f), pfeil);
+            Flaeche(new Rect(p.x - 9f, p.y - 2f, 18f, 13f), z.farbe);
+            Flaeche(new Rect(p.x - 3f, p.y + 2f, 6f, 9f), Color.black);
+        }
+        else
+        {
+            GUI.color = Color.black;
+            GUI.DrawTexture(new Rect(p.x - 14f, p.y - 6f, 28f, 22f), pfeil);
+            GUI.color = z.farbe;
+            GUI.DrawTexture(new Rect(p.x - 10f, p.y - 2f, 20f, 16f), pfeil);
+            Raute(new Vector2(p.x, p.y - 8f), 9f, z.farbe);
+        }
+        GUI.color = alt;
+    }
+
+    void Zielzeichen()
+    {
+        foreach (var z in KartenZiel.Alle)
+        {
+            if (!AufSchirm(z.Ort, out var p)) continue;
+            bool gewaehlt = z.titel == wegziel;
+            if (gewaehlt) Rahmen(new Rect(p.x - 23f, p.y - 25f, 46f, 46f), z.farbe, 3f);
+            Symbol(p, z);
+            float hoehe = z.haus ? p.y - 16f : p.y + 6f;
+            Beschriften(new Rect(p.x + 26f, hoehe, 320f, 28f), z.titel + "  " + Entfernung(z.Ort) + (gewaehlt ? "  (Wegpunkt)" : ""), textStil, z.farbe);
+        }
+    }
+
     void Spielerzeichen()
     {
         if (spieler == null || !AufSchirm(spieler.position, out var p)) return;
@@ -651,7 +750,9 @@ public class Karte : MonoBehaviour
 
     void Wegweiser()
     {
-        if (punkte.Count == 0) return;
+        if (Time.unscaledTime < angekommenBis) Beschriften(new Rect(0f, Screen.height * 0.16f, Screen.width, 40f), angekommen, mitteStil, Color.white);
+        var marke = wegziel.Length > 0 ? ZielFinden(wegziel) : null;
+        if (punkte.Count == 0 && marke == null) return;
         var cam = Camera.main;
         if (cam == null) return;
         if (spieler == null)
@@ -660,7 +761,8 @@ public class Karte : MonoBehaviour
             if (s == null) return;
             spieler = s.transform;
         }
-        if (spieler.position.y > 1000f) return;
+        if (spieler.position.y > 400f) return;
+        if (marke != null) Zielweiser(cam, marke);
         for (int i = 0; i < punkte.Count; i++)
         {
             var v = cam.WorldToScreenPoint(punkte[i] + Vector3.up * 3f);
@@ -672,5 +774,27 @@ public class Karte : MonoBehaviour
             Raute(p, 12f, farbe);
             Beschriften(new Rect(p.x - 100f, p.y + 10f, 200f, 26f), (i + 1) + "  " + Entfernung(punkte[i]), mitteStil, farbe);
         }
+    }
+
+    void Zielweiser(Camera cam, KartenZiel z)
+    {
+        var ort = z.Ort;
+        var d = ort - spieler.position;
+        d.y = 0f;
+        if (d.magnitude < 3.5f && Event.current.type == EventType.Repaint)
+        {
+            angekommen = "Angekommen: " + z.titel;
+            angekommenBis = Time.unscaledTime + 2.5f;
+            wegziel = "";
+            Sichern();
+            return;
+        }
+        var v = cam.WorldToScreenPoint(ort + Vector3.up * 3f);
+        var p = new Vector2(v.x, Screen.height - v.y);
+        if (v.z < 0f) p = new Vector2(Screen.width - p.x, Screen.height - 40f);
+        p.x = Mathf.Clamp(p.x, 40f, Screen.width - 40f);
+        p.y = Mathf.Clamp(p.y, 60f, Screen.height - 140f);
+        Symbol(p, z);
+        Beschriften(new Rect(p.x - 120f, p.y + 16f, 240f, 26f), z.titel + "  " + Entfernung(ort), mitteStil, z.farbe);
     }
 }
