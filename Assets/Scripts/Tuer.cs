@@ -23,6 +23,7 @@ public class Tuer : InteraktionsZone
     {
         var spieler = GameObject.FindGameObjectWithTag(spielerTag);
         if (spieler == null) return;
+        Klang.Tuer();
         TuerBlende.Starten(this, spieler);
     }
 

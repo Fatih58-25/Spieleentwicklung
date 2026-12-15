@@ -94,6 +94,11 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public float tempoFaktor = 1f;
     [HideInInspector] public float animationsFaktor = 1f;
     [HideInInspector] public float staerke = 1f;
+    [HideInInspector] public float schadenBonus = 1f;
+    [HideInInspector] public float tempoBonus = 1f;
+    [HideInInspector] public bool erschoepft;
+
+    public bool Rennt { get; private set; }
     public float renntempo = 1.5f;
     public float laufAnimTempo = 1f;
     public float gehAnimWert = 2f;
@@ -223,8 +228,9 @@ public class PlayerMovement : MonoBehaviour
         HandleCombo(desiredDir);
 
         // --- ZIPLAMA / KOSMA ---
-        bool isRunning = Tasten.Gehalten(Tasten.Aktion.Rennen);
-        float currentSpeed = (isRunning ? moveSpeed * renntempo : moveSpeed) * tempoFaktor * animationsFaktor * staerke;
+        bool isRunning = Tasten.Gehalten(Tasten.Aktion.Rennen) && !erschoepft;
+        Rennt = isRunning && inputDir.sqrMagnitude > 0.01f;
+        float currentSpeed = (isRunning ? moveSpeed * renntempo : moveSpeed) * tempoFaktor * animationsFaktor * staerke * tempoBonus;
 
         // Vurus sirasinda zıplama yok
         bool jumpPressed = !isAttacking && Tasten.Gedrueckt(Tasten.Aktion.Springen);
@@ -302,7 +308,7 @@ public class PlayerMovement : MonoBehaviour
         float animationSpeed = inputDir.magnitude * (isRunning ? 6.0f : gehAnimWert);
 
         animator.SetFloat("Speed", animationSpeed, 0.1f, Time.deltaTime);
-        animator.SetFloat("MotionSpeed", isRunning ? laufAnimTempo : gehAnimTempo);
+        animator.SetFloat("MotionSpeed", (isRunning ? laufAnimTempo : gehAnimTempo) * (1f + (tempoBonus - 1f) * 0.6f));
         animator.SetBool("Grounded", controller.isGrounded);
         animator.SetBool("Jump", jumpAnimationState);
         animator.SetBool("FreeFall", !controller.isGrounded && verticalVelocity < 0f && !isAttacking);

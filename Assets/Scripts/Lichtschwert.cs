@@ -23,6 +23,8 @@ public class Lichtschwert : MonoBehaviour
             zeigefinger = figur.GetBoneTransform(HumanBodyBones.RightIndexProximal);
             kleinerFinger = figur.GetBoneTransform(HumanBodyBones.RightLittleProximal);
         }
+        if (Klang.Alle != null && Klang.Alle.schwertSummen != null) summen = Klang.Alle.schwertSummen;
+        if (Klang.Alle != null && Klang.Alle.schwertKampf != null) schwung = new[] { Klang.Alle.schwertKampf };
         dauerton = Quelle(0.25f, 14f);
         dauerton.clip = summen;
         dauerton.loop = true;
@@ -49,7 +51,11 @@ public class Lichtschwert : MonoBehaviour
         schwingtBis = Time.time + zeit;
         if (einzelton == null || schwung == null || schwung.Length == 0) return;
         einzelton.pitch = Random.Range(0.9f, 1.15f);
-        einzelton.PlayOneShot(schwung[Random.Range(0, schwung.Length)], 0.9f);
+        einzelton.clip = schwung[Random.Range(0, schwung.Length)];
+        einzelton.volume = 0.7f;
+        einzelton.time = 0f;
+        einzelton.Play();
+        einzelton.SetScheduledEndTime(AudioSettings.dspTime + Mathf.Clamp(zeit + 0.35f, 0.6f, 1.4f));
     }
 
     void LateUpdate()

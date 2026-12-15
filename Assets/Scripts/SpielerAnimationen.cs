@@ -208,7 +208,7 @@ public class SpielerAnimationen : MonoBehaviour
             if (ziel == null) continue;
             ziel.TakeHit(new HitInfo
             {
-                damage = 150f * bewegung.staerke,
+                damage = 150f * bewegung.staerke * bewegung.schadenBonus,
                 poiseDamage = 80f * bewegung.staerke,
                 knockbackDistance = 4f * bewegung.staerke,
                 hitStopTime = 0.08f,

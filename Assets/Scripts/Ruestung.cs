@@ -41,22 +41,11 @@ public class Ruestung : MonoBehaviour
 
     public void Setzen(bool an)
     {
-        if (an != Angelegt) Verstaerken(an ? Verbesserung : 1f);
         Angelegt = an;
         if (an && Application.isPlaying && !Inventar.Hat(Kennung))
             Inventar.Hinzufuegen(Kennung, "Titanrüstung", "Schwere Rüstung mit zwei Armschilden. Mit ihr bist du stärker und kannst blocken.", GegenstandArt.Ruestung, null);
         if (angelegt != null) angelegt.SetActive(an);
         if (faehigkeiten.rueckenHalter != null) faehigkeiten.rueckenHalter.localPosition = rueckenRuhe + (an ? rueckenVersatz : Vector3.zero);
-    }
-
-    void Verstaerken(float faktor)
-    {
-        var bewegung = GetComponent<PlayerMovement>();
-        if (bewegung != null) bewegung.staerke = faktor;
-        var animator = GetComponent<Animator>();
-        if (animator != null) animator.speed = faktor;
-        var leben = GetComponent<SpielerLeben>();
-        if (leben != null) leben.Staerken(faktor);
     }
 
     void LateUpdate()

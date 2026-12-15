@@ -18,6 +18,7 @@ public class PlayerFaehigkeiten : MonoBehaviour
     public Transform schwert;
     public Transform handHalter;
     public Transform rueckenHalter;
+    public Transform eisenstange;
 
     [Header("Schild")]
     public GameObject schild;
@@ -38,6 +39,8 @@ public class PlayerFaehigkeiten : MonoBehaviour
     public bool Blockt { get; private set; }
     public bool Klettert { get; private set; }
     public bool SchwertGezogen { get; private set; }
+    public string Waffe { get; private set; } = "Schwert";
+    public bool WaffeFest { get; set; }
     public bool SchildOben => Blockt || Time.time < stossBis;
 
     PlayerMovement bewegung;
@@ -50,6 +53,7 @@ public class PlayerFaehigkeiten : MonoBehaviour
     Vector3 standMitte;
     float kameraHoehe;
     float stossBis;
+    Transform hauptSchwert;
 
     void Start()
     {
@@ -64,6 +68,8 @@ public class PlayerFaehigkeiten : MonoBehaviour
         if (Camera.main != null) kamera = Camera.main.GetComponent<TPSCamera>();
         if (kamera != null) kameraHoehe = kamera.height;
         if (schild != null) schild.SetActive(false);
+        if (hauptSchwert == null) hauptSchwert = schwert;
+        if (eisenstange != null && schwert != eisenstange) eisenstange.gameObject.SetActive(false);
         SchwertSetzen(false);
     }
 
@@ -92,14 +98,14 @@ public class PlayerFaehigkeiten : MonoBehaviour
         if (maus != null && maus.leftButton.wasPressedThisFrame)
         {
             if (Blockt) SchildStossen();
-            else
+            else if (schwert != null)
             {
                 if (Schleicht) Schleichen(false);
                 SchwertSetzen(true);
             }
         }
 
-        if (Tasten.Gedrueckt(Tasten.Aktion.SchwererSchlag) && !Blockt && controller.isGrounded)
+        if (Tasten.Gedrueckt(Tasten.Aktion.SchwererSchlag) && schwert != null && !Blockt && controller.isGrounded)
         {
             if (Schleicht) Schleichen(false);
             SchwertSetzen(true);
@@ -124,7 +130,7 @@ public class PlayerFaehigkeiten : MonoBehaviour
         if (Schleicht) tempo = schleichTempo;
         if (Blockt) tempo = Mathf.Min(tempo, schildTempo);
         bewegung.tempoFaktor = tempo;
-        bewegung.angriffGesperrt = Blockt || stoss;
+        bewegung.angriffGesperrt = Blockt || stoss || schwert == null;
     }
 
     public void Schleichen(bool an)
@@ -168,7 +174,7 @@ public class PlayerFaehigkeiten : MonoBehaviour
             if (ziel == null) continue;
             ziel.TakeHit(new HitInfo
             {
-                damage = stossSchaden * bewegung.staerke,
+                damage = stossSchaden * bewegung.staerke * bewegung.schadenBonus,
                 poiseDamage = 30f * bewegung.staerke,
                 knockbackDistance = stossWeg * bewegung.staerke,
                 hitStopTime = 0.05f,
@@ -181,9 +187,24 @@ public class PlayerFaehigkeiten : MonoBehaviour
         }
     }
 
+    public void Ausruesten(string waffe)
+    {
+        if (hauptSchwert == null) hauptSchwert = schwert;
+        SchwertSetzen(false);
+        if (hauptSchwert != null) hauptSchwert.gameObject.SetActive(false);
+        if (eisenstange != null) eisenstange.gameObject.SetActive(false);
+        schwert = waffe == "Schwert" ? hauptSchwert : waffe == "Eisenstange" ? eisenstange : null;
+        Waffe = schwert != null ? waffe : "";
+        if (schwert == null) return;
+        schwert.gameObject.SetActive(true);
+        schwert.SetParent(rueckenHalter, false);
+        schwert.localPosition = Vector3.zero;
+        schwert.localRotation = Quaternion.identity;
+    }
+
     public void SchwertSetzen(bool gezogen)
     {
-        SchwertGezogen = gezogen;
+        SchwertGezogen = gezogen && schwert != null;
         if (schwert == null) return;
         var halter = gezogen ? handHalter : rueckenHalter;
         if (halter == null || schwert.parent == halter) return;

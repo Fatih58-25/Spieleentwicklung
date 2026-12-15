@@ -14,10 +14,46 @@ public class Karte : MonoBehaviour
 
     static Karte instanz;
 
+    public static bool Freigeschaltet = true;
+
+    public static bool NebelAn
+    {
+        get => PlayerPrefs.GetInt("Karte_Nebel", 1) == 1;
+        set
+        {
+            PlayerPrefs.SetInt("Karte_Nebel", value ? 1 : 0);
+            if (instanz != null) instanz.neuZeichnen = true;
+        }
+    }
+
+    public static void NebelZuruecksetzen()
+    {
+        if (instanz == null) return;
+        instanz.erkundet = null;
+        instanz.schonOffen = false;
+        instanz.zoom = 1f;
+        instanz.punkte.Clear();
+        instanz.wegziel = "";
+        instanz.Sichern();
+    }
+
+    public static void ZielSetzen(string titel)
+    {
+        if (instanz == null) return;
+        instanz.wegziel = titel ?? "";
+        instanz.Sichern();
+    }
+
+    public static bool Erkundet(Vector3 welt)
+    {
+        return instanz != null && instanz.WarDa(welt);
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Zuruecksetzen()
     {
         instanz = null;
+        Freigeschaltet = true;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -80,6 +116,7 @@ public class Karte : MonoBehaviour
 
     static Rect Ansicht => new Rect(20f, 62f, Screen.width - 40f, Screen.height - 130f);
     static Rect Umschalter => new Rect(Screen.width - 220f, 14f, 200f, 38f);
+    static Rect Nebelschalter => new Rect(Screen.width - 530f, 14f, 300f, 38f);
 
     void Awake()
     {
@@ -100,11 +137,16 @@ public class Karte : MonoBehaviour
     void Update()
     {
         var k = Keyboard.current;
+        Erkunden();
         if (k == null) return;
         if (global::Tasten.Gedrueckt(global::Tasten.Aktion.Karte))
         {
             if (offen) Schliessen();
-            else if (!InteraktionsZone.GlobalGesperrt) Oeffnen();
+            else if (!InteraktionsZone.GlobalGesperrt)
+            {
+                if (Freigeschaltet) Oeffnen();
+                else keineKarteBis = Time.unscaledTime + 2.5f;
+            }
             return;
         }
         if (!offen) return;
@@ -114,6 +156,7 @@ public class Karte : MonoBehaviour
             return;
         }
         if (k.vKey.wasPressedThisFrame) Umschalten();
+        if (k.nKey.wasPressedThisFrame) NebelAn = !NebelAn;
         if (k.fKey.wasPressedThisFrame) ZumSpieler();
         if (k.hKey.wasPressedThisFrame) NachHause();
         if (k.deleteKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame)
@@ -157,6 +200,11 @@ public class Karte : MonoBehaviour
             if (neu == 0 && Umschalter.Contains(ort))
             {
                 Umschalten();
+                return;
+            }
+            if (neu == 0 && Nebelschalter.Contains(ort))
+            {
+                NebelAn = !NebelAn;
                 return;
             }
             if (!Ansicht.Contains(ort)) return;
@@ -493,6 +541,8 @@ public class Karte : MonoBehaviour
         schluessel = FindObjectsByType<GegenstandAufheben>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         if (spieler != null) ziel = new Vector3(spieler.position.x, 0f, spieler.position.z);
         if (Camera.main != null) drehung = Camera.main.transform.eulerAngles.y;
+        if (NebelAn && !schonOffen && spieler != null && spieler.position.y < 400f) zoom = 5f;
+        schonOffen = true;
         if (zoom > 1f) ZumSpieler();
         else blick = new Vector2(0.5f, 0.5f);
         neuZeichnen = true;
@@ -606,9 +656,10 @@ public class Karte : MonoBehaviour
         StileErzeugen();
         if (!offen)
         {
+            if (Time.unscaledTime < keineKarteBis) Beschriften(new Rect(0f, Screen.height * 0.2f, Screen.width, 40f), "Du hast noch keine Karte.", mitteStil, Color.white);
             if (InteraktionsZone.GlobalGesperrt) return;
             Wegweiser();
-            GUI.Label(new Rect(Screen.width - 260f, Screen.height - 74f, 240f, 30f), "[M] Karte", ecke);
+            if (Freigeschaltet) GUI.Label(new Rect(Screen.width - 260f, Screen.height - 74f, 240f, 30f), "[M] Karte", ecke);
             return;
         }
         Flaeche(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, 0.85f));
@@ -632,7 +683,11 @@ public class Karte : MonoBehaviour
             }
             Kartenbild();
         }
+        NebelZeichnen();
         Rahmen(ansicht, new Color(0.95f, 0.85f, 0.6f, 0.9f), 3f);
+        Flaeche(Nebelschalter, new Color(0.15f, 0.18f, 0.24f, 1f));
+        Rahmen(Nebelschalter, new Color(0.95f, 0.85f, 0.6f, 0.9f), 2f);
+        Beschriften(Nebelschalter, NebelAn ? "[N] Alles zeigen" : "[N] Nur Erkundetes", mitteStil, Color.white);
         Schluesselzeichen();
         Zielzeichen();
         Spielerzeichen();
@@ -670,6 +725,119 @@ public class Karte : MonoBehaviour
         }
     }
 
+    const float NebelZelle = 6f;
+    const float Sichtweite = 45f;
+
+    bool[] erkundet;
+    int zellen;
+    Color32[] nebelFarben;
+    Texture2D nebel;
+    bool nebelNeu;
+    float naechsteErkundung;
+    Vector3 zuletztDa;
+    Texture2D nebelSchirm;
+    bool schonOffen;
+    float keineKarteBis;
+
+    bool NebelBereit()
+    {
+        if (!datenGeladen)
+        {
+            daten = Resources.Load<WeltkartenDaten>("Weltkarte");
+            datenGeladen = true;
+        }
+        if (daten == null || daten.groesse <= 0f) return false;
+        if (erkundet == null)
+        {
+            zellen = Mathf.Clamp(Mathf.CeilToInt(daten.groesse / NebelZelle), 16, 768);
+            erkundet = new bool[zellen * zellen];
+            nebelFarben = new Color32[zellen * zellen];
+            for (int i = 0; i < nebelFarben.Length; i++) nebelFarben[i] = new Color32(62, 64, 70, 252);
+            if (nebel == null || nebel.width != zellen) nebel = new Texture2D(zellen, zellen, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            nebelNeu = true;
+            zuletztDa = new Vector3(float.MaxValue, 0f, 0f);
+        }
+        return true;
+    }
+
+    void Erkunden()
+    {
+        if (Time.unscaledTime < naechsteErkundung) return;
+        naechsteErkundung = Time.unscaledTime + 0.3f;
+        if (spieler == null)
+        {
+            var s = GameObject.FindGameObjectWithTag("Player");
+            if (s == null) return;
+            spieler = s.transform;
+        }
+        var p = spieler.position;
+        if (p.y > 400f || !NebelBereit()) return;
+        if ((p - zuletztDa).sqrMagnitude < 9f) return;
+        zuletztDa = p;
+        float je = daten.groesse / zellen;
+        float u = (p.x - daten.ursprung.x) / je, w = (p.z - daten.ursprung.y) / je;
+        float radius = Sichtweite / je;
+        for (int y = Mathf.Max(0, Mathf.FloorToInt(w - radius)); y <= Mathf.Min(zellen - 1, Mathf.CeilToInt(w + radius)); y++)
+            for (int x = Mathf.Max(0, Mathf.FloorToInt(u - radius)); x <= Mathf.Min(zellen - 1, Mathf.CeilToInt(u + radius)); x++)
+            {
+                float d = new Vector2(x + 0.5f - u, y + 0.5f - w).magnitude;
+                if (d > radius) continue;
+                int i = y * zellen + x;
+                erkundet[i] = true;
+                byte a = (byte)(252f * Mathf.Clamp01((d - radius * 0.7f) / (radius * 0.3f)));
+                if (a >= nebelFarben[i].a) continue;
+                nebelFarben[i].a = a;
+                nebelNeu = true;
+            }
+    }
+
+    bool WarDa(Vector3 p)
+    {
+        if (!NebelBereit()) return true;
+        float je = daten.groesse / zellen;
+        int x = Mathf.FloorToInt((p.x - daten.ursprung.x) / je), y = Mathf.FloorToInt((p.z - daten.ursprung.y) / je);
+        return x >= 0 && y >= 0 && x < zellen && y < zellen && erkundet[y * zellen + x];
+    }
+
+    void NebelZeichnen()
+    {
+        if (!NebelAn || !NebelBereit()) return;
+        if (nebelNeu)
+        {
+            nebel.SetPixels32(nebelFarben);
+            nebel.Apply();
+            nebelNeu = false;
+        }
+        var ansicht = Ansicht;
+        if (!dreiD)
+        {
+            float s = Massstab();
+            var ganz = new Rect(ansicht.center.x - blick.x * s, ansicht.center.y - (1f - blick.y) * s, s, s);
+            var teil = Rect.MinMaxRect(Mathf.Max(ganz.xMin, ansicht.xMin), Mathf.Max(ganz.yMin, ansicht.yMin), Mathf.Min(ganz.xMax, ansicht.xMax), Mathf.Min(ganz.yMax, ansicht.yMax));
+            if (teil.width <= 0f || teil.height <= 0f) return;
+            GUI.DrawTextureWithTexCoords(teil, nebel, new Rect((teil.x - ganz.x) / s, (ganz.yMax - teil.yMax) / s, teil.width / s, teil.height / s), true);
+            return;
+        }
+        if (kartenKamera == null || Event.current.type != EventType.Repaint) return;
+        const int B = 128, H = 72;
+        if (nebelSchirm == null) nebelSchirm = new Texture2D(B, H, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        var farben = new Color32[B * H];
+        float zelle = daten.groesse / zellen;
+        var boden = new Plane(Vector3.up, Vector3.zero);
+        for (int y = 0; y < H; y++)
+            for (int x = 0; x < B; x++)
+            {
+                var strahl = kartenKamera.ViewportPointToRay(new Vector3((x + 0.5f) / B, (y + 0.5f) / H, 0f));
+                if (!boden.Raycast(strahl, out float d)) continue;
+                var p = strahl.GetPoint(d);
+                int cx = Mathf.FloorToInt((p.x - daten.ursprung.x) / zelle), cy = Mathf.FloorToInt((p.z - daten.ursprung.y) / zelle);
+                farben[y * B + x] = cx >= 0 && cy >= 0 && cx < zellen && cy < zellen ? nebelFarben[cy * zellen + cx] : new Color32(62, 64, 70, 252);
+            }
+        nebelSchirm.SetPixels32(farben);
+        nebelSchirm.Apply();
+        GUI.DrawTexture(ansicht, nebelSchirm, ScaleMode.StretchToFill, true);
+    }
+
     void Schluesselzeichen()
     {
         if (!SpielStand.Hat("BriefGelesen") || schluessel == null) return;
@@ -677,6 +845,7 @@ public class Karte : MonoBehaviour
         {
             if (g == null || g.Genommen) continue;
             if (g.gegenstandName == null || !g.gegenstandName.StartsWith("Schluessel_")) continue;
+            if (NebelAn && !WarDa(g.transform.position)) continue;
             if (!AufSchirm(g.transform.position, out var p)) continue;
             Raute(p, 16f, new Color(1f, 0.82f, 0.2f));
             string buchstabe = g.gegenstandName.Substring(g.gegenstandName.Length - 1);
@@ -687,7 +856,17 @@ public class Karte : MonoBehaviour
     void Symbol(Vector2 p, KartenZiel z)
     {
         var alt = GUI.color;
-        if (z.haus)
+        if (z.kreuz)
+        {
+            var matrix = GUI.matrix;
+            GUIUtility.RotateAroundPivot(45f, p);
+            Flaeche(new Rect(p.x - 19f, p.y - 6f, 38f, 12f), Color.black);
+            Flaeche(new Rect(p.x - 6f, p.y - 19f, 12f, 38f), Color.black);
+            Flaeche(new Rect(p.x - 16f, p.y - 3.5f, 32f, 7f), z.farbe);
+            Flaeche(new Rect(p.x - 3.5f, p.y - 16f, 7f, 32f), z.farbe);
+            GUI.matrix = matrix;
+        }
+        else if (z.haus)
         {
             GUI.color = Color.black;
             GUI.DrawTexture(new Rect(p.x - 18f, p.y - 20f, 36f, 22f), pfeil);

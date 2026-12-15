@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 390597e9bb775a0489c594c47ebf886d, type: 3}
+  m_Name: Klaenge
+  m_EditorClassIdentifier: Assembly-CSharp::Klang
+  klopfen: {fileID: 8300000, guid: f8269679617ebe640bb72408f869f5e9, type: 3}
+  tuer: {fileID: 8300000, guid: 36a530dc198b37946a758dd017f2ccc1, type: 3}
+  schritt: {fileID: 8300000, guid: c7ae5b0196b35b747b5de4f0577ce214, type: 3}
+  schwertSummen: {fileID: 8300000, guid: 5476760972640ec4e94d8286c33f4c26, type: 3}
+  schwertKampf: {fileID: 8300000, guid: 1321ef29161f6d941ad55822339b8ed6, type: 3}
+  motorradStart: {fileID: 8300000, guid: 236962582f262944e88785dfe8dc5d3b, type: 3}
+  motorradLeerlauf: {fileID: 8300000, guid: f7cdb4f34ae322e4aa466f6dda033875, type: 3}
+  motorradSchnell: {fileID: 8300000, guid: 3f746792e4ee16747b935eaf559e262a, type: 3}

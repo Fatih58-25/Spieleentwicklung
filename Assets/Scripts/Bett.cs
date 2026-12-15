@@ -12,7 +12,7 @@ public class Bett : InteraktionsZone
 
     protected override bool KannInteragieren()
     {
-        return liegeplatz != null && aufstehplatz != null && !HausUebergang.Laeuft;
+        return liegeplatz != null && aufstehplatz != null && !HausUebergang.Laeuft && Geschichte.DarfSchlafen;
     }
 
     protected override void Interagieren()

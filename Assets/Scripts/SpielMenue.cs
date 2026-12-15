@@ -30,7 +30,7 @@ public class SpielMenue : MonoBehaviour
     bool warGesperrt;
     bool laedt;
     Vector2 rollen;
-    GUIStyle titel, knopf, text, feld;
+    GUIStyle titel, knopf, text, feld, mitte;
     float lautstaerke = 1f;
     bool stumm;
     int stufeVorher;
@@ -237,12 +237,15 @@ public class SpielMenue : MonoBehaviour
             text = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft };
             knopf = new GUIStyle(GUI.skin.button);
             feld = new GUIStyle(GUI.skin.box);
+            mitte = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+            mitte.normal.textColor = new Color(1f, 0.85f, 0.4f);
             titel.normal.textColor = Color.white;
             text.normal.textColor = Color.white;
         }
         titel.fontSize = Mathf.RoundToInt(40f * s);
         text.fontSize = Mathf.RoundToInt(22f * s);
         knopf.fontSize = Mathf.RoundToInt(22f * s);
+        mitte.fontSize = Mathf.RoundToInt(22f * s);
     }
 
     bool Knopf(Rect r, string name, bool gewaehlt = false)
@@ -284,10 +287,38 @@ public class SpielMenue : MonoBehaviour
 
         if (seite == Seite.Haupt)
         {
-            if (Knopf(new Rect(x, y, breit, 70f * s), "Spiel fortsetzen")) Schliessen();
-            if (Knopf(new Rect(x, y + 90f * s, breit, 70f * s), "Einstellungen")) seite = Seite.Ton;
-            if (Knopf(new Rect(x, y + 180f * s, breit, 70f * s), "Neustart (Runde neu starten)")) Neustart();
-            if (Knopf(new Rect(x, y + 270f * s, breit, 70f * s), "Spiel beenden")) Beenden();
+            string mission = Geschichte.MissionsText;
+            if (mission != null)
+            {
+                var feldRect = new Rect(x - 130f * s, y - 16f * s, breit + 260f * s, 52f * s);
+                GUI.Box(feldRect, GUIContent.none, feld);
+                GUI.Label(feldRect, mission, mitte);
+                y += 56f * s;
+            }
+            if (Knopf(new Rect(x, y, breit, 62f * s), "Spiel fortsetzen")) Schliessen();
+            y += 76f * s;
+            if (Werte.Instanz != null)
+            {
+                if (Knopf(new Rect(x, y, breit, 62f * s), Werte.Instanz.Punkte > 0 ? "Charakter (" + Werte.Instanz.Punkte + " Punkte frei)" : "Charakter"))
+                {
+                    Schliessen();
+                    Werte.Instanz.Oeffnen();
+                }
+                y += 76f * s;
+            }
+            if (Knopf(new Rect(x, y, breit, 62f * s), Karte.NebelAn ? "Karte: nur Erkundetes zeigen" : "Karte: alles zeigen")) Karte.NebelAn = !Karte.NebelAn;
+            y += 76f * s;
+            if (Knopf(new Rect(x, y, breit, 62f * s), "Einstellungen")) seite = Seite.Ton;
+            y += 76f * s;
+            if (Knopf(new Rect(x, y, breit, 62f * s), "Neustart (Runde neu starten)")) Neustart();
+            y += 76f * s;
+            if (Knopf(new Rect(x, y, breit, 62f * s), "Spiel beenden")) Beenden();
+            if (Geschichte.Instanz != null && Geschichte.Instanz.Aktuell != Geschichte.Schritt.Ende)
+                if (Knopf(new Rect(Screen.width - 380f * s, Screen.height - 90f * s, 340f * s, 54f * s), "Test: Mission überspringen"))
+                {
+                    Schliessen();
+                    Geschichte.Instanz.Ueberspringen();
+                }
             return;
         }
         if (seite == Seite.Gesten)

@@ -122,7 +122,7 @@ public class SwordHitbox : MonoBehaviour
 
         HitInfo info = new HitInfo
         {
-            damage = step.damage * player.staerke,
+            damage = step.damage * player.staerke * player.schadenBonus,
             poiseDamage = step.poiseDamage * player.staerke,
             knockbackDistance = step.knockbackDistance * player.staerke,
             hitStopTime = step.hitStopTime,

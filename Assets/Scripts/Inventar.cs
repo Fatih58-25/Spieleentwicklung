@@ -8,7 +8,9 @@ public enum GegenstandArt
     Brief,
     Ring,
     Schluessel,
-    Ruestung
+    Ruestung,
+    Waffe,
+    Skizze
 }
 
 public class InventarEintrag
@@ -20,6 +22,7 @@ public class InventarEintrag
     public GameObject modell;
     public string briefTitel;
     public string briefText;
+    public Texture2D bild;
 }
 
 public class Inventar : MonoBehaviour
@@ -79,6 +82,7 @@ public class Inventar : MonoBehaviour
     GameObject vorschauWurzel;
     GameObject vorschauKlon;
     bool ziehen;
+    Vector2 briefRollen;
 
     GUIStyle titelStil;
     GUIStyle textStil;
@@ -142,6 +146,13 @@ public class Inventar : MonoBehaviour
         if (vorlage != null) e.modell = inv.KlonVorbereiten(vorlage);
         inv.eintraege.Add(e);
         SpielStand.Setze(id);
+    }
+
+    public static void HinzufuegenBild(string id, string name, string beschreibung, Texture2D bild)
+    {
+        Hinzufuegen(id, name, beschreibung, GegenstandArt.Skizze, null);
+        var e = Instanz.Suche(id);
+        if (e != null) e.bild = bild;
     }
 
     InventarEintrag Suche(string id)
@@ -260,13 +271,24 @@ public class Inventar : MonoBehaviour
             var r = FindFirstObjectByType<Ruestung>();
             return r != null && r.Angelegt ? "Linksklick: ausziehen (wird getragen)" : "Linksklick: anziehen";
         }
+        if (e.art == GegenstandArt.Waffe)
+        {
+            var f = FindFirstObjectByType<PlayerFaehigkeiten>();
+            return f != null && f.Waffe == e.id ? "ausgerüstet" : "Linksklick: ausrüsten";
+        }
         return "Linksklick: ansehen";
     }
 
     void Aktion(InventarEintrag e)
     {
-        if (e.art == GegenstandArt.Brief)
+        if (e.art == GegenstandArt.Waffe)
         {
+            var f = FindFirstObjectByType<PlayerFaehigkeiten>();
+            if (f != null && !f.WaffeFest && f.Waffe != e.id) f.Ausruesten(e.id);
+        }
+        else if (e.art == GegenstandArt.Brief)
+        {
+            briefRollen = Vector2.zero;
             aktuell = e;
             ansicht = Ansicht.Lesen;
             SpielStand.Setze("BriefGelesen");
@@ -371,6 +393,7 @@ public class Inventar : MonoBehaviour
         briefTitelStil.fontSize = 30;
         briefTitelStil.fontStyle = FontStyle.Bold;
         briefTitelStil.normal.textColor = new Color(0.25f, 0.15f, 0.08f);
+        briefTitelStil.hover.textColor = briefTitelStil.normal.textColor;
         hinweisEcke = new GUIStyle(GUI.skin.label);
         hinweisEcke.alignment = TextAnchor.MiddleRight;
         hinweisEcke.fontSize = 18;
@@ -380,6 +403,7 @@ public class Inventar : MonoBehaviour
         briefTextStil.fontSize = 22;
         briefTextStil.wordWrap = true;
         briefTextStil.normal.textColor = new Color(0.2f, 0.12f, 0.06f);
+        briefTextStil.hover.textColor = briefTextStil.normal.textColor;
     }
 
     static Rect Mitte(float breite, float hoehe)
@@ -408,6 +432,7 @@ public class Inventar : MonoBehaviour
         Flaeche(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, 0.7f));
         if (ansicht == Ansicht.Liste) ListeZeichnen();
         else if (ansicht == Ansicht.Lesen) LesenZeichnen();
+        else if (aktuell != null && aktuell.bild != null) BildZeichnen();
         else BetrachtenZeichnen();
     }
 
@@ -440,14 +465,21 @@ public class Inventar : MonoBehaviour
         string titel = aktuell != null && !string.IsNullOrEmpty(aktuell.briefTitel) ? aktuell.briefTitel : "Brief";
         string text = aktuell != null ? aktuell.briefText : "";
         GUI.Label(new Rect(blatt.x + 30f, blatt.y + 20f, blatt.width - 60f, 50f), titel, briefTitelStil);
-        GUI.Label(new Rect(blatt.x + 40f, blatt.y + 85f, blatt.width - 80f, blatt.height - 150f), text, briefTextStil);
-        GUI.Label(new Rect(blatt.x, blatt.yMax - 50f, blatt.width, 40f), "[Linksklick] oder [Esc] zurück", new GUIStyle(kleinStil) { normal = { textColor = new Color(0.35f, 0.25f, 0.15f) } });
-        var ev = Event.current;
-        if (ev.type == EventType.MouseDown && ev.button == 0)
-        {
-            ev.Use();
-            ZurListe();
-        }
+        var sicht = new Rect(blatt.x + 40f, blatt.y + 85f, blatt.width - 66f, blatt.height - 170f);
+        float breit = sicht.width - 30f;
+        float hoch = briefTextStil.CalcHeight(new GUIContent(text), breit);
+        briefRollen = GUI.BeginScrollView(sicht, briefRollen, new Rect(0f, 0f, breit, hoch));
+        GUI.Label(new Rect(0f, 0f, breit, hoch), text, briefTextStil);
+        GUI.EndScrollView();
+        if (GUI.Button(new Rect(blatt.center.x - 120f, blatt.yMax - 66f, 240f, 46f), "Zurück [Esc]")) ZurListe();
+    }
+
+    void BildZeichnen()
+    {
+        float g = Mathf.Min(Screen.height * 0.84f, Screen.width * 0.84f);
+        var r = new Rect((Screen.width - g) / 2f, (Screen.height - g) / 2f - 24f, g, g);
+        GUI.DrawTexture(r, aktuell.bild, ScaleMode.ScaleToFit);
+        if (GUI.Button(new Rect(r.center.x - 120f, r.yMax + 8f, 240f, 42f), "Zurück [Esc]")) ZurListe();
     }
 
     void BetrachtenZeichnen()

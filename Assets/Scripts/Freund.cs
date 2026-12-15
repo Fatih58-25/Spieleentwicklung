@@ -24,6 +24,8 @@ public class Freund : InteraktionsZone
     float fest;
     float redetBis;
 
+    [HideInInspector] public bool gesteuert;
+
     public bool Folgt { get; private set; }
 
     protected override void Awake()
@@ -58,7 +60,7 @@ public class Freund : InteraktionsZone
 
     protected override bool KannInteragieren()
     {
-        return !HausUebergang.Laeuft;
+        return !HausUebergang.Laeuft && !gesteuert;
     }
 
     protected override void Interagieren()
@@ -85,6 +87,7 @@ public class Freund : InteraktionsZone
         bool drinnen = transform.position.y > 400f;
         bool spielerDrinnen = spieler.position.y > 400f;
         Zeigen(!drinnen || spielerDrinnen);
+        if (gesteuert) return;
 
         if (Folgt && !HausUebergang.Laeuft && drinnen != spielerDrinnen)
         {
@@ -197,6 +200,7 @@ public class Freund : InteraktionsZone
     protected override void OnGUI()
     {
         base.OnGUI();
+        if (gesteuert) return;
         if (GlobalGesperrt || HausUebergang.Laeuft || !sichtbar) return;
         var cam = Camera.main;
         if (cam == null) return;

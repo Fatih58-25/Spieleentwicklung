@@ -74,7 +74,7 @@ public abstract class InteraktionsZone : MonoBehaviour
         float wert = float.MaxValue;
         foreach (var z in inReichweite)
         {
-            if (z == null) continue;
+            if (z == null || z != this && !z.KannInteragieren()) continue;
             float w;
             if (cam != null) w = Vector3.Angle(cam.transform.forward, z.transform.position - cam.transform.position);
             else if (spielerTransform != null) w = (z.transform.position - spielerTransform.position).sqrMagnitude;

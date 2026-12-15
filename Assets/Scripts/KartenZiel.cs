@@ -6,6 +6,7 @@ public class KartenZiel : MonoBehaviour
     public string titel = "Zuhause";
     public Color farbe = Color.white;
     public bool haus;
+    public bool kreuz;
 
     static readonly List<KartenZiel> alle = new List<KartenZiel>();
 

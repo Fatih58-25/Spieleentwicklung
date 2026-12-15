@@ -4,6 +4,7 @@ public class RuestungsStaender : InteraktionsZone
 {
     public Ruestung ruestung;
     public GameObject anzeige;
+    [HideInInspector] public bool gesperrt;
 
     protected override string HinweisText()
     {
@@ -12,7 +13,7 @@ public class RuestungsStaender : InteraktionsZone
 
     protected override bool KannInteragieren()
     {
-        return ruestung != null && !Inventar.Hat(Ruestung.Kennung);
+        return !gesperrt && ruestung != null && !Inventar.Hat(Ruestung.Kennung);
     }
 
     protected override void Interagieren()

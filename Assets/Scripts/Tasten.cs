@@ -3,18 +3,18 @@ using UnityEngine.InputSystem;
 
 public static class Tasten
 {
-    public enum Aktion { Vor, Zurueck, Links, Rechts, Rennen, Springen, Schleichen, Schwert, SchwererSchlag, Tritt, Interagieren, Zielen, Deckung, Sitzen, Lampe, Gesten, Karte, Inventar, Befreien }
+    public enum Aktion { Vor, Zurueck, Links, Rechts, Rennen, Springen, Schleichen, Schwert, SchwererSchlag, Tritt, Interagieren, Zielen, Deckung, Sitzen, Lampe, Gesten, Karte, Inventar, Befreien, Werte }
 
     public static readonly string[] Namen =
     {
         "Vorwärts", "Rückwärts", "Links", "Rechts", "Rennen", "Springen / Klettern", "Schleichen", "Schwert ziehen", "Schwerer Schlag", "Tritt",
-        "Benutzen", "Gegner anvisieren", "Deckung", "Hinsetzen", "Taschenlampe", "Animationen", "Karte", "Inventar", "Befreien (festgesteckt)"
+        "Benutzen", "Gegner anvisieren", "Deckung", "Hinsetzen", "Taschenlampe", "Animationen", "Karte", "Inventar", "Befreien (festgesteckt)", "Charakterwerte"
     };
 
     static readonly Key[] standard =
     {
         Key.W, Key.S, Key.A, Key.D, Key.LeftShift, Key.Space, Key.C, Key.Digit1, Key.R, Key.G,
-        Key.E, Key.Q, Key.V, Key.X, Key.F, Key.T, Key.M, Key.I, Key.U
+        Key.E, Key.Q, Key.V, Key.X, Key.F, Key.T, Key.M, Key.I, Key.U, Key.P
     };
 
     static Key[] belegung;

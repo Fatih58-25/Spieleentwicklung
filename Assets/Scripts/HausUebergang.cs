@@ -10,12 +10,14 @@ public class HausUebergang : MonoBehaviour
     GUIStyle stil;
 
     public static bool Laeuft { get; private set; }
+    public static event System.Action Ausgeschlafen;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Zuruecksetzen()
     {
         instanz = null;
         Laeuft = false;
+        Ausgeschlafen = null;
     }
 
     static HausUebergang Instanz
@@ -40,6 +42,7 @@ public class HausUebergang : MonoBehaviour
     IEnumerator Gehen(GameObject spieler, Transform ziel, bool innen)
     {
         Sperren(spieler, true);
+        Klang.Tuer();
         yield return Blenden(1f, 0.35f);
         Versetzen(spieler, ziel.position, ziel.rotation);
         var befreien = spieler.GetComponent<Befreien>();
@@ -93,6 +96,7 @@ public class HausUebergang : MonoBehaviour
         yield return new WaitForSeconds(0.3f);
         yield return Blenden(0f, 0.9f);
         Sperren(spieler, false);
+        Ausgeschlafen?.Invoke();
         yield return new WaitForSeconds(2f);
         if (!Laeuft) text = "";
     }
