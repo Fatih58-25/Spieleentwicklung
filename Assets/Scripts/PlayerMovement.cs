@@ -55,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Gravity & Jump")]
     public float gravity = -20f;
-    public float jumpHeight = 1.5f;
+    public float jumpHeight = 0.9f;
     [Tooltip("Wie stark der Spieler auf Haengen am Boden gehalten wird. Hoeher = weniger Huepfen bergab. 0 = altes Verhalten.")]
     public float bodenHaftung = 0.8f;
     private float verticalVelocity;
@@ -242,7 +242,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (jumpPressed)
             {
-                verticalVelocity = Mathf.Sqrt(jumpHeight * staerke * -2f * gravity);
+                verticalVelocity = Mathf.Sqrt(jumpHeight * Mathf.Lerp(1f, staerke, 0.5f) * -2f * gravity);
                 jumpAnimationState = true;
             }
         }

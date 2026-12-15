@@ -389,12 +389,12 @@ public static class FaehigkeitenEinrichten
         WeltSetzen(ruecken, hinten, Quaternion.LookRotation(-t.forward, (-t.right * 0.42f - t.up).normalized));
 
         foreach (var alt in spieler.GetComponentsInChildren<SwordHitbox>(true)) Object.DestroyImmediate(alt.gameObject);
-        var schwert = Schwert(ruecken, 1.55f);
+        var schwert = Schwert(ruecken, 2.0f);
         var treffer = schwert.gameObject.AddComponent<SwordHitbox>();
         treffer.player = spieler.GetComponent<PlayerMovement>();
         treffer.bladeBase = schwert.Find("KlingeUnten");
         treffer.bladeTip = schwert.Find("KlingeSpitze");
-        treffer.radius = 0.18f;
+        treffer.radius = 0.5f;
 
         var faust = spieler.GetComponent<HandFaust>();
         if (faust == null) faust = spieler.AddComponent<HandFaust>();

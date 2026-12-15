@@ -120,6 +120,60 @@ public static class KampfEinrichten
         return clip;
     }
 
+    public static void SprungStraffen()
+    {
+        var c = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPfad);
+        SprungStraffen(c.layers[0].stateMachine);
+        EditorUtility.SetDirty(c);
+        AssetDatabase.SaveAssets();
+    }
+
+    static void SprungStraffen(AnimatorStateMachine sm)
+    {
+        AnimatorState Finde(string n) => sm.states.Select(x => x.state).FirstOrDefault(x => x.name == n);
+        var start = Finde("JumpStart");
+        var luft = Finde("InAir");
+        var land = Finde("JumpLand");
+        var lauf = Finde("Idle Walk Run Blend");
+        if (start == null || luft == null || land == null || lauf == null) return;
+        start.speed = 2.6f;
+        land.speed = 3.2f;
+        foreach (var t in start.transitions.ToArray()) start.RemoveTransition(t);
+        foreach (var t in land.transitions.ToArray()) land.RemoveTransition(t);
+        foreach (var t in luft.transitions.ToArray()) luft.RemoveTransition(t);
+
+        var zuLuft = start.AddTransition(luft);
+        zuLuft.hasExitTime = true;
+        zuLuft.exitTime = 0.7f;
+        zuLuft.hasFixedDuration = true;
+        zuLuft.duration = 0.08f;
+
+        var startLandet = start.AddTransition(land);
+        startLandet.hasExitTime = true;
+        startLandet.exitTime = 0.45f;
+        startLandet.hasFixedDuration = true;
+        startLandet.duration = 0.05f;
+        startLandet.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
+
+        var landet = luft.AddTransition(land);
+        landet.hasExitTime = false;
+        landet.hasFixedDuration = true;
+        landet.duration = 0.05f;
+        landet.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
+
+        var laeuft = land.AddTransition(lauf);
+        laeuft.hasExitTime = false;
+        laeuft.hasFixedDuration = true;
+        laeuft.duration = 0.1f;
+        laeuft.AddCondition(AnimatorConditionMode.Greater, 0.1f, "Speed");
+
+        var steht = land.AddTransition(lauf);
+        steht.hasExitTime = true;
+        steht.exitTime = 0.35f;
+        steht.hasFixedDuration = true;
+        steht.duration = 0.15f;
+    }
+
     static AnimatorState Zustand(AnimatorStateMachine sm, string name, AnimationClip clip, float tempo = 1f)
     {
         var s = sm.states.Select(x => x.state).FirstOrDefault(x => x.name == name);
@@ -161,9 +215,10 @@ public static class KampfEinrichten
         Zustand(basis, "Attack4", Ual2("Sword_Regular_C"), 1.7f);
         Zustand(basis, "Attack5", Ual2("Sword_Heavy_Combo"), 1.8f);
         Zustand(basis, "SchwerSchlag", Ual2("Sword_Dash"), 1.3f);
-        Zustand(basis, "JumpStart", Ual2("NinjaJump_Start"), 1.6f);
+        Zustand(basis, "JumpStart", Ual2("NinjaJump_Start"), 2.6f);
         Zustand(basis, "InAir", Ual2("NinjaJump_Idle_Loop"));
-        Zustand(basis, "JumpLand", Ual2("NinjaJump_Land"), 1.8f);
+        Zustand(basis, "JumpLand", Ual2("NinjaJump_Land"), 3.2f);
+        SprungStraffen(basis);
 
         Kontext(basis, "S_Tod", Ual1("Death01"));
         Kontext(basis, "S_AufstehenTod", Datei("Rise_01_mixamo", false));

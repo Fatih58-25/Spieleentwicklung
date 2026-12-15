@@ -1950,7 +1950,7 @@ public static partial class SlumBauen
         Streuen("Assets/Vida/Ruin_Building/destroyed_car_03__backrooms_car_gameready_ver.glb", 70, 4.8f, null);
         Streuen("Assets/Vida/Stone & Moss/Rocks/Rock+LD.fbx", 120, 4.5f, null);
         Streuen("abandoned_car_-_bmw_e30_sedan.glb", 45, 4.5f, null);
-        Streuen("crashed_abandoned_truck_-_game_ready.glb", 35, 6.5f, null);
+        Streuen("crashed_abandoned_truck_-_game_ready.glb", 35, 8.8f, null);
         Streuen("abandoned_retro_refrigerator_-_post-apocalyptic.glb", 60, 1.3f, null);
         Kleinkram(halter, "old_car_post-apocaluptic.glb", 50, 4.8f, false, false);
         Kleinkram(halter, "wrecked_vb_commodore.glb", 40, 4.8f, false, false);

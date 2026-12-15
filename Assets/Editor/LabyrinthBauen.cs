@@ -798,11 +798,12 @@ public static partial class LabyrinthBauen
                 int richtung = i % 2 == 0 ? 1 : -1;
                 var halter = new GameObject("Wagen_" + s + "_" + i).transform;
                 halter.SetParent(bewegung.transform, false);
-                var vorlage = AssetDatabase.LoadAssetAtPath<GameObject>(fahrzeuge[zufall.Next(fahrzeuge.Count)]);
+                string vorlagePfad = fahrzeuge[zufall.Next(fahrzeuge.Count)];
+                var vorlage = AssetDatabase.LoadAssetAtPath<GameObject>(vorlagePfad);
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(vorlage, neu);
                 go.transform.SetParent(halter, false);
                 var b = Grenzen(go);
-                go.transform.localScale *= Mathf.Min(1f, 9f / Mathf.Max(b.size.x, b.size.z));
+                go.transform.localScale *= ZielLaenge(vorlagePfad, true) / Mathf.Max(b.size.x, b.size.z);
                 b = Grenzen(go);
                 float dreh = b.size.x > b.size.z ? 90f : 180f;
                 go.transform.localRotation = Quaternion.Euler(0f, dreh, 0f) * go.transform.localRotation;

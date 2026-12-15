@@ -49,6 +49,7 @@ public static class GeschichteEinrichten
         var faehigkeiten = spieler.GetComponent<PlayerFaehigkeiten>();
         var steuerung = FigurSteuerung();
         SpielerZustand(spieler);
+        RingAnFinger(spieler);
         Eisenstange(spieler, faehigkeiten);
 
         var haus = Wurzel("Haus");
@@ -61,11 +62,12 @@ public static class GeschichteEinrichten
         kai.namensFarbe = new Color(0.55f, 1f, 0.65f);
         kai.animator = freund.animator;
         freund.animator.runtimeAnimatorController = steuerung;
+        if (freund.animator.GetComponent<FussEreignis>() == null) freund.animator.gameObject.AddComponent<FussEreignis>();
         g.kai = freund;
         g.kaiFigur = kai;
 
         teile = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
-            .Where(r => (r is MeshRenderer || r is SkinnedMeshRenderer) && r.enabled)
+            .Where(r => (r is MeshRenderer || r is SkinnedMeshRenderer) && r.enabled && r.transform.root.name != "Chest")
             .Select(r => r.bounds)
             .Where(b => Mathf.Max(b.size.x, b.size.z) < 80f)
             .ToArray();
@@ -208,6 +210,14 @@ public static class GeschichteEinrichten
         AssetDatabase.SaveAssets();
     }
 
+    static AnimationClip SpielerClip(string name)
+    {
+        string pfad = "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/" + name + ".anim.fbx";
+        var clip = AssetDatabase.LoadAllAssetsAtPath(pfad).OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__preview__"));
+        if (clip == null) throw new Exception("Animation fehlt: " + pfad);
+        return clip;
+    }
+
     static AnimatorController FigurSteuerung()
     {
         string pfad = Ordner + "/Figur.controller";
@@ -219,10 +229,13 @@ public static class GeschichteEinrichten
         baum.blendType = BlendTreeType.Simple1D;
         baum.blendParameter = "Tempo";
         baum.useAutomaticThresholds = false;
-        baum.AddChild(KampfEinrichten.Ual1("Idle_Loop"), 0f);
-        baum.AddChild(KampfEinrichten.Ual1("Walk_Loop"), 1.8f);
-        baum.AddChild(KampfEinrichten.Ual1("Jog_Fwd_Loop"), 4.5f);
-        baum.AddChild(KampfEinrichten.Ual1("Sprint_Loop"), 8f);
+        baum.AddChild(SpielerClip("Stand--Idle"), 0f);
+        baum.AddChild(SpielerClip("Locomotion--Walk_N"), 1.8f);
+        baum.AddChild(SpielerClip("Locomotion--Run_N"), 5.5f);
+        baum.AddChild(SpielerClip("Locomotion--Run_N"), 10f);
+        var kinder = baum.children;
+        kinder[3].timeScale = 1.35f;
+        baum.children = kinder;
         var automat = c.layers[0].stateMachine;
         automat.defaultState = laufen;
         var reden = automat.AddState("Reden");
@@ -273,6 +286,33 @@ public static class GeschichteEinrichten
         if (zustand == null) zustand = automat.AddState(Motorrad.SitzZustand);
         zustand.motion = KampfEinrichten.Ual1("Driving_Loop");
         EditorUtility.SetDirty(c);
+    }
+
+    static void RingAnFinger(GameObject spieler)
+    {
+        var traeger = spieler.GetComponent<RingTraeger>();
+        var animator = spieler.GetComponent<Animator>();
+        if (traeger == null || traeger.ringAnzeige == null) return;
+        var unten = animator.GetBoneTransform(HumanBodyBones.RightIndexProximal);
+        var mitte = animator.GetBoneTransform(HumanBodyBones.RightIndexIntermediate);
+        if (unten == null || mitte == null) return;
+        var ring = traeger.ringAnzeige.transform;
+        bool an = ring.gameObject.activeSelf;
+        ring.gameObject.SetActive(true);
+        ring.SetParent(unten, true);
+        var finger = (mitte.position - unten.position).normalized;
+        var b = Lokal(ring, ring.gameObject);
+        var achse = b.size.x <= b.size.y && b.size.x <= b.size.z ? Vector3.right : b.size.y <= b.size.z ? Vector3.up : Vector3.forward;
+        ring.rotation = Quaternion.FromToRotation(ring.TransformDirection(achse), finger) * ring.rotation;
+        float weit = 0f;
+        foreach (var f in ring.GetComponentsInChildren<MeshFilter>(true))
+            foreach (var v in f.sharedMesh.vertices)
+                weit = Mathf.Max(weit, Vector3.ProjectOnPlane(f.transform.TransformPoint(v) - ring.TransformPoint(b.center), finger).magnitude);
+        ring.localScale *= 0.019f / Mathf.Max(0.0001f, weit);
+        ring.position += Vector3.Lerp(unten.position, mitte.position, 0.5f) - ring.TransformPoint(b.center);
+        ring.gameObject.SetActive(an);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(ring);
+        Debug.Log("Spiel: Ring am Zeigefinger, Halbmesser vorher " + weit.ToString("F4"));
     }
 
     static Bounds Lokal(Transform raum, GameObject o)
@@ -545,6 +585,7 @@ public static class GeschichteEinrichten
         figur.SetActive(true);
         foreach (var r in figur.GetComponentsInChildren<Renderer>(true)) r.enabled = true;
         var animator = figur.GetComponent<Animator>();
+        figur.AddComponent<FussEreignis>();
         animator.enabled = true;
         animator.runtimeAnimatorController = steuerung;
         animator.applyRootMotion = false;
@@ -713,12 +754,21 @@ public static class GeschichteEinrichten
     {
         var truhe = Wurzel("Chest");
         if (truhe == null) throw new Exception("Truhe nicht gefunden.");
-        belegt.Add(truhe.transform.position);
-        var ort = Frei(new Vector3(-72f, 0f, -255f), 70f, new Vector3(1.3f, 1f, 1.3f), "Opas Kiste");
-        float hoch = truhe.transform.position.y - Grund(truhe.transform.position + Vector3.right * 1.5f, 0f);
-        hoch = Mathf.Clamp(hoch, 0f, 0.6f);
         var alterOrt = truhe.transform.position;
-        truhe.transform.position = ort + Vector3.up * hoch;
+        truhe.transform.position = Vector3.down * 200f;
+        Physics.SyncTransforms();
+        var ort = Lagerhalle(out var nachHinten);
+        truhe.transform.SetPositionAndRotation(ort, Quaternion.LookRotation(nachHinten) * Quaternion.Euler(0f, 90f, 0f));
+        var haut = truhe.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault();
+        if (haut != null)
+        {
+            var form = new Mesh();
+            haut.BakeMesh(form, true);
+            float tief = form.vertices.Min(v => (haut.transform.position + haut.transform.rotation * v).y);
+            Object.DestroyImmediate(form);
+            truhe.transform.position += Vector3.up * (ort.y - tief);
+            Debug.Log("Spiel: Truhe lag " + (ort.y - tief).ToString("F3") + " über dem Ursprung, Boden " + ort.y.ToString("F3"));
+        }
         PrefabUtility.RecordPrefabInstancePropertyModifications(truhe.transform);
         Debug.Log("Spiel: Truhe von " + alterOrt.ToString("F1") + " nach " + truhe.transform.position.ToString("F1"));
 
@@ -761,6 +811,21 @@ public static class GeschichteEinrichten
                 foreach (var r in netze) b.Encapsulate(r.bounds);
                 kopie.transform.position += new Vector3(kasten.center.x, kasten.min.y + kasten.size.y * 0.55f, kasten.center.z) - b.center;
                 kopie.SetActive(true);
+                var schluessel = inhalt.Find("Paket_Schluessel_A");
+                var teile = schluessel != null ? schluessel.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
+                if (teile.Length > 0)
+                {
+                    schluessel.gameObject.SetActive(true);
+                    var k = teile[0].bounds;
+                    foreach (var r in teile) k.Encapsulate(r.bounds);
+                    Debug.Log("Spiel: Schlüssel in der Kiste " + k.size.ToString("F3") + " bei " + (k.center - kasten.center).ToString("F3") + " Kiste " + kasten.size.ToString("F3"));
+                    schluessel.localScale *= 0.16f / Mathf.Max(0.0001f, Mathf.Max(k.size.x, k.size.y, k.size.z));
+                    k = teile[0].bounds;
+                    foreach (var r in teile) k.Encapsulate(r.bounds);
+                    var platz = new Vector3(kasten.center.x, kasten.min.y + kasten.size.y * 0.55f, kasten.center.z) - laengs * (Mathf.Max(kasten.size.x, kasten.size.z) * 0.25f) + Vector3.Cross(Vector3.up, laengs) * 0.1f;
+                    schluessel.position += platz - k.center;
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(schluessel);
+                }
             }
         }
         foreach (var t in truhe.GetComponentsInChildren<Transform>(true))
@@ -777,6 +842,179 @@ public static class GeschichteEinrichten
         g.truheInhalt = inhalt != null ? inhalt.gameObject : null;
         g.truheZone = Zone("Story_Truhe", ort + Vector3.up * 0.8f, 2f, "Kiste öffnen");
         g.zielKreuz = Ziel("Rotes X", ort, new Color(1f, 0.22f, 0.18f), true);
+    }
+
+    static Vector3 Lagerhalle(out Vector3 nachHinten)
+    {
+        const string pfad = "Assets/Leicht/abandoned_warehouse.gltf";
+        var vorlage = AssetDatabase.LoadAssetAtPath<GameObject>(pfad);
+        if (vorlage == null) throw new Exception("Modell fehlt: " + pfad);
+        var halle = Punkt("Lagerhalle", Vector3.zero, Quaternion.identity);
+        var modell = Object.Instantiate(vorlage, halle, false);
+        modell.name = "Modell";
+
+        Bounds Kasten(string anfang)
+        {
+            var alle = modell.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name.StartsWith(anfang)).ToArray();
+            if (alle.Length == 0) throw new Exception("Teil der Halle fehlt: " + anfang);
+            var b = alle[0].bounds;
+            foreach (var r in alle) b.Encapsulate(r.bounds);
+            return b;
+        }
+
+        var waende = Kasten("Walls");
+        var boden = Kasten("Floor");
+        var tafel = Kasten("Billboard");
+        var wagen = Kasten("Stroller");
+        int lang = boden.size.x > boden.size.z ? 0 : 2;
+        int kurz = 2 - lang;
+        float mal = 29f / boden.size[lang];
+        float einheit = boden.size[lang] / 2875f;
+        var entlang = Vector3.zero;
+        entlang[lang] = Mathf.Sign(tafel.center[lang] - waende.center[lang]);
+        var vorn = Vector3.zero;
+        vorn[kurz] = -Mathf.Sign(wagen.center[kurz] - waende.center[kurz]);
+
+        foreach (var t in modell.GetComponentsInChildren<Transform>(true).ToArray())
+            if (t != null && (t.name.StartsWith("Background") || t.name.StartsWith("GodRays") || t.name.StartsWith("Stroller")))
+                Object.DestroyImmediate(t.gameObject);
+        foreach (var c in modell.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+
+        var tuerMitte = waende.center + entlang * (602f * einheit);
+        var wandTeil = modell.GetComponentsInChildren<MeshFilter>(true).First(f => f.name.StartsWith("Walls"));
+        Tueroeffnung(wandTeil, lang, kurz, tuerMitte[lang], 165f * einheit, waende.min.y + 330f * einheit, waende.center[kurz] + vorn[kurz] * (waende.extents[kurz] - 90f * einheit), vorn[kurz]);
+
+        halle.localScale = Vector3.one * mal;
+        var mitte = new Vector3(-120f, 0f, -255f);
+        Vector3 ort = default;
+        float drehung = 0f;
+        bool gefunden = false;
+        foreach (float grad in new[] { 0f, 90f })
+        {
+            var mass = Quaternion.Euler(0f, grad, 0f) * (boden.size * mal);
+            var halb = new Vector3(Mathf.Abs(mass.x) / 2f + 0.5f, 3f, Mathf.Abs(mass.z) / 2f + 1.5f);
+            try { ort = Frei(mitte, 150f, halb, "Lagerhalle"); }
+            catch (Exception) { continue; }
+            var seite = Quaternion.Euler(0f, grad, 0f) * vorn;
+            drehung = Vector3.Dot(seite, startPunkt - ort) >= 0f ? grad : grad + 180f;
+            gefunden = true;
+            break;
+        }
+        if (!gefunden) throw new Exception("Kein Platz für die Lagerhalle.");
+        var dreh = Quaternion.Euler(0f, drehung, 0f);
+        var bodenMitte = new Vector3(boden.center.x, waende.min.y + 5f * einheit, boden.center.z) * mal;
+        halle.SetPositionAndRotation(ort + Vector3.up * 0.03f - dreh * bodenMitte, dreh);
+
+        foreach (var f in modell.GetComponentsInChildren<MeshFilter>(true))
+            if (f.name.StartsWith("Walls") || f.name.StartsWith("Floor") || f.name.StartsWith("Roof") || f.name.StartsWith("Concrete"))
+                f.gameObject.AddComponent<MeshCollider>().sharedMesh = f.sharedMesh;
+
+        Vector3 Welt(Vector3 lokal) => halle.TransformPoint(lokal);
+        var truhenOrt = waende.center + entlang * (300f * einheit) - vorn * (130f * einheit);
+        truhenOrt.y = waende.min.y + 5f * einheit;
+        var platz = Welt(truhenOrt);
+        Physics.SyncTransforms();
+        if (Physics.Raycast(platz + Vector3.up * 2.5f, Vector3.down, out var h, 5f, Boden, QueryTriggerInteraction.Ignore)) platz.y = h.point.y;
+        nachHinten = -(dreh * vorn);
+
+        foreach (float stelle in new[] { -600f, 600f })
+        {
+            var p = Welt(waende.center + entlang * (stelle * einheit));
+            var lampe = Punkt("Hallenlicht", new Vector3(p.x, platz.y + 4f, p.z), Quaternion.identity, halle.parent);
+            Licht(lampe, Vector3.zero, new Color(1f, 0.85f, 0.65f), 6f, 13f);
+        }
+
+        var laengs = dreh * entlang;
+        foreach (float weg in new[] { -10f, 0f, 10f }) belegt.Add(ort + laengs * weg);
+
+        NavNetz();
+        var tuerWelt = Welt(new Vector3(0f, waende.min.y, 0f) + Vector3.Scale(tuerMitte, new Vector3(1f, 0f, 1f)));
+        Debug.Log("Spiel: Lagerhalle bei " + ort.ToString("F1") + ", Drehung " + drehung + ", Tür " + tuerWelt.ToString("F1") + ", Kiste " + platz.ToString("F1") + ", Weg zur Kiste " + (Erreichbar(platz + dreh * vorn * 1.4f) ? "frei" : "VERSPERRT"));
+        return platz;
+    }
+
+    static void Tueroeffnung(MeshFilter wand, int lang, int kurz, float mitte, float halb, float oben, float grenze, float seite)
+    {
+        var alt = wand.sharedMesh;
+        var wurzelRaum = wurzel.Find("Lagerhalle");
+        var m = wurzelRaum.worldToLocalMatrix * wand.transform.localToWorldMatrix;
+        var orte = alt.vertices;
+        var normalen = alt.normals;
+        var uv = alt.uv;
+        var tangenten = alt.tangents;
+        var raum = orte.Select(v => m.MultiplyPoint3x4(v)).ToArray();
+
+        var neueOrte = new List<Vector3>();
+        var neueNormalen = new List<Vector3>();
+        var neueUv = new List<Vector2>();
+        var neueTangenten = new List<Vector4>();
+        var netz = new Mesh { name = "Lagerhalle_Waende", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+        var gruppen = new List<List<int>>();
+        int geschnitten = 0;
+
+        for (int s = 0; s < alt.subMeshCount; s++)
+        {
+            var ecken = alt.GetTriangles(s);
+            var liste = new List<int>();
+            for (int i = 0; i < ecken.Length; i += 3)
+            {
+                var poly = new List<Vector3> { new Vector3(1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, 0, 1) };
+                int a = ecken[i], b = ecken[i + 1], c = ecken[i + 2];
+                Vector3 Lage(Vector3 w) => raum[a] * w.x + raum[b] * w.y + raum[c] * w.z;
+                var stuecke = new List<List<Vector3>>();
+                bool vorne = (raum[a][kurz] - grenze) * seite > 0f && (raum[b][kurz] - grenze) * seite > 0f && (raum[c][kurz] - grenze) * seite > 0f;
+                if (!vorne) stuecke.Add(poly);
+                else
+                {
+                    geschnitten++;
+                    stuecke.Add(Schnitt(poly, w => (mitte - halb) - Lage(w)[lang]));
+                    stuecke.Add(Schnitt(poly, w => Lage(w)[lang] - (mitte + halb)));
+                    var innen = Schnitt(Schnitt(poly, w => Lage(w)[lang] - (mitte - halb)), w => (mitte + halb) - Lage(w)[lang]);
+                    stuecke.Add(Schnitt(innen, w => Lage(w).y - oben));
+                }
+                foreach (var stueck in stuecke)
+                {
+                    if (stueck.Count < 3) continue;
+                    int anfang = neueOrte.Count;
+                    foreach (var w in stueck)
+                    {
+                        neueOrte.Add(orte[a] * w.x + orte[b] * w.y + orte[c] * w.z);
+                        if (normalen.Length > 0) neueNormalen.Add((normalen[a] * w.x + normalen[b] * w.y + normalen[c] * w.z).normalized);
+                        if (uv.Length > 0) neueUv.Add(uv[a] * w.x + uv[b] * w.y + uv[c] * w.z);
+                        if (tangenten.Length > 0) neueTangenten.Add(tangenten[a]);
+                    }
+                    for (int k = 1; k + 1 < stueck.Count; k++) liste.AddRange(new[] { anfang, anfang + k, anfang + k + 1 });
+                }
+            }
+            gruppen.Add(liste);
+        }
+
+        netz.SetVertices(neueOrte);
+        if (neueNormalen.Count > 0) netz.SetNormals(neueNormalen);
+        if (neueUv.Count > 0) netz.SetUVs(0, neueUv);
+        if (neueTangenten.Count > 0) netz.SetTangents(neueTangenten);
+        netz.subMeshCount = gruppen.Count;
+        for (int s = 0; s < gruppen.Count; s++) netz.SetTriangles(gruppen[s], s);
+        netz.RecalculateBounds();
+        var ziel = Ordner + "/Lagerhalle_Waende.asset";
+        AssetDatabase.DeleteAsset(ziel);
+        AssetDatabase.CreateAsset(netz, ziel);
+        wand.sharedMesh = netz;
+        Debug.Log("Spiel: Tür in die Halle geschnitten, " + geschnitten + " Dreiecke an der Vorderwand.");
+    }
+
+    static List<Vector3> Schnitt(List<Vector3> poly, Func<Vector3, float> mass)
+    {
+        var neu = new List<Vector3>();
+        for (int i = 0; i < poly.Count; i++)
+        {
+            var p = poly[i];
+            var q = poly[(i + 1) % poly.Count];
+            float a = mass(p), b = mass(q);
+            if (a >= 0f) neu.Add(p);
+            if (a >= 0f != b >= 0f) neu.Add(Vector3.Lerp(p, q, a / (a - b)));
+        }
+        return neu;
     }
 
     static void Lager(Geschichte g, RuntimeAnimatorController steuerung, List<Bewohner> bewohner, List<string> vergeben, GameObject spieler)
@@ -815,6 +1053,9 @@ public static class GeschichteEinrichten
         ort.y = Grund(ort, ort.y) + 0.08f;
         var t = Punkt("Motorrad", Vector3.zero, Quaternion.identity);
         t.gameObject.layer = 2;
+        var marke = t.gameObject.AddComponent<KartenZiel>();
+        marke.titel = "Motorrad";
+        marke.farbe = new Color(1f, 0.62f, 0.12f);
         var karosse = Punkt("Karosse", Vector3.zero, Quaternion.identity, t);
         karosse.gameObject.layer = 2;
         var modell = Modell(Ordner + "/motorrad_leicht.glb", karosse).transform;

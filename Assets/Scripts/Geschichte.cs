@@ -85,15 +85,20 @@ public class Geschichte : MonoBehaviour
         }
     }
 
-    public static string MissionsText => Instanz == null ? null : "Tag " + Instanz.Tag + "  ·  Mission: " + Instanz.Mission;
+    public static string MissionsText => Instanz == null || Instanz.FreiesSpiel ? null : "Tag " + Instanz.Tag + "  ·  Mission: " + Instanz.Mission;
 
     public Schritt Aktuell => schritt;
     public int Tag { get; private set; } = 1;
     public string Mission => missionen[(int)schritt];
     public bool Bereit { get; private set; }
+    public bool Waehlt => waehlt;
+    public bool FreiesSpiel { get; private set; }
     public Gespraech Reden => gespraech;
 
     Schritt schritt;
+    int truheStufe;
+    bool waehlt;
+    int wahl;
     Gespraech gespraech;
     Transform spieler;
     CharacterController spielerKoerper;
@@ -223,10 +228,87 @@ public class Geschichte : MonoBehaviour
         selaDreh = sela.transform.rotation;
         tuerZone.Aktion = () => Wechsle(Schritt.Besuch);
         umschlagZone.Aktion = () => StartCoroutine(Umschlag());
-        truheZone.Aktion = () => StartCoroutine(Truhe());
+        truheZone.Aktion = TruheBenutzen;
         sparringZone.Aktion = SparringStarten;
+        yield return Auswaehlen();
         Bereit = true;
-        Wechsle(Schritt.Aufwachen);
+        if (FreiesSpiel) FreiStarten();
+        else Wechsle(Schritt.Aufwachen);
+    }
+
+    IEnumerator Auswaehlen()
+    {
+        waehlt = true;
+        wahl = 0;
+        InteraktionsZone.GlobalGesperrt = true;
+        Time.timeScale = 0f;
+        bool bewegungWarAn = bewegung.enabled;
+        bool kameraWarAn = tps != null && tps.enabled;
+        bewegung.enabled = false;
+        if (tps != null) tps.enabled = false;
+        while (wahl == 0)
+        {
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            var k = Keyboard.current;
+            if (k != null && (k.digit1Key.wasPressedThisFrame || k.numpad1Key.wasPressedThisFrame)) wahl = 1;
+            else if (k != null && (k.digit2Key.wasPressedThisFrame || k.numpad2Key.wasPressedThisFrame)) wahl = 2;
+            yield return null;
+        }
+        FreiesSpiel = wahl == 2;
+        waehlt = false;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        bewegung.enabled = bewegungWarAn;
+        if (tps != null) tps.enabled = kameraWarAn;
+        InteraktionsZone.GlobalGesperrt = false;
+        Time.timeScale = 1f;
+        yield return null;
+    }
+
+    void FreiStarten()
+    {
+        schritt = Schritt.Ende;
+        dunkel = 0f;
+        Karte.Freigeschaltet = true;
+        if (zielMetro != null) zielMetro.enabled = true;
+        tuerZone.Aktiv = umschlagZone.Aktiv = truheZone.Aktiv = sparringZone.Aktiv = false;
+        if (ausgang != null) ausgang.gameObject.SetActive(true);
+        kai.gesteuert = false;
+        Inventar.Hinzufuegen("Ring", "Ring der Lunaria", "Der Ring deines Volkes. Er kanalisiert deine Kräfte (+20 %).", GegenstandArt.Ring, null);
+        Inventar.Hinzufuegen("Schwert", "Schwert des Opas", "Die Klinge, die dein Opa getragen hat.", GegenstandArt.Waffe, null);
+        Inventar.Hinzufuegen("OpaBrief", "Brief von Opa", "Der letzte Brief deines Opas.", GegenstandArt.Brief, null, BriefTitelText, BriefText);
+        string name, beschreibung;
+        Inventar.StandardInfo("Schluessel_A", out name, out beschreibung);
+        Inventar.Hinzufuegen("Schluessel_A", name, beschreibung, GegenstandArt.Schluessel, null);
+        faehigkeiten.Ausruesten("Schwert");
+        LagerZeigen();
+        if (staender != null) staender.gesperrt = false;
+        if (motorrad != null) motorrad.Frei = true;
+        gespraech.Zuruf("", "Freies Spielen: Die Stadt gehört dir. Rüstung und Motorrad warten bei den Bukaniern, die Karte öffnest du mit [M].", 8f);
+    }
+
+    void AuswahlZeichnen()
+    {
+        GUI.depth = -90;
+        float s = Screen.height / 1080f;
+        Flaeche(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0.02f, 0.03f, 0.05f));
+        var kopf = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(54f * s), fontStyle = FontStyle.Bold };
+        kopf.normal.textColor = new Color(1f, 0.85f, 0.4f);
+        var zeile = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(24f * s), wordWrap = true };
+        zeile.normal.textColor = new Color(0.75f, 0.8f, 0.88f);
+        var taste = new GUIStyle(GUI.skin.button) { fontSize = Mathf.RoundToInt(32f * s), fontStyle = FontStyle.Bold };
+        float breit = 620f * s;
+        float x = (Screen.width - breit) / 2f;
+        float y = Screen.height * 0.22f;
+        GUI.Label(new Rect(x - 200f * s, y, breit + 400f * s, 80f * s), "Wie willst du spielen?", kopf);
+        y += 140f * s;
+        if (GUI.Button(new Rect(x, y, breit, 90f * s), "[1]  Story Mode", taste)) wahl = 1;
+        GUI.Label(new Rect(x, y + 94f * s, breit, 40f * s), "Die Geschichte von Anfang an", zeile);
+        y += 180f * s;
+        if (GUI.Button(new Rect(x, y, breit, 90f * s), "[2]  Freies Spielen", taste)) wahl = 2;
+        GUI.Label(new Rect(x, y + 94f * s, breit, 40f * s), "Alles offen, keine Missionen", zeile);
     }
 
     public void Wechsle(Schritt neu)
@@ -240,6 +322,11 @@ public class Geschichte : MonoBehaviour
         tuerZone.Aktiv = neu == Schritt.Tuer;
         umschlagZone.Aktiv = neu == Schritt.Klopfen;
         truheZone.Aktiv = neu == Schritt.Kiste;
+        if (neu == Schritt.Kiste)
+        {
+            truheStufe = 0;
+            truheZone.aufforderung = "Kiste öffnen";
+        }
         sparringZone.Aktiv = neu == Schritt.Sparring;
         if (ausgang != null) ausgang.gameObject.SetActive(neu != Schritt.Aufwachen && neu != Schritt.Tuer && neu != Schritt.Besuch && neu != Schritt.Klopfen);
 
@@ -798,7 +885,7 @@ public class Geschichte : MonoBehaviour
             wegIndex++;
             return;
         }
-        kaiFigur.GeheZu(ziel, abstand < 5f ? 4.4f : 3.6f);
+        kaiFigur.GeheZu(ziel, abstand < 5f ? 6.5f : 5.2f);
         if (Time.time - festSeit < 1.5f) return;
         var gegangen = kaiFigur.transform.position - festOrt;
         gegangen.y = 0f;
@@ -880,17 +967,61 @@ public class Geschichte : MonoBehaviour
         Abschliessen();
     }
 
-    IEnumerator Truhe()
+    void TruheBenutzen()
     {
+        if (truheStufe == 0) StartCoroutine(Truhe());
+        else StartCoroutine(Nehmen());
+    }
+
+    IEnumerator Nehmen()
+    {
+        int stufe = truheStufe;
         truheZone.Aktiv = false;
-        FilmStart(false);
-        if (truheAnimator != null)
+        yield return null;
+        if (stufe == 1)
         {
-            truheAnimator.fireEvents = false;
-            truheAnimator.SetBool("IsOpen", true);
+            Inventar.Hinzufuegen("Ring", "Ring der Lunaria", "Der Ring deines Volkes. Er kanalisiert deine Kräfte (+20 %).", GegenstandArt.Ring, null);
+            Herausnehmen("Ring");
+            gespraech.Zuruf(Ich, "Ein Ring ... er fühlt sich warm an.", 3f);
         }
-        yield return new WaitForSeconds(1.6f);
-        yield return gespraech.Sage(Ich, "Das ist ... Opas Kiste. Darin liegen ein Ring, ein Schwert und ein Brief. Und ganz unten ein alter Schlüssel.");
+        else if (stufe == 2)
+        {
+            Inventar.Hinzufuegen("Schwert", "Schwert des Opas", "Die Klinge, die dein Opa getragen hat.", GegenstandArt.Waffe, null);
+            faehigkeiten.Ausruesten("Schwert");
+            Herausnehmen("Schwert");
+            gespraech.Zuruf(Ich, "Opas Schwert. Die Klinge ist noch scharf.", 3f);
+        }
+        else if (stufe == 3)
+        {
+            Inventar.Hinzufuegen("OpaBrief", "Brief von Opa", "Der letzte Brief deines Opas.", GegenstandArt.Brief, null, BriefTitelText, BriefText);
+            Herausnehmen("Brief");
+            yield return BriefZeigen();
+        }
+        else
+        {
+            string name, beschreibung;
+            Inventar.StandardInfo("Schluessel_A", out name, out beschreibung);
+            Inventar.Hinzufuegen("Schluessel_A", name, beschreibung, GegenstandArt.Schluessel, null);
+            Herausnehmen("Schluessel");
+            Abschliessen();
+            gespraech.Zuruf(Ich, "Opa ... Ich sollte den Ring anziehen. [" + Tasten.Anzeige(Tasten.Aktion.Inventar) + "] öffnet das Inventar.", 7f);
+            yield break;
+        }
+        truheStufe = stufe + 1;
+        truheZone.aufforderung = truheStufe == 2 ? "Schwert nehmen" : truheStufe == 3 ? "Brief nehmen" : "Schlüssel nehmen";
+        truheZone.Aktiv = true;
+    }
+
+    void Herausnehmen(string teil)
+    {
+        if (truheInhalt == null) return;
+        foreach (Transform kind in truheInhalt.transform)
+            if (kind.name.Contains(teil)) kind.gameObject.SetActive(false);
+    }
+
+    IEnumerator BriefZeigen()
+    {
+        FilmStart(false);
         zeigtBrief = true;
         rollen = Vector2.zero;
         overlaySeit = Time.unscaledTime;
@@ -909,8 +1040,23 @@ public class Geschichte : MonoBehaviour
         Cursor.visible = false;
         zeigtBrief = false;
         FilmEnde();
-        Abschliessen();
-        gespraech.Zuruf(Ich, "Opa ... Ich sollte den Ring anziehen. [" + Tasten.Anzeige(Tasten.Aktion.Inventar) + "] öffnet das Inventar.", 7f);
+    }
+
+    IEnumerator Truhe()
+    {
+        truheZone.Aktiv = false;
+        FilmStart(false);
+        if (truheAnimator != null)
+        {
+            truheAnimator.fireEvents = false;
+            truheAnimator.SetBool("IsOpen", true);
+        }
+        yield return new WaitForSeconds(1.6f);
+        yield return gespraech.Sage(Ich, "Das ist ... Opas Kiste. Darin liegen ein Ring, ein Schwert und ein Brief. Und ganz unten ein alter Schlüssel.");
+        FilmEnde();
+        truheStufe = 1;
+        truheZone.aufforderung = "Ring nehmen";
+        truheZone.Aktiv = true;
     }
 
     IEnumerator Fuehlen()
@@ -936,7 +1082,9 @@ public class Geschichte : MonoBehaviour
         yield return Schwarz(0f, 0.9f);
         yield return gespraech.Sage(Ich, "Woher kennt ihr den Ring?");
         yield return Sagt(sela, "Sela", "Wir sind aus dem Volk der Bukanier. Unsere Vorfahren waren einst sehr eng mit den euren vertraut.");
-        yield return Sagt(rurik, "Rurik", "Außerdem haben wir eine Rüstung, die dich noch stärker macht. Aber vorher musst du mich besiegen.");
+        yield return Sagt(rurik, "Rurik", "Außerdem haben wir eine Rüstung, die dich noch stärker macht.");
+        yield return Sagt(sela, "Sela", "Sie wurde aus modernen Materialien geschmiedet, aber nach der alten Schmiedekunst der Bukanier.");
+        yield return Sagt(rurik, "Rurik", "Aber vorher musst du mich besiegen.");
         Rahme(rurik.Kopf);
         yield return gespraech.Waehle("Rurik", "Bist du bereit für ein Sparring?", "Ich bin bereit", "Noch nicht");
         bool sofort = gespraech.Wahl == 0;
@@ -963,7 +1111,7 @@ public class Geschichte : MonoBehaviour
         if (gewonnen)
         {
             rurik.Aufstehen();
-            yield return Sagt(rurik, "Rurik", "Genug! Gut gekämpft, Lunaria. Die Rüstung gehört dir. Sie steht dort drüben.");
+            yield return Sagt(rurik, "Rurik", "Genug! Gut gekämpft, Lunaria. Die Rüstung gehört dir: moderne Materialien, Bukanier-Handwerk. Sie steht dort drüben.");
         }
         else yield return Sagt(rurik, "Rurik", "Du bist noch nicht so weit. Ruh dich kurz aus und versuch es noch einmal.");
         if (leben != null) leben.Ausruhen();
@@ -1223,6 +1371,11 @@ public class Geschichte : MonoBehaviour
 
     void OnGUI()
     {
+        if (waehlt)
+        {
+            AuswahlZeichnen();
+            return;
+        }
         if (!Bereit)
         {
             if (dunkel > 0f) Flaeche(new Rect(0f, 0f, Screen.width, Screen.height), Color.black);

@@ -274,7 +274,8 @@ public class Inventar : MonoBehaviour
         if (e.art == GegenstandArt.Waffe)
         {
             var f = FindFirstObjectByType<PlayerFaehigkeiten>();
-            return f != null && f.Waffe == e.id ? "ausgerüstet" : "Linksklick: ausrüsten";
+            if (f != null && f.WaffeFest && f.Waffe == e.id) return "ausgerüstet";
+            return f != null && f.Waffe == e.id ? "Linksklick: wegstecken (ausgerüstet)" : "Linksklick: ausrüsten";
         }
         return "Linksklick: ansehen";
     }
@@ -284,7 +285,7 @@ public class Inventar : MonoBehaviour
         if (e.art == GegenstandArt.Waffe)
         {
             var f = FindFirstObjectByType<PlayerFaehigkeiten>();
-            if (f != null && !f.WaffeFest && f.Waffe != e.id) f.Ausruesten(e.id);
+            if (f != null && !f.WaffeFest) f.Ausruesten(f.Waffe == e.id ? "" : e.id);
         }
         else if (e.art == GegenstandArt.Brief)
         {

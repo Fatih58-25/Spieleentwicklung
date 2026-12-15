@@ -103,6 +103,12 @@ public class SwordHitbox : MonoBehaviour
         }
     }
 
+    bool KlingeAktiv()
+    {
+        var f = player.GetComponent<PlayerFaehigkeiten>();
+        return f == null || f.Waffe == "Schwert";
+    }
+
     private void ProcessHit(IDamageable target, Collider col, PlayerMovement.AttackStep step, Vector3 b, Vector3 t, Vector3 swingDir)
     {
         // Temas noktasi ve normal
@@ -129,7 +135,8 @@ public class SwordHitbox : MonoBehaviour
             point = point,
             normal = normal,
             direction = dir,
-            attacker = player.gameObject
+            attacker = player.gameObject,
+            klinge = KlingeAktiv()
         };
 
         if (!target.TakeHit(info)) return; // olu dusmana tepki yok

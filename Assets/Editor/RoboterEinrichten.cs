@@ -56,7 +56,70 @@ public static class RoboterEinrichten
             }
             Debug.Log("Spiel: " + szene.name + ": " + gang + " Roboter auf normalen Gang umgestellt, " + effekte + " mit Sound und Explosion, " + waffen + " mit Waffe.");
         }
+        Nachruesten();
+    }
+
+    [MenuItem("Spiel/Roboter nachruesten (Gegenwehr, Lebensbalken, ein Schwert)")]
+    public static void Nachruesten()
+    {
+        foreach (var eintrag in EditorBuildSettings.scenes.Where(s => s.enabled))
+        {
+            var szene = EditorSceneManager.OpenScene(eintrag.path, OpenSceneMode.Single);
+            int wehr = 0, doppelt = 0, klinge = 0;
+            foreach (var t in Object.FindObjectsByType<Lichtschwert>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                foreach (var kind in t.transform.Cast<Transform>().Where(k => k.name == "Lichtschwert" && k != t.schwert).ToArray())
+                {
+                    Object.DestroyImmediate(kind.gameObject);
+                    doppelt++;
+                }
+            var ziele = Object.FindObjectsByType<MaschinenPatrouille>(FindObjectsInactive.Include, FindObjectsSortMode.None).Select(p => p.gameObject)
+                .Concat(Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                    .Where(t => t.name.StartsWith("2022_11_11_Robot") || t.name.StartsWith("mech_robotic_police"))
+                    .Where(t => t.parent == null || !t.parent.name.StartsWith(t.name))
+                    .Select(t => t.gameObject))
+                .Distinct().ToArray();
+            foreach (var go in ziele)
+            {
+                if (go.GetComponentInChildren<Waechter>(true) != null || go.GetComponentInParent<Waechter>(true) != null) continue;
+                var vorhanden = go.GetComponent<RoboterWaffe>();
+                if (vorhanden != null && vorhanden.muendung != null) continue;
+                Effekte(Treffbar(go));
+                Wehrhaft(go);
+                wehr++;
+                Debug.Log("Spiel: Wehrhaft " + szene.name + "/" + go.name);
+            }
+            foreach (var l in Object.FindObjectsByType<EnemyHitReceiver>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                bool roboter = l.GetComponentInParent<Waechter>(true) != null || l.GetComponent<MaschinenPatrouille>() != null || l.GetComponent<RoboterWaffe>() != null
+                    || l.name.StartsWith("2022_11_11_Robot") || l.name.StartsWith("mech_robotic_police");
+                if (!roboter || l.nurKlinge) continue;
+                l.nurKlinge = true;
+                EditorUtility.SetDirty(l);
+                klinge++;
+            }
+            if (wehr + doppelt + klinge > 0)
+            {
+                EditorSceneManager.MarkSceneDirty(szene);
+                EditorSceneManager.SaveScene(szene);
+            }
+            Debug.Log("Spiel: " + szene.name + ": " + wehr + " Roboter wehren sich jetzt, " + doppelt + " doppelte Schwerter entfernt, " + klinge + " nur noch durch das Schwert zu besiegen.");
+        }
         AssetDatabase.SaveAssets();
+    }
+
+    static void Wehrhaft(GameObject go)
+    {
+        var teile = go.GetComponentsInChildren<Renderer>(true).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToArray();
+        if (teile.Length == 0) return;
+        var b = teile[0].bounds;
+        foreach (var r in teile) b.Encapsulate(r.bounds);
+        var waffe = Waffe(go);
+        waffe.selbststaendig = true;
+        waffe.rundum = go.GetComponent<CityDronePatrol>() != null;
+        waffe.reichweite = waffe.rundum ? 90f : 30f;
+        var vorn = Vector3.ProjectOnPlane(go.transform.forward, Vector3.up).normalized;
+        waffe.muendung = Punkt(go.transform, "Muendung", new Vector3(b.center.x, b.min.y + b.size.y * 0.7f, b.center.z) + vorn * Mathf.Min(b.extents.x, b.extents.z));
+        EditorUtility.SetDirty(waffe);
     }
 
     public static void Bewaffnen(Waechter w)
@@ -101,8 +164,8 @@ public static class RoboterEinrichten
             var alt = w.transform.Find(name);
             if (alt != null) Object.DestroyImmediate(alt.gameObject);
         }
-        var schwert = w.transform.Find("Lichtschwert");
-        if (schwert != null) Object.DestroyImmediate(schwert.gameObject);
+        Transform schwert;
+        while ((schwert = w.transform.Find("Lichtschwert")) != null) Object.DestroyImmediate(schwert.gameObject);
         schwert = ((GameObject)PrefabUtility.InstantiatePrefab(SchwertVorlage(), w.gameObject.scene)).transform;
         schwert.SetParent(w.transform, false);
         schwert.localPosition = new Vector3(0.3f, 1f, 0.2f);

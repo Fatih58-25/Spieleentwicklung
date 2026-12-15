@@ -4,6 +4,7 @@ using UnityEngine;
 public class RoboterWaffe : MonoBehaviour
 {
     public bool selbststaendig;
+    public bool rundum;
     public Transform muendung;
     public Transform gewehr;
     public float reichweite = 24f;
@@ -75,7 +76,8 @@ public class RoboterWaffe : MonoBehaviour
         quelle.dopplerLevel = 0f;
         if (muendung != null)
         {
-            blitz = muendung.gameObject.AddComponent<Light>();
+            blitz = muendung.GetComponent<Light>();
+            if (blitz == null) blitz = muendung.gameObject.AddComponent<Light>();
             blitz.type = LightType.Point;
             blitz.color = new Color(1f, 0.75f, 0.4f);
             blitz.range = 6f;
@@ -139,7 +141,8 @@ public class RoboterWaffe : MonoBehaviour
         hin.y = 0f;
         if (hin.sqrMagnitude < 0.01f) return;
         transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(hin), 220f * Time.deltaTime);
-        if (Time.time < naechsteSalve || Vector3.Angle(transform.forward, hin) > 15f) return;
+        if (rundum && TryGetComponent(out CityDronePatrol flug)) flug.PauseMovement(0.3f);
+        if (Time.time < naechsteSalve || (!rundum && Vector3.Angle(transform.forward, hin) > 15f)) return;
         naechsteSalve = Time.time + Random.Range(pause.x, pause.y);
         Salve(ziel);
     }

@@ -665,6 +665,13 @@ public static partial class LabyrinthBauen
         }
     }
 
+    static float ZielLaenge(string pfad, bool faehrt)
+    {
+        if (pfad.Contains("Transporter")) return faehrt ? 14.5f : 12f;
+        if (pfad.Contains("Muldenkipper")) return faehrt ? 10f : 8.5f;
+        return faehrt ? 9f : 7.5f;
+    }
+
     static void Parkplaetze(Transform eltern, List<string> fahrzeuge)
     {
         var z = new System.Random(29);
@@ -678,11 +685,12 @@ public static partial class LabyrinthBauen
             var quer = new Vector2(d.y, -d.x) * (z.Next(2) == 0 ? -1f : 1f);
             var platz = new GameObject("Wagen").transform;
             platz.SetParent(halter, false);
-            var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(fahrzeuge[z.Next(fahrzeuge.Count)]), eltern.gameObject.scene);
+            string vorlagePfad = fahrzeuge[z.Next(fahrzeuge.Count)];
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(vorlagePfad), eltern.gameObject.scene);
             go.transform.SetParent(platz, false);
             foreach (var an in go.GetComponentsInChildren<Animator>()) an.enabled = false;
             var g = Grenzen(go);
-            go.transform.localScale *= Mathf.Min(1f, 6.5f / Mathf.Max(g.size.x, g.size.z));
+            go.transform.localScale *= ZielLaenge(vorlagePfad, false) / Mathf.Max(g.size.x, g.size.z);
             g = Grenzen(go);
             go.transform.localRotation = Quaternion.Euler(0f, g.size.x > g.size.z ? 90f : 0f, 0f) * go.transform.localRotation;
             g = Grenzen(go);

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 public class WaechterVerwaltung : MonoBehaviour
@@ -10,6 +11,25 @@ public class WaechterVerwaltung : MonoBehaviour
     public float sichtweite = 170f;
     public int inDerNaehe = 5;
     public Vector2 aufstandAbstand = new Vector2(40f, 90f);
+    public bool nachschub = true;
+    public Vector2 nachschubZeit = new Vector2(25f, 45f);
+    public float nachschubAbstand = 60f;
+
+    class Eintrag
+    {
+        public string art;
+        public Vector3 heimat;
+        public Transform eltern;
+        public float rueck = -1f;
+    }
+
+    Eintrag[] eintraege;
+    readonly Dictionary<string, GameObject> vorlagen = new Dictionary<string, GameObject>();
+    GameObject lager;
+    Vector3[] tore;
+    Vector3 stadtMitte;
+    float stadtRadius;
+    int zaehler;
 
     SpielerLeben held;
     Camera kamera;
@@ -27,6 +47,7 @@ public class WaechterVerwaltung : MonoBehaviour
         if (rebellen != null)
             foreach (var r in rebellen) r.figur.Verstecken(true);
         aufstand = Time.time + Random.Range(10f, 25f);
+        VorlagenBauen();
     }
 
     void Update()
@@ -52,12 +73,128 @@ public class WaechterVerwaltung : MonoBehaviour
             foreach (var r in rebellen) r.Schritt(dt, auge, held != null ? held.transform : null, sichtweite);
 
         if (held == null) return;
+        Nachschub(auge);
         if (Time.time >= umzug)
         {
             umzug = Time.time + 2f;
             Umziehen(auge, kamera.transform.forward);
         }
         if (rebellen != null && rebellen.Length > 0 && Time.time >= aufstand) Aufstand();
+    }
+
+    static string Art(string name) => Regex.Replace(name, @"[_ ]?\(?\d+\)?$", "");
+
+    static float Flach(Vector3 a, Vector3 b) => new Vector2(a.x - b.x, a.z - b.z).magnitude;
+
+    void VorlagenBauen()
+    {
+        if (!nachschub || waechter == null) return;
+        eintraege = new Eintrag[waechter.Length];
+        lager = new GameObject("Roboter_Vorlagen");
+        lager.SetActive(false);
+        lager.transform.SetParent(transform, false);
+        for (int i = 0; i < waechter.Length; i++)
+        {
+            var w = waechter[i];
+            if (w == null) continue;
+            string art = Art(w.name);
+            eintraege[i] = new Eintrag { art = art, heimat = w.transform.position, eltern = w.transform.parent };
+            if (vorlagen.ContainsKey(art)) continue;
+            var v = Instantiate(w.gameObject, lager.transform);
+            v.name = art;
+            vorlagen[art] = v;
+        }
+    }
+
+    bool ToreFinden()
+    {
+        if (tore != null) return true;
+        var mitten = new List<Vector3>();
+        foreach (var seite in new[] { "Nord", "Ost", "Sued", "West" })
+        {
+            var a = GameObject.Find("Tor_" + seite + "_Fluegel_Links");
+            var b = GameObject.Find("Tor_" + seite + "_Fluegel_Rechts");
+            if (a != null && b != null) mitten.Add((a.transform.position + b.transform.position) * 0.5f);
+        }
+        if (mitten.Count < 2) return false;
+        var summe = Vector3.zero;
+        foreach (var m in mitten) summe += m;
+        stadtMitte = summe / mitten.Count;
+        stadtRadius = 0f;
+        foreach (var m in mitten) stadtRadius += Flach(m, stadtMitte) / mitten.Count;
+        tore = new Vector3[mitten.Count];
+        for (int i = 0; i < tore.Length; i++)
+        {
+            var nach = stadtMitte - mitten[i];
+            nach.y = 0f;
+            tore[i] = mitten[i] + nach.normalized * 14f;
+        }
+        return true;
+    }
+
+    void Nachschub(Vector3 auge)
+    {
+        if (!nachschub || eintraege == null) return;
+        for (int i = 0; i < eintraege.Length; i++)
+        {
+            var e = eintraege[i];
+            if (e == null) continue;
+            var w = waechter[i];
+            if (w != null && !w.Tot && !(w.leben != null && w.leben.IsDead))
+            {
+                e.rueck = -1f;
+                continue;
+            }
+            if (e.rueck < 0f)
+            {
+                e.rueck = Time.time + Random.Range(nachschubZeit.x, nachschubZeit.y);
+                continue;
+            }
+            if (Time.time < e.rueck) continue;
+            e.rueck = Neu(i, auge) ? -1f : Time.time + 4f;
+        }
+    }
+
+    bool Neu(int i, Vector3 auge)
+    {
+        var e = eintraege[i];
+        if (!vorlagen.TryGetValue(e.art, out var vorlage) || vorlage == null) return false;
+        var start = e.heimat;
+        bool marsch = false;
+        if (ToreFinden() && Flach(e.heimat, stadtMitte) > stadtRadius + 25f)
+        {
+            float beste = float.MaxValue;
+            foreach (var t in tore)
+            {
+                float d = Flach(t, e.heimat);
+                if (d >= beste) continue;
+                beste = d;
+                start = t;
+            }
+            start.y = e.heimat.y;
+            marsch = true;
+        }
+        if (Flach(start, auge) < nachschubAbstand) return false;
+        var alt = waechter[i];
+        if (alt != null) Destroy(alt.gameObject);
+        var go = Instantiate(vorlage, e.eltern, false);
+        go.name = e.art + "_" + (++zaehler);
+        var ziel = marsch ? e.heimat : start + transform.forward;
+        var blick = ziel - start;
+        blick.y = 0f;
+        go.transform.SetPositionAndRotation(start, blick.sqrMagnitude > 0.01f ? Quaternion.LookRotation(blick) : Quaternion.identity);
+        go.SetActive(true);
+        var neu = go.GetComponentInChildren<Waechter>();
+        if (neu == null)
+        {
+            Destroy(go);
+            return false;
+        }
+        neu.netz = netz;
+        neu.immerFeindlich = immerFeindlich;
+        waechter[i] = neu;
+        if (marsch) neu.Marschieren(e.heimat);
+        return true;
     }
 
     void Umziehen(Vector3 auge, Vector3 vorne)
@@ -70,7 +207,7 @@ public class WaechterVerwaltung : MonoBehaviour
             if (w == null || w.Tot) continue;
             float d = Vector3.Distance(w.transform.position, ort);
             if (d < 130f) nahe++;
-            else if (d > 220f && !w.Wuetend && (weit == null || Random.value < 0.3f)) weit = w;
+            else if (d > 220f && !w.Wuetend && !w.Marschiert && (weit == null || Random.value < 0.3f)) weit = w;
         }
         if (weit == null || nahe >= inDerNaehe) return;
         int knoten = netz.ImRing(ort, immerFeindlich ? 60f : 35f, 120f);
@@ -106,6 +243,7 @@ public class WaechterVerwaltung : MonoBehaviour
         {
             int knoten = netz.ImRing(feind.transform.position, 8f, 22f);
             if (knoten < 0) break;
+            frei[i].netz = netz;
             frei[i].Losgehen(netz.punkte[knoten] + Random.insideUnitSphere.x * Vector3.right, feind);
             if (gestartet == 0) feind.Angreifen(frei[i]);
             gestartet++;

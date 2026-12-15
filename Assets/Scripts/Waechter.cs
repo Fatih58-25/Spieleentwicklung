@@ -46,6 +46,9 @@ public class Waechter : MonoBehaviour
     bool tot;
     string zustand = "";
 
+    bool marschiert;
+    Vector3 marschZiel;
+    public bool Marschiert => marschiert;
     public bool Tot => tot;
     public bool Wuetend => Time.time < wutBis;
     public bool Sichtbar => sichtbar;
@@ -99,6 +102,7 @@ public class Waechter : MonoBehaviour
     public void Zeigen(bool an)
     {
         if (an == sichtbar) return;
+        if (leben != null && leben.Liegt) return;
         sichtbar = an;
         foreach (var r in teile)
             if (r != null && r != strahl) r.enabled = an;
@@ -107,8 +111,36 @@ public class Waechter : MonoBehaviour
         zustand = "";
     }
 
+    public void Marschieren(Vector3 ziel)
+    {
+        marschZiel = ziel;
+        marschiert = true;
+        boden = transform.position.y;
+        weg.Clear();
+        schritt = 0;
+    }
+
+    void Marsch(float dt)
+    {
+        if (Wuetend) { marschiert = false; return; }
+        if (leben != null && leben.IsBusy) return;
+        var d = marschZiel - transform.position;
+        d.y = 0f;
+        if (d.magnitude < 4f)
+        {
+            marschiert = false;
+            Versetzen(new Vector3(marschZiel.x, boden, marschZiel.z));
+            return;
+        }
+        Drehen(marschZiel, dt);
+        float tempo = sichtbar ? laufTempo : 16f;
+        transform.position += d.normalized * Mathf.Min(tempo * dt, d.magnitude);
+        if (sichtbar) Spiele("Laufen");
+    }
+
     public void Versetzen(Vector3 ort)
     {
+        marschiert = false;
         transform.position = ort;
         boden = ort.y;
         weg.Clear();
@@ -126,6 +158,7 @@ public class Waechter : MonoBehaviour
     public void Schritt(float dt, SpielerLeben spieler)
     {
         if (strahl != null && strahl.enabled && Time.time > strahlAus) strahl.enabled = false;
+        if (marschiert && !tot) { Marsch(dt); return; }
         if (tot || !sichtbar) return;
         held = spieler;
         if (leben != null && leben.IsBusy) return;

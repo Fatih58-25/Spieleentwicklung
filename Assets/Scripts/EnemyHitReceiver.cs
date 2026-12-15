@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
@@ -14,6 +15,11 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
     public float maxHealth = 100f;
     [Tooltip("0 = yok etme. Oldukten kac saniye sonra obje silinsin.")]
     public float destroyDelayAfterDeath = 0f;
+
+    [Header("Niederschlag")]
+    public bool nurKlinge;
+    public float liegedauer = 4.5f;
+    public float aufstehLeben = 0.4f;
 
     [Header("Poise / Stagger (Horizon tarzi denge)")]
     [Tooltip("Dengeyi bozmak icin gereken toplam 'poiseDamage'. Buyuk dusman = yuksek deger.")]
@@ -111,8 +117,9 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
     public float CurrentPoise => currentPoise;
     public bool IsDead => isDead;
     public bool IsStaggered => isStaggered;
+    public bool Liegt => liegt;
     /// <summary>true iken AI hareket etmemeli / saldirmamali.</summary>
-    public bool IsBusy => isDead || isStaggered || hitStopTimer > 0f || knockbackVelocity.sqrMagnitude > 0.01f || rigidbodyBusyTimer > 0f;
+    public bool IsBusy => isDead || liegt || isStaggered || hitStopTimer > 0f || knockbackVelocity.sqrMagnitude > 0.01f || rigidbodyBusyTimer > 0f;
     public Animator HitAnimator => animator;
 
     public float MaxHealth => maxHealth;
@@ -143,6 +150,8 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
     private float currentPoise;
     private bool isDead;
     private bool isStaggered;
+    private bool liegt;
+    private Coroutine liegeFahrt;
     private float staggerEndTime;
     private float lastHitTime = -999f;
 
@@ -261,17 +270,24 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
     public bool TakeHit(HitInfo hit)
     {
         if (isDead) return false;
+        if (liegt && !hit.klinge) return false;
 
         // Hasar (dengesizken daha fazla)
         float damage = hit.damage * (isStaggered ? staggerDamageMultiplier : 1f);
         float healthBefore = currentHealth;
         currentHealth = Mathf.Max(0f, currentHealth - damage);
         lastHitTime = Time.time;
-        
-        // Can barı için olay tetikleyicisi
-        AnyDamaged?.Invoke(this, healthBefore - currentHealth);
 
         bool dies = currentHealth <= 0f;
+        bool umgeworfen = false;
+        if (dies && nurKlinge && !hit.klinge)
+        {
+            currentHealth = Mathf.Max(1f, maxHealth * 0.02f);
+            dies = false;
+            umgeworfen = true;
+        }
+
+        AnyDamaged?.Invoke(this, healthBefore - currentHealth);
 
         // Efektler ve Ölüm kontrolü
         if (dies)
@@ -287,9 +303,11 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
         // Akıllı ses çalma
         PlaySmartHitSfx(hit.point);
 
+        if (umgeworfen) Hinlegen(hit.direction);
+
         // Denge (poise)
         bool staggeredNow = false;
-        if (!isStaggered && !dies)
+        if (!isStaggered && !dies && !umgeworfen)
         {
             currentPoise -= hit.poiseDamage;
             if (currentPoise <= 0f)
@@ -303,7 +321,7 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
         flashTimer = flashDuration;
         ApplyFlinch(hit);
         onHit?.Invoke();
-        if (!dies && !staggeredNow) TriggerAnimator(hitTrigger);
+        if (!dies && !staggeredNow && !umgeworfen) TriggerAnimator(hitTrigger);
 
         // Geri tepme: hit stop BITINCE patlasin (once donma, sonra firlama)
         Vector3 dir = new Vector3(hit.direction.x, 0f, hit.direction.z);
@@ -328,8 +346,106 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
         onStagger?.Invoke();
     }
 
+    void Hinlegen(Vector3 richtung)
+    {
+        if (liegt) return;
+        liegt = true;
+        isStaggered = false;
+        liegeFahrt = StartCoroutine(Liegen(richtung));
+    }
+
+    System.Collections.IEnumerator Liegen(Vector3 richtung)
+    {
+        richtung.y = 0f;
+        if (richtung.sqrMagnitude < 0.001f) richtung = -transform.forward;
+        richtung.Normalize();
+        var gestoppt = new List<Behaviour>();
+        foreach (var b in GetComponentsInChildren<Behaviour>(false))
+        {
+            if (b == this || !b.enabled) continue;
+            if (b is MonoBehaviour || b is Animator || b is NavMeshAgent)
+            {
+                b.enabled = false;
+                gestoppt.Add(b);
+            }
+        }
+
+        foreach (var b in new Behaviour[] { GetComponentInParent<Waechter>(), GetComponentInParent<MaschinenPatrouille>() })
+            if (b != null && b.enabled && !gestoppt.Contains(b))
+            {
+                b.enabled = false;
+                gestoppt.Add(b);
+            }
+
+        var teile = GetComponentsInChildren<Renderer>(false).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToArray();
+        var startDrehung = transform.rotation;
+        var startOrt = transform.position;
+        var achse = Vector3.Cross(Vector3.up, richtung);
+        var drehung = Quaternion.AngleAxis(84f, achse);
+        float bodenY = startOrt.y;
+        var strahlStart = startOrt + Vector3.up * 0.5f;
+        foreach (var h in Physics.RaycastAll(strahlStart, Vector3.down, 80f, ~0, QueryTriggerInteraction.Ignore).OrderBy(x => x.distance))
+        {
+            if (h.collider.transform.IsChildOf(transform)) continue;
+            bodenY = h.point.y;
+            break;
+        }
+        float tiefstes = 0f;
+        if (teile.Length > 0)
+        {
+            tiefstes = float.MaxValue;
+            foreach (var r in teile)
+            {
+                var bb = r.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var ecke = bb.center + new Vector3((i & 1) == 0 ? -bb.extents.x : bb.extents.x, (i & 2) == 0 ? -bb.extents.y : bb.extents.y, (i & 4) == 0 ? -bb.extents.z : bb.extents.z);
+                    float y = (startOrt + drehung * (ecke - startOrt)).y;
+                    if (y < tiefstes) tiefstes = y;
+                }
+            }
+            tiefstes -= startOrt.y;
+        }
+        var liegeOrt = new Vector3(startOrt.x, bodenY - tiefstes + 0.02f, startOrt.z);
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / 0.45f)
+        {
+            float w = t * t;
+            transform.rotation = Quaternion.AngleAxis(84f * w, achse) * startDrehung;
+            transform.position = Vector3.Lerp(startOrt, liegeOrt, w);
+            yield return null;
+        }
+        transform.rotation = drehung * startDrehung;
+        transform.position = liegeOrt;
+
+        yield return new WaitForSeconds(liegedauer);
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / 0.8f)
+        {
+            float w = Mathf.SmoothStep(0f, 1f, t);
+            transform.rotation = Quaternion.AngleAxis(84f * (1f - w), achse) * startDrehung;
+            transform.position = Vector3.Lerp(liegeOrt, startOrt, w);
+            yield return null;
+        }
+        transform.rotation = startDrehung;
+        transform.position = startOrt;
+
+        foreach (var b in gestoppt) if (b != null) b.enabled = true;
+        currentHealth = Mathf.Max(currentHealth, maxHealth * aufstehLeben);
+        currentPoise = maxPoise;
+        lastHitTime = Time.time;
+        liegt = false;
+        liegeFahrt = null;
+    }
+
     private void Die()
     {
+        if (liegeFahrt != null)
+        {
+            StopCoroutine(liegeFahrt);
+            liegeFahrt = null;
+        }
+        liegt = false;
         isDead = true;
         isStaggered = false;
         TriggerAnimator(deathTrigger);

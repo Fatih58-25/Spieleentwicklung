@@ -112,7 +112,7 @@ public class Freund : InteraktionsZone
                 var d = punkt - transform.position;
                 d.y = 0f;
                 richtung = d.normalized;
-                tempo = abstand > 9f ? 8f : abstand > 4f ? 4.5f : 1.8f;
+                tempo = abstand > 9f ? 10f : abstand > 4f ? 6.5f : 2.2f;
             }
         }
 

@@ -14,6 +14,7 @@ public struct HitInfo
     public Vector3 direction;  // geri tepme yonu (yatay)
 
     public GameObject attacker;
+    public bool klinge;
 }
 
 // Hasar alabilen her sey (robot, orumcek, dinozor, kirilabilir obje...) bunu uygular

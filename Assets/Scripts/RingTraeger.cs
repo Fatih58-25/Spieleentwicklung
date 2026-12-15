@@ -7,6 +7,8 @@ public class RingTraeger : MonoBehaviour
     public bool traegtRing;
     public GameObject ringAnzeige;
 
+    Ruestung ruestung;
+
     public static bool HatRing
     {
         get { return Instanz != null && Instanz.traegtRing; }
@@ -35,8 +37,16 @@ public class RingTraeger : MonoBehaviour
         Aktualisieren();
     }
 
+    void LateUpdate()
+    {
+        Aktualisieren();
+    }
+
     void Aktualisieren()
     {
-        if (ringAnzeige != null) ringAnzeige.SetActive(traegtRing);
+        if (ringAnzeige == null) return;
+        if (ruestung == null) ruestung = GetComponent<Ruestung>();
+        bool sichtbar = traegtRing && (ruestung == null || !ruestung.Angelegt);
+        if (ringAnzeige.activeSelf != sichtbar) ringAnzeige.SetActive(sichtbar);
     }
 }
