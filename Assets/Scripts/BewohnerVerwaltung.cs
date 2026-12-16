@@ -17,6 +17,10 @@ public class BewohnerVerwaltung : MonoBehaviour
         public Phase phase;
         public float zeit;
         public int heim;
+        public int heimNr;
+        public bool drinnen;
+        public bool zumHaus;
+        public float hausFrist;
         public Runde besuch;
         public int platz = -1;
     }
@@ -39,6 +43,7 @@ public class BewohnerVerwaltung : MonoBehaviour
     public Vector3 torInnen;
     public Vector3 schlangeRichtung;
     public Vector3[] heime;
+    public Vector3[] heimTueren;
     public float sichtweite = 150f;
     public float abstand = 1.1f;
     public Vector2 schichtDauer = new Vector2(45f, 110f);
@@ -78,7 +83,7 @@ public class BewohnerVerwaltung : MonoBehaviour
 
         for (int i = 0; i < arbeiter.Length; i++)
         {
-            var a = new Arbeiter { figur = arbeiter[i], heim = netz.Naechster(heime[i % heime.Length]) };
+            var a = new Arbeiter { figur = arbeiter[i], heimNr = i % heime.Length, heim = netz.Naechster(heime[i % heime.Length]) };
             belegschaft.Add(a);
             if (i % 5 < 2)
             {
@@ -99,6 +104,7 @@ public class BewohnerVerwaltung : MonoBehaviour
             {
                 a.phase = Phase.Zuhause;
                 a.zeit = Random.Range(8f, 80f);
+                a.hausFrist = a.zeit * Random.Range(0.45f, 0.8f);
                 a.figur.Setze(netz.punkte[a.heim] + Quer(i));
             }
         }
@@ -142,11 +148,38 @@ public class BewohnerVerwaltung : MonoBehaviour
         {
             case Phase.Zuhause:
                 a.zeit -= dt;
-                if (a.besuch == null) Besuchen(a);
-                else if (!a.besuch.steht) Abschied(a);
-                else if (a.besuch != null && f.Angekommen) f.Blicke(a.besuch.mitte);
-                if (a.besuch == null) Plaudern(a);
-                if (a.zeit > 0f) return;
+                if (a.drinnen)
+                {
+                    if (a.zeit > 0f) return;
+                    f.Setze(heimTueren[a.heimNr]);
+                    f.Verstecken(false);
+                    a.drinnen = false;
+                }
+                else
+                {
+                    if (a.zumHaus)
+                    {
+                        if (!f.Angekommen) return;
+                        f.Verstecken(true);
+                        a.drinnen = true;
+                        a.zumHaus = false;
+                        return;
+                    }
+                    if (a.besuch == null) Besuchen(a);
+                    else if (!a.besuch.steht) Abschied(a);
+                    else if (f.Angekommen) f.Blicke(a.besuch.mitte);
+                    if (a.besuch == null) Plaudern(a);
+                    if (a.zeit > 0f)
+                    {
+                        if (a.besuch == null && a.zeit < a.hausFrist && HatTuer(a))
+                        {
+                            f.Rede(false);
+                            a.zumHaus = true;
+                            f.GeheZu(heimTueren[a.heimNr]);
+                        }
+                        return;
+                    }
+                }
                 Abschied(a);
                 Losgehen(f, netz.Naechster(f.transform.position), torKnoten);
                 a.phase = Phase.ZurSchlange;
@@ -200,9 +233,15 @@ public class BewohnerVerwaltung : MonoBehaviour
                 if (!f.Angekommen) return;
                 a.phase = Phase.Zuhause;
                 a.zeit = Random.Range(pauseDauer.x, pauseDauer.y);
+                a.hausFrist = a.zeit * Random.Range(0.45f, 0.8f);
                 f.GeheZu(netz.punkte[a.heim] + Quer(belegschaft.IndexOf(a)));
                 break;
         }
+    }
+
+    bool HatTuer(Arbeiter a)
+    {
+        return heimTueren != null && a.heimNr < heimTueren.Length && heimTueren[a.heimNr] != Vector3.zero;
     }
 
     void Losgehen(Bewohner f, int von, int nach)

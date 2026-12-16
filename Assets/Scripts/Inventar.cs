@@ -117,19 +117,27 @@ public class Inventar : MonoBehaviour
         beschreibung = "";
         if (id == "Schluessel_A")
         {
-            name = "Alter Schlüssel (A)";
-            beschreibung = "Ein schwerer, alter Schlüssel. Er öffnet die Tore der Stadt.";
+            name = "Opas Schlüssel";
+            beschreibung = "Ein schwerer, alter Schlüssel aus Opas Kiste. Laut Brief öffnet er die Tore der Stadt.";
         }
         else if (id == "Schluessel_B")
         {
-            name = "Alter Schlüssel (B)";
-            beschreibung = "Der zweite Schlüssel. Zusammen mit dem dritten kann er die Maschinen abschalten.";
+            name = "Computerschlüssel";
+            beschreibung = "Der zweite Schlüssel zum Abschalten der Computer. Er lag in den Slums.";
         }
-        else if (id == "Schluessel_C")
+        else if (id == "Schluessel_Tor")
         {
-            name = "Alter Schlüssel (C)";
-            beschreibung = "Der dritte Schlüssel. Zusammen mit dem zweiten kann er die Maschinen abschalten.";
+            name = "Torschlüssel";
+            beschreibung = "Ein verrosteter Schlüssel aus der Metro. Er öffnet die Tore der Stadt.";
         }
+    }
+
+    public static void Beschreiben(string id, string name, string beschreibung)
+    {
+        var e = instanz != null ? instanz.Suche(id) : null;
+        if (e == null) return;
+        e.anzeigeName = name;
+        e.beschreibung = beschreibung;
     }
 
     public static void Hinzufuegen(string id, string name, string beschreibung, GegenstandArt art, GameObject vorlage, string briefTitel = null, string briefText = null)
@@ -171,7 +179,7 @@ public class Inventar : MonoBehaviour
         k.transform.SetParent(transform, false);
         foreach (var c in k.GetComponentsInChildren<Collider>(true)) Destroy(c);
         foreach (var s in k.GetComponentsInChildren<SchluesselSchweben>(true)) Destroy(s);
-        foreach (var l in k.GetComponentsInChildren<Light>(true)) Destroy(l);
+        foreach (var l in k.GetComponentsInChildren<Light>(true)) l.enabled = false;
         k.SetActive(false);
         return k;
     }

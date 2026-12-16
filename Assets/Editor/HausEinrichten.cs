@@ -93,39 +93,59 @@ public static class HausEinrichten
         var teile = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
             .Where(r => r is MeshRenderer || r is SkinnedMeshRenderer)
             .Select(r => r.bounds)
-            .Where(b => Mathf.Max(b.size.x, b.size.z) < 80f && Vector3.Distance(b.center, spieler) < 150f)
+            .Where(b => Mathf.Max(b.size.x, b.size.z) < 80f && Vector3.Distance(b.center, spieler) < 220f)
             .ToArray();
-        for (float weite = 14f; weite <= 90f; weite += 2f)
+        float besterWert = float.MaxValue;
+        ort = spieler;
+        dreh = Quaternion.identity;
+        bool gefunden = false;
+        for (float weite = 24f; weite <= 160f; weite += 3f)
         {
-            for (int w = 0; w < 360; w += 10)
+            for (int w = 0; w < 360; w += 8)
             {
                 var p = spieler + Quaternion.Euler(0f, w, 0f) * Vector3.forward * weite;
                 if (!Physics.Raycast(p + Vector3.up * 30f, Vector3.down, out var boden, 60f, ~0, QueryTriggerInteraction.Ignore)) continue;
                 p.y = boden.point.y;
                 if (Mathf.Abs(p.y - spieler.y) > 1.5f) continue;
-                var zum = spieler - p;
-                zum.y = 0f;
-                var r = Quaternion.LookRotation(zum);
-                var mitte = p + r * FlaecheMitte + Vector3.up * 2.2f;
-                if (Physics.CheckBox(mitte, FlaecheHalb, r, ~0, QueryTriggerInteraction.Ignore)) continue;
-                var huelle = new Bounds(mitte, Vector3.zero);
-                foreach (var ecke in new[] { new Vector3(-1, 0, -1), new Vector3(1, 0, -1), new Vector3(-1, 0, 1), new Vector3(1, 0, 1) })
-                    huelle.Encapsulate(mitte + r * Vector3.Scale(ecke, FlaecheHalb));
-                huelle.Expand(new Vector3(0f, FlaecheHalb.y * 2f, 0f));
-                if (teile.Any(b => b.Intersects(huelle) && b.max.y > p.y + 0.6f)) continue;
-                bool eben = true;
-                foreach (var ecke in new[] { new Vector3(-5, 0, -6), new Vector3(5, 0, -6), new Vector3(-5, 0, 6), new Vector3(5, 0, 6) })
+                for (int gier = 0; gier < 4; gier++)
                 {
-                    var q = mitte + r * ecke;
-                    eben &= Physics.Raycast(new Vector3(q.x, p.y + 3f, q.z), Vector3.down, out var h, 8f, ~0, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.point.y - p.y) < 0.35f;
+                    var r = Quaternion.Euler(0f, gier * 90f, 0f);
+                    var mitte = p + r * FlaecheMitte + Vector3.up * 2.2f;
+                    if (Physics.CheckBox(mitte, FlaecheHalb, r, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    var hinten = r * Vector3.back;
+                    if (!Physics.Raycast(new Vector3(mitte.x, p.y + 1.5f, mitte.z), hinten, out var wand, FlaecheHalb.z + 3.2f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    if (wand.distance < FlaecheHalb.z || Mathf.Abs(wand.normal.y) > 0.3f) continue;
+                    if (wand.collider.bounds.size.y < 5f || wand.collider.bounds.max.y < p.y + 5f) continue;
+                    bool hoch = true;
+                    foreach (float hy in new[] { 0.5f, 3.2f, 5f })
+                        hoch &= Physics.Raycast(new Vector3(mitte.x, p.y + hy, mitte.z), hinten, out var oben, FlaecheHalb.z + 3.6f, ~0, QueryTriggerInteraction.Ignore) && Mathf.Abs(oben.distance - wand.distance) < 0.7f;
+                    if (!hoch) continue;
+                    var vorn = p + r * new Vector3(0.3f, 2.2f, FlaecheMitte.z + FlaecheHalb.z + 5f);
+                    if (Physics.CheckBox(vorn, new Vector3(4.5f, 1.6f, 3.5f), r, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    var huelle = new Bounds(mitte, Vector3.zero);
+                    foreach (var ecke in new[] { new Vector3(-1, 0, -1), new Vector3(1, 0, -1), new Vector3(-1, 0, 1), new Vector3(1, 0, 1) })
+                        huelle.Encapsulate(mitte + r * Vector3.Scale(ecke, FlaecheHalb));
+                    huelle.Expand(new Vector3(0f, FlaecheHalb.y * 2f, 0f));
+                    if (teile.Any(b => b.Intersects(huelle) && b.max.y > p.y + 0.6f)) continue;
+                    bool eben = true;
+                    foreach (var ecke in new[] { new Vector3(-5, 0, -6), new Vector3(5, 0, -6), new Vector3(-5, 0, 6), new Vector3(5, 0, 6) })
+                    {
+                        var q = mitte + r * ecke;
+                        eben &= Physics.Raycast(new Vector3(q.x, p.y + 3f, q.z), Vector3.down, out var h, 8f, ~0, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.point.y - p.y) < 0.35f;
+                    }
+                    if (!eben) continue;
+                    float wert = weite + (wand.distance - FlaecheHalb.z) * 4f;
+                    if (wert >= besterWert) continue;
+                    besterWert = wert;
+                    ort = p;
+                    dreh = r;
+                    gefunden = true;
                 }
-                if (!eben) continue;
-                ort = p;
-                dreh = r;
-                return;
             }
+            if (gefunden && weite > besterWert + 6f) break;
         }
-        throw new System.Exception("Kein freier Platz für das Haus gefunden.");
+        if (!gefunden) throw new System.Exception("Kein freier Platz für das Haus gefunden.");
+        Debug.Log("Spiel: Hausplatz " + ort.ToString("F1") + ", Wert " + besterWert.ToString("F1"));
     }
 
     static GameObject Aussen(Vector3 ort, Quaternion dreh, UnityEngine.SceneManagement.Scene szene)

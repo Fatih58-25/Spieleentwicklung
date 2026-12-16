@@ -126,17 +126,19 @@ public class SwordHitbox : MonoBehaviour
         Vector3 normal = onBlade - point;
         normal = normal.sqrMagnitude > 0.000001f ? normal.normalized : -dir;
 
+        bool klinge = KlingeAktiv();
+        float stumpf = klinge && Geschichte.SchwertStumpf ? Geschichte.StumpfFaktor : 1f;
         HitInfo info = new HitInfo
         {
-            damage = step.damage * player.staerke * player.schadenBonus,
-            poiseDamage = step.poiseDamage * player.staerke,
-            knockbackDistance = step.knockbackDistance * player.staerke,
+            damage = step.damage * player.staerke * player.schadenBonus * stumpf,
+            poiseDamage = step.poiseDamage * player.staerke * stumpf,
+            knockbackDistance = step.knockbackDistance * player.staerke * (0.5f + 0.5f * stumpf),
             hitStopTime = step.hitStopTime,
             point = point,
             normal = normal,
             direction = dir,
             attacker = player.gameObject,
-            klinge = KlingeAktiv()
+            klinge = klinge
         };
 
         if (!target.TakeHit(info)) return; // olu dusmana tepki yok

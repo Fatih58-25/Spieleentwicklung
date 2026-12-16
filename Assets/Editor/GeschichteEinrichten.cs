@@ -56,6 +56,7 @@ public static class GeschichteEinrichten
         var innen = Wurzel("Haus_Innen");
         Tuer(g, haus, innen);
         var freund = Wurzel("Freund").GetComponent<Freund>();
+        KaiAustauschen(freund, steuerung);
         var kai = freund.GetComponent<NpcFigur>();
         if (kai == null) kai = freund.gameObject.AddComponent<NpcFigur>();
         kai.rufname = "Kai";
@@ -88,6 +89,7 @@ public static class GeschichteEinrichten
         Rundgang(g, steuerung, bewohner, vergeben);
         Truhe(g, faehigkeiten);
         Lager(g, steuerung, bewohner, vergeben, spieler);
+        Schluessel(g);
         Skizze(g);
         Verletzung(g, freund);
 
@@ -602,6 +604,283 @@ public static class GeschichteEinrichten
         return n;
     }
 
+    const string FrauPfad = "Assets/Spiel/Figuren/Frau/Frau.fbx";
+    const string NonnePfad = "Assets/Spiel/Figuren/Nonne/Nonne_rig.fbx";
+    const string TerroristPfad = "Assets/Spiel/Figuren/Terrorist/Terrorist.fbx";
+    const string RepoPfad = "Assets/neu/r.e.p.o_realistic_character_free_download.glb";
+    const string SchmiedPfad = "Assets/neu/the-noble-craftsman/source/522c4a354ac04bef977b09b11f785f9b.fbx.fbx";
+    const string SchluesselPfad = "Assets/schluessel_a.fbx";
+
+    static (float tief, float hoch) Sohle(GameObject go)
+    {
+        float tief = float.MaxValue, hoch = float.MinValue;
+        foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>(false))
+        {
+            if (r.sharedMesh == null) continue;
+            var m = new Mesh();
+            r.BakeMesh(m, true);
+            var t = r.transform;
+            foreach (var v in m.vertices)
+            {
+                float y = (t.position + t.rotation * v).y;
+                tief = Mathf.Min(tief, y);
+                hoch = Mathf.Max(hoch, y);
+            }
+            Object.DestroyImmediate(m);
+        }
+        return (tief, hoch);
+    }
+
+    static GameObject VorlageSetzen(string pfad, Transform eltern, string name)
+    {
+        var vorlage = AssetDatabase.LoadAssetAtPath<GameObject>(pfad);
+        if (vorlage == null) throw new Exception("Modell fehlt: " + pfad);
+        var o = (GameObject)PrefabUtility.InstantiatePrefab(vorlage, szene);
+        PrefabUtility.UnpackPrefabInstance(o, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        o.name = name;
+        o.transform.SetParent(eltern, false);
+        o.transform.localPosition = Vector3.zero;
+        o.transform.localRotation = Quaternion.identity;
+        o.transform.localScale = Vector3.one;
+        foreach (var c in o.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+        foreach (var r in o.GetComponentsInChildren<Renderer>(true)) r.enabled = true;
+        return o;
+    }
+
+    static Bounds Sicht(GameObject o)
+    {
+        var rs = o.GetComponentsInChildren<Renderer>(false);
+        var b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        return b;
+    }
+
+    static Animator ModellEinsetzen(Transform halter, string pfad, float hoehe, RuntimeAnimatorController steuerung)
+    {
+        var figur = VorlageSetzen(pfad, halter, "Figur");
+        var animator = figur.GetComponent<Animator>();
+        if (animator == null) animator = figur.AddComponent<Animator>();
+        animator.enabled = true;
+        animator.runtimeAnimatorController = steuerung;
+        animator.applyRootMotion = false;
+        animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+        var links = animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
+        var rechts = animator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
+        if (links != null && rechts != null)
+        {
+            var vor = Vector3.Cross(rechts.position - links.position, Vector3.up);
+            vor.y = 0f;
+            if (vor.sqrMagnitude > 0.01f) figur.transform.rotation = Quaternion.AngleAxis(Vector3.SignedAngle(vor, halter.forward, Vector3.up), Vector3.up) * figur.transform.rotation;
+        }
+        var (tief, hoch) = Sohle(figur);
+        figur.transform.localScale = Vector3.one * (hoehe / Mathf.Max(0.1f, hoch - tief));
+        var (tief2, _) = Sohle(figur);
+        figur.transform.position += Vector3.up * (halter.position.y - tief2);
+        Debug.Log("Spiel: Figur " + halter.name + " aus " + Path.GetFileName(pfad) + " Skalierung " + figur.transform.localScale.x.ToString("F3") + " Avatar " + (animator.avatar != null && animator.avatar.isHuman));
+        return animator;
+    }
+
+    static NpcFigur FigurModell(string name, Color farbe, string pfad, float hoehe, RuntimeAnimatorController steuerung, Transform eltern, Vector3 ort, Vector3 blickZu)
+    {
+        var d = blickZu - ort;
+        d.y = 0f;
+        var halter = Punkt(name, ort + Vector3.up * 0.05f, d.sqrMagnitude > 0.01f ? Quaternion.LookRotation(d) : Quaternion.identity, eltern);
+        halter.gameObject.layer = 2;
+        var animator = ModellEinsetzen(halter, pfad, hoehe, steuerung);
+        animator.gameObject.AddComponent<FussEreignis>();
+        var koerper = halter.gameObject.AddComponent<CharacterController>();
+        koerper.center = new Vector3(0f, 0.92f, 0f);
+        koerper.height = 1.8f;
+        koerper.radius = 0.28f;
+        koerper.stepOffset = 0.45f;
+        var n = halter.gameObject.AddComponent<NpcFigur>();
+        n.rufname = name;
+        n.namensFarbe = farbe;
+        n.animator = animator;
+        return n;
+    }
+
+    static void KaiAustauschen(Freund freund, RuntimeAnimatorController steuerung)
+    {
+        var alt = freund.transform.Find("Figur");
+        if (alt != null) Object.DestroyImmediate(alt.gameObject);
+        var animator = ModellEinsetzen(freund.transform, TerroristPfad, 1.98f, steuerung);
+        freund.animator = animator;
+        var kai = freund.GetComponent<NpcFigur>();
+        if (kai != null) kai.animator = animator;
+    }
+
+    static NpcFigur Schmied(Transform eltern, Vector3 ort, Vector3 blickZu)
+    {
+        var d = blickZu - ort;
+        d.y = 0f;
+        var halter = Punkt("Schmied", ort, d.sqrMagnitude > 0.01f ? Quaternion.LookRotation(d) : Quaternion.identity, eltern);
+        halter.gameObject.layer = 2;
+        var modell = VorlageSetzen(SchmiedPfad, halter, "Modell");
+        foreach (var r in modell.GetComponentsInChildren<Renderer>(true).Where(r => r.name == "Plane001").ToArray()) Object.DestroyImmediate(r.gameObject);
+        modell.transform.localScale = Vector3.one * 1.25f;
+        var b = Sicht(modell);
+        modell.transform.position += new Vector3(ort.x - b.center.x, ort.y - b.min.y, ort.z - b.center.z);
+        b = Sicht(modell);
+        var kasten = halter.gameObject.AddComponent<BoxCollider>();
+        kasten.center = halter.InverseTransformPoint(b.center);
+        kasten.size = new Vector3(b.size.x * 0.8f, b.size.y, b.size.z * 0.8f);
+        var n = halter.gameObject.AddComponent<NpcFigur>();
+        n.rufname = SchmiedNameAnzeige;
+        n.namensFarbe = new Color(1f, 0.75f, 0.45f);
+        n.drehen = false;
+        n.kopfHoehe = Mathf.Max(1.2f, b.max.y - ort.y - 0.25f);
+        Licht(halter, halter.InverseTransformPoint(new Vector3(b.center.x, ort.y + 0.8f, b.center.z)), new Color(1f, 0.5f, 0.15f), 5f, 8f);
+        Debug.Log("Spiel: Schmied " + b.size.ToString("F2") + " bei " + ort.ToString("F1"));
+        return n;
+    }
+
+    const string SchmiedNameAnzeige = "Meister Orm";
+
+    static GameObject Repo(Transform eltern, Vector3 ort, Vector3 blickZu)
+    {
+        var d = blickZu - ort;
+        d.y = 0f;
+        var halter = Punkt("REPO", ort, d.sqrMagnitude > 0.01f ? Quaternion.LookRotation(d) : Quaternion.identity, eltern);
+        halter.gameObject.layer = 2;
+        var modell = VorlageSetzen(RepoPfad, halter, "Modell");
+        var b = Sicht(modell);
+        modell.transform.localScale = Vector3.one * (0.85f / b.size.y);
+        b = Sicht(modell);
+        modell.transform.position += new Vector3(ort.x - b.center.x, ort.y - b.min.y, ort.z - b.center.z);
+        b = Sicht(modell);
+        var animator = modell.GetComponentInChildren<Animator>(true);
+        var clip = AssetDatabase.LoadAllAssetsAtPath(RepoPfad).OfType<AnimationClip>().FirstOrDefault();
+        if (animator != null && clip != null)
+        {
+            string pfad = "Assets/Spiel/Figuren/Repo/Repo.controller";
+            if (!AssetDatabase.IsValidFolder("Assets/Spiel/Figuren/Repo")) AssetDatabase.CreateFolder("Assets/Spiel/Figuren", "Repo");
+            AssetDatabase.DeleteAsset(pfad);
+            var c = AnimatorController.CreateAnimatorControllerAtPath(pfad);
+            var zustand = c.layers[0].stateMachine.AddState("Leerlauf");
+            zustand.motion = clip;
+            c.layers[0].stateMachine.defaultState = zustand;
+            animator.runtimeAnimatorController = c;
+            animator.applyRootMotion = false;
+            animator.enabled = true;
+        }
+        var kasten = halter.gameObject.AddComponent<BoxCollider>();
+        kasten.center = halter.InverseTransformPoint(b.center);
+        kasten.size = new Vector3(b.size.x * 0.7f, b.size.y, b.size.z * 0.7f);
+        Debug.Log("Spiel: REPO " + b.size.ToString("F2") + " Animator " + (animator != null) + " Clip " + (clip != null ? clip.name : "keiner"));
+        return halter.gameObject;
+    }
+
+    static GegenstandAufheben SchluesselPlatzieren(string id, Vector3 ort, string meldung)
+    {
+        var wurzelKnoten = Punkt(id + "_Welt", ort + Vector3.up * 0.5f, Quaternion.identity);
+        var modell = VorlageSetzen(SchluesselPfad, wurzelKnoten, "Schluessel");
+        var b = Sicht(modell);
+        float lang = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
+        modell.transform.localScale = Vector3.one * (0.32f / lang);
+        b = Sicht(modell);
+        modell.transform.position += wurzelKnoten.position - b.center;
+        modell.AddComponent<SchluesselSchweben>();
+        var l = new GameObject("Schein").AddComponent<Light>();
+        l.transform.SetParent(modell.transform, false);
+        l.transform.localPosition = Vector3.zero;
+        l.type = LightType.Point;
+        l.color = new Color(1f, 0.85f, 0.5f);
+        l.intensity = 3f;
+        l.range = 6f;
+        l.shadows = LightShadows.None;
+        var zone = new GameObject("Zone");
+        zone.transform.SetParent(wurzelKnoten, false);
+        zone.transform.localPosition = Vector3.zero;
+        var k = zone.AddComponent<SphereCollider>();
+        k.isTrigger = true;
+        k.radius = 1.6f;
+        var gs = zone.AddComponent<GegenstandAufheben>();
+        gs.objekt = modell;
+        gs.gegenstandName = id;
+        gs.hinweis = "[E] Schlüssel nehmen";
+        gs.meldung = meldung;
+        Debug.Log("Spiel: " + id + " liegt bei " + wurzelKnoten.position.ToString("F1"));
+        return gs;
+    }
+
+    static Vector3 MetroSchluesselOrt()
+    {
+        var station = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).FirstOrDefault(x => x.name == "Station_Alt");
+        if (station == null) throw new Exception("Alte Metrostation nicht gefunden.");
+        var rs = station.GetComponentsInChildren<Renderer>();
+        var b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        Vector3? beste = null;
+        float bestWert = float.MaxValue;
+        var ziel = station.TransformPoint(new Vector3(0f, 0f, 3f));
+        for (float x = -9f; x <= 9f; x += 1f)
+            for (float z = -22f; z <= 22f; z += 1f)
+            {
+                var p = station.TransformPoint(new Vector3(x, 0f, z));
+                p.y = station.position.y + 8f;
+                if (!Physics.Raycast(p, Vector3.down, out var h, 14f, Boden, QueryTriggerInteraction.Ignore)) continue;
+                if (h.normal.y < 0.95f) continue;
+                if (h.point.y < station.position.y - 1f || h.point.y > station.position.y + 3.5f) continue;
+                var fuss = h.point + Vector3.up * 0.4f;
+                if (Physics.CheckCapsule(fuss, fuss + Vector3.up * 1.3f, 0.4f, Boden, QueryTriggerInteraction.Ignore)) continue;
+                float wert = Vector2.Distance(new Vector2(h.point.x, h.point.z), new Vector2(ziel.x, ziel.z));
+                if (wert < bestWert)
+                {
+                    bestWert = wert;
+                    beste = h.point;
+                }
+            }
+        if (!beste.HasValue) throw new Exception("Kein Platz fuer den Torschluessel in der Metro, Station bei " + station.position + " Grenzen " + b.size);
+        return beste.Value;
+    }
+
+    static Vector3 DomSchluesselOrt()
+    {
+        var dom = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(x => x.name == "fab_genbaku_dome").OrderBy(x => Vector2.Distance(new Vector2(x.position.x, x.position.z), new Vector2(-170f, -220f))).FirstOrDefault();
+        if (dom == null) throw new Exception("Kuppelruine nicht gefunden.");
+        var rs = dom.GetComponentsInChildren<Renderer>();
+        var b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        var zumZentrum = new Vector3(-165f - b.center.x, 0f, -1261f - b.center.z).normalized;
+        float rand = Mathf.Max(b.extents.x, b.extents.z) + 4f;
+        for (float w = 0f; w < 360f; w += 20f)
+            for (float extra = 0f; extra < 14f; extra += 3f)
+            {
+                var richtung = Quaternion.Euler(0f, w, 0f) * zumZentrum;
+                var p = b.center + richtung * (rand + extra);
+                if (!Physics.Raycast(new Vector3(p.x, b.max.y + 20f, p.z), Vector3.down, out var h, b.size.y + 60f, Boden, QueryTriggerInteraction.Ignore)) continue;
+                if (h.normal.y < 0.9f || Mathf.Abs(h.point.y - b.min.y) > 2.5f) continue;
+                var fuss = h.point + Vector3.up * 0.4f;
+                if (Physics.CheckCapsule(fuss, fuss + Vector3.up * 1.3f, 0.4f, Boden, QueryTriggerInteraction.Ignore)) continue;
+                Debug.Log("Spiel: Kuppelruine " + dom.name + " bei " + b.center.ToString("F1") + " Grenzen " + b.size.ToString("F1"));
+                return h.point;
+            }
+        throw new Exception("Kein Platz neben der Kuppelruine " + dom.name + " bei " + b.center);
+    }
+
+    static void Schluessel(Geschichte g)
+    {
+        SchluesselPlatzieren(Geschichte.TorSchluessel, MetroSchluesselOrt(), "Du nimmst den verrosteten Schlüssel an dich. Er soll die Tore der Stadt öffnen.");
+        SchluesselPlatzieren(Geschichte.ComputerSchluessel, DomSchluesselOrt(), "Du nimmst den zweiten Computerschlüssel an dich.");
+        var tore = Object.FindObjectsByType<StadtTor>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        var szenen = new HashSet<Scene>();
+        foreach (var t in tore)
+        {
+            t.benoetigterSchluessel = Geschichte.TorSchluessel;
+            t.verschlossenMeldung = "Das Tor ist verschlossen. Du brauchst den Torschlüssel.";
+            t.offenMeldung = "Der Torschlüssel dreht sich. Das Tor öffnet sich.";
+            EditorUtility.SetDirty(t);
+            if (t.gameObject.scene != szene) szenen.Add(t.gameObject.scene);
+        }
+        foreach (var s in szenen)
+        {
+            EditorSceneManager.MarkSceneDirty(s);
+            EditorSceneManager.SaveScene(s);
+        }
+        Debug.Log("Spiel: " + tore.Length + " Stadttore verlangen jetzt den Torschlüssel.");
+    }
+
     static void Feuerstelle(Transform eltern, Vector3 ort)
     {
         var t = Punkt("Feuertonne", ort, Quaternion.identity, eltern);
@@ -730,7 +1009,7 @@ public static class GeschichteEinrichten
         g.stationTexte = new[]
         {
             "Hier ist die Metro. Unten liegt die alte Station, von da kommst du unter den Slums durch.",
-            "Und das ist der Laden. Drinnen kannst du dich umsehen, wenn du etwas brauchst.",
+            "Und das hier ist mein Laden. Komm ruhig rein und sieh dich um, wenn du etwas brauchst.",
             "Die Polizeistation. Da haben die Maschinen das Sagen, also leg dich besser nicht mit ihnen an.",
             "Das Südtor. Dahinter liegt die alte Stadt. Ohne den richtigen Schlüssel kommt da keiner rein."
         };
@@ -1025,12 +1304,15 @@ public static class GeschichteEinrichten
         f.Normalize();
         var quer = Vector3.Cross(Vector3.up, f);
         var gruppe = Punkt("Bukanier_Lager", ort, Quaternion.LookRotation(f));
-        g.rurik = Figur("Rurik", new Color(0.55f, 0.8f, 1f), bewohner, vergeben, new[] { "hairfacial", "00m" }, steuerung, gruppe, ort, ort + f * 5f);
-        g.sela = Figur("Sela", new Color(0.55f, 0.8f, 1f), bewohner, vergeben, new[] { "hmn_01f", "haircut_c" }, steuerung, gruppe, ort + quer * 2f - f * 0.3f, ort + f * 5f);
+        g.rurik = FigurModell("Tenzin", new Color(0.55f, 0.8f, 1f), NonnePfad, 1.62f, steuerung, gruppe, ort, ort + f * 5f);
+        g.sela = FigurModell("Sela", new Color(0.55f, 0.8f, 1f), FrauPfad, 1.74f, steuerung, gruppe, ort + quer * 2f - f * 0.3f, ort + f * 5f);
+        g.schmied = Schmied(gruppe, ort - f * 5.2f + quer * 0.6f, ort + f * 5f);
+        g.repo = Repo(gruppe, ort + quer * 3.1f + f * 2.4f, ort + f * 5f);
         g.sparring = g.rurik.gameObject.AddComponent<Sparring>();
         g.sparring.stange = StangeInDerHand(g.rurik.animator);
         g.sparring.stange.SetActive(false);
         g.sparringZone = Zone("Story_Sparring", ort + Vector3.up, 2.4f, "Sparring beginnen");
+        g.redeZone = Zone("Story_Schluessel_Reden", ort + Vector3.up, 2.8f, "Mit Tenzin reden");
         Feuerstelle(gruppe, ort - f * 3.2f);
         Kisten(gruppe, ort - f * 3.8f + quer * 2.4f, -30f);
         Kisten(gruppe, ort - f * 2.8f - quer * 4f, 65f);

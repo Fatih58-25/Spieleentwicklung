@@ -5,17 +5,26 @@ using UnityEngine.InputSystem;
 
 public class Geschichte : MonoBehaviour
 {
-    public enum Schritt { Aufwachen, Tuer, Besuch, FolgeKai, Treffen, ErstSchlafen, Treffpunkt, Heimweg, KaiStirbt, Trauer, Klopfen, Kiste, Ring, Gefuehl, Bukanier, Sparring, Belohnung, Ende }
+    public enum Schritt { Aufwachen, Tuer, Besuch, FolgeKai, Treffen, ErstSchlafen, Treffpunkt, Heimweg, KaiStirbt, Trauer, Klopfen, Kiste, Ring, Gefuehl, Bukanier, Sparring, Schluessel, Belohnung, Ende }
 
     static readonly string[] missionen =
     {
         "Aufwachen", "Öffne die Tür", "Rede mit Kai", "Folge Kai", "Hör den Rebellen zu", "Geh nach Hause und schlaf",
         "Geh zum Treffpunkt (X auf der Karte)", "Geh nach Hause", "Sprich mit Kai", "Geh ins Haus und ruh dich aus",
         "Sieh an der Tür nach", "Geh zur Stelle mit dem roten X", "Zieh den Ring an (Inventar)", "Folge deinem Gefühl",
-        "Sprich mit den Fremden", "Besiege Rurik im Sparring", "Nimm die Rüstung", "Erkunde die Stadt (Fortsetzung folgt)"
+        "Sprich mit den Fremden", "Besiege Tenzin im Sparring", "Finde die zwei Schlüssel und kehre ins Lager zurück", "Nimm die Rüstung",
+        "Erkunde die Stadt (Fortsetzung folgt)"
     };
 
     const string Ich = "Du";
+    const string MeisterName = "Tenzin";
+    const string FrauName = "Sela";
+    const string SchmiedName = "Meister Orm";
+    public const string TorSchluessel = "Schluessel_Tor";
+    public const string ComputerSchluessel = "Schluessel_B";
+    public const float StumpfFaktor = 0.5f;
+
+    public static bool SchwertStumpf => Instanz != null && !Instanz.FreiesSpiel && Instanz.schwertStumpf;
 
     [Header("Haus")]
     public Freund kai;
@@ -53,8 +62,11 @@ public class Geschichte : MonoBehaviour
     public GameObject bukanierGruppe;
     public NpcFigur rurik;
     public NpcFigur sela;
+    public NpcFigur schmied;
+    public GameObject repo;
     public Sparring sparring;
     public StoryZone sparringZone;
+    public StoryZone redeZone;
     public RuestungsStaender staender;
     public Motorrad motorrad;
 
@@ -96,6 +108,9 @@ public class Geschichte : MonoBehaviour
     public Gespraech Reden => gespraech;
 
     Schritt schritt;
+    bool schwertStumpf;
+    bool schluesselHinweis;
+    float beileidAb;
     int truheStufe;
     bool waehlt;
     int wahl;
@@ -152,6 +167,7 @@ public class Geschichte : MonoBehaviour
         "Ich habe dich aufwachsen sehen und jeden Tag überlegt, ob ich dir die Wahrheit sagen soll. Solange du nichts wusstest, haben dich die Maschinen für einen gewöhnlichen Jungen gehalten. Dein Nichtwissen war dein Schutz, und mein Schweigen war meine Angst.\n\n" +
         "Als die Maschinen die Stadt übernahmen, habe ich gekämpft. Ich habe Freunde verloren, gute Menschen, die an mich geglaubt haben. Jahrelang habe ich mich versteckt und auf jemanden gewartet, der stärker ist als ich.\n\n" +
         "Dieses Schwert hat mich durch viele Nächte begleitet. Jetzt gehört es dir.\n\n" +
+        "In der Kiste liegt außerdem ein alter Schlüssel. Er öffnet die Tore der Stadt. Hinter diesen Toren steht der Supercomputer, der alle Maschinen kontrolliert. Du musst ihn finden und abschalten, dann sind die Maschinen machtlos.\n\n" +
         "Hör mir gut zu: Du bist kein gewöhnlicher Mensch. Vielleicht hast du es schon immer gewusst, vielleicht war es dir auch nicht bewusst, aber du bist der letzte Nachfahre eines besonderen Volkes. Wir sind Lunaria und besitzen übermenschliche Kräfte. Der Ring kanalisiert die Kräfte, die in dir schlummern, und mit diesen Kräften kannst du die Menschheit endlich aus der Tyrannei der Maschinen befreien.\n\n" +
         "Ich habe es leider nicht geschafft.\n\n" +
         "Dein Opa";
@@ -165,11 +181,13 @@ public class Geschichte : MonoBehaviour
     void OnEnable()
     {
         HausUebergang.Ausgeschlafen += Ausgeschlafen;
+        Rebell.Gefallen += Beileid;
     }
 
     void OnDisable()
     {
         HausUebergang.Ausgeschlafen -= Ausgeschlafen;
+        Rebell.Gefallen -= Beileid;
     }
 
     void OnDestroy()
@@ -230,6 +248,7 @@ public class Geschichte : MonoBehaviour
         umschlagZone.Aktion = () => StartCoroutine(Umschlag());
         truheZone.Aktion = TruheBenutzen;
         sparringZone.Aktion = SparringStarten;
+        if (redeZone != null) redeZone.Aktion = () => StartCoroutine(SchluesselHinweise());
         yield return Auswaehlen();
         Bereit = true;
         if (FreiesSpiel) FreiStarten();
@@ -274,6 +293,7 @@ public class Geschichte : MonoBehaviour
         Karte.Freigeschaltet = true;
         if (zielMetro != null) zielMetro.enabled = true;
         tuerZone.Aktiv = umschlagZone.Aktiv = truheZone.Aktiv = sparringZone.Aktiv = false;
+        if (redeZone != null) redeZone.Aktiv = false;
         if (ausgang != null) ausgang.gameObject.SetActive(true);
         kai.gesteuert = false;
         Inventar.Hinzufuegen("Ring", "Ring der Lunaria", "Der Ring deines Volkes. Er kanalisiert deine Kräfte (+20 %).", GegenstandArt.Ring, null);
@@ -282,6 +302,10 @@ public class Geschichte : MonoBehaviour
         string name, beschreibung;
         Inventar.StandardInfo("Schluessel_A", out name, out beschreibung);
         Inventar.Hinzufuegen("Schluessel_A", name, beschreibung, GegenstandArt.Schluessel, null);
+        Inventar.StandardInfo(TorSchluessel, out name, out beschreibung);
+        Inventar.Hinzufuegen(TorSchluessel, name, beschreibung, GegenstandArt.Schluessel, null);
+        SchluesselWissen();
+        SpielStand.Setze("SchluesselOrt");
         faehigkeiten.Ausruesten("Schwert");
         LagerZeigen();
         if (staender != null) staender.gesperrt = false;
@@ -328,6 +352,7 @@ public class Geschichte : MonoBehaviour
             truheZone.aufforderung = "Kiste öffnen";
         }
         sparringZone.Aktiv = neu == Schritt.Sparring;
+        if (redeZone != null) redeZone.Aktiv = neu == Schritt.Schluessel;
         if (ausgang != null) ausgang.gameObject.SetActive(neu != Schritt.Aufwachen && neu != Schritt.Tuer && neu != Schritt.Besuch && neu != Schritt.Klopfen);
 
         switch (neu)
@@ -400,14 +425,36 @@ public class Geschichte : MonoBehaviour
             case Schritt.Sparring:
                 LagerZeigen();
                 break;
+            case Schritt.Schluessel:
+                LagerZeigen();
+                schluesselHinweis = false;
+                break;
             case Schritt.Belohnung:
                 LagerZeigen();
+                schwertStumpf = false;
                 staender.gesperrt = false;
                 break;
             case Schritt.Ende:
                 LagerZeigen();
+                schwertStumpf = false;
                 motorrad.Frei = true;
                 break;
+        }
+    }
+
+    void SchluesselWissen()
+    {
+        SpielStand.Setze("SchluesselWissen");
+        Inventar.Beschreiben("Schluessel_A", "Opas Schlüssel", "Opas Schlüssel. Er öffnet nicht das Tor der Stadt, sondern dient dazu, einen der beiden Computer abzuschalten.");
+    }
+
+    void SchluesselGeben()
+    {
+        string name, beschreibung;
+        foreach (var id in new[] { TorSchluessel, ComputerSchluessel })
+        {
+            Inventar.StandardInfo(id, out name, out beschreibung);
+            Inventar.Hinzufuegen(id, name, beschreibung, GegenstandArt.Schluessel, null);
         }
     }
 
@@ -434,6 +481,7 @@ public class Geschichte : MonoBehaviour
                 Inventar.StandardInfo("Schluessel_A", out name, out beschreibung);
                 Inventar.Hinzufuegen("Schluessel_A", name, beschreibung, GegenstandArt.Schluessel, null);
                 faehigkeiten.Ausruesten("Schwert");
+                schwertStumpf = true;
                 if (truheInhalt != null) truheInhalt.SetActive(false);
                 break;
         }
@@ -829,14 +877,14 @@ public class Geschichte : MonoBehaviour
         float abstand = zu.magnitude;
         if (!unterwegs)
         {
-            if (abstand > 12f) return;
+            if (abstand > 40f) return;
             unterwegs = true;
             gespraech.Zuruf("Kai", "Komm, hier lang. Bleib dicht bei mir.", 4f);
             festSeit = Time.time;
             festOrt = kaiFigur.transform.position;
         }
-        if (abstand > 15f) wartet = true;
-        else if (abstand < 11f) wartet = false;
+        if (abstand > 40f) wartet = true;
+        else if (abstand < 30f) wartet = false;
         if (wartet)
         {
             kaiFigur.Bleib();
@@ -869,7 +917,7 @@ public class Geschichte : MonoBehaviour
         {
             if (station < stationen.Length && wegIndex >= stationen[station])
             {
-                if (abstand > 9f)
+                if (abstand > 14f)
                 {
                     kaiFigur.Bleib();
                     kaiFigur.Blicke(spieler.position);
@@ -949,6 +997,8 @@ public class Geschichte : MonoBehaviour
         FilmEnde();
         Abschliessen();
         yield return Schwarz(0f, 1.2f);
+        yield return new WaitForSeconds(0.6f);
+        gespraech.Zuruf(Ich, "Verdammt, die verdammten Roboter! Wäre ich doch nur stark genug, gegen sie anzukämpfen.", 6f);
     }
 
     IEnumerator Umschlag()
@@ -988,8 +1038,9 @@ public class Geschichte : MonoBehaviour
         {
             Inventar.Hinzufuegen("Schwert", "Schwert des Opas", "Die Klinge, die dein Opa getragen hat.", GegenstandArt.Waffe, null);
             faehigkeiten.Ausruesten("Schwert");
+            schwertStumpf = true;
             Herausnehmen("Schwert");
-            gespraech.Zuruf(Ich, "Opas Schwert. Die Klinge ist noch scharf.", 3f);
+            gespraech.Zuruf(Ich, "Opas Schwert ... Die Klinge ist völlig stumpf. Ob mir das im Kampf überhaupt etwas bringt?", 6f);
         }
         else if (stufe == 3)
         {
@@ -1074,24 +1125,37 @@ public class Geschichte : MonoBehaviour
     IEnumerator Fremde()
     {
         FilmStart(true);
-        yield return Sagt(rurik, "Rurik", "Halt! Dieser Ring an deiner Hand ... woher hast du ihn?");
+        yield return Sagt(rurik, MeisterName, "Halt! Dieser Ring an deiner Hand ... woher hast du ihn?");
         yield return Schwarz(1f, 0.9f);
         gespraech.Zuruf("", "Du erzählst ihnen von deinem Opa, dem Brief und den Lunaria ...", 3.2f);
         yield return new WaitForSeconds(3.4f);
         Rahme(sela.Kopf, true);
         yield return Schwarz(0f, 0.9f);
         yield return gespraech.Sage(Ich, "Woher kennt ihr den Ring?");
-        yield return Sagt(sela, "Sela", "Wir sind aus dem Volk der Bukanier. Unsere Vorfahren waren einst sehr eng mit den euren vertraut.");
-        yield return Sagt(rurik, "Rurik", "Außerdem haben wir eine Rüstung, die dich noch stärker macht.");
-        yield return Sagt(sela, "Sela", "Sie wurde aus modernen Materialien geschmiedet, aber nach der alten Schmiedekunst der Bukanier.");
-        yield return Sagt(rurik, "Rurik", "Aber vorher musst du mich besiegen.");
+        yield return Sagt(sela, FrauName, "Wir sind aus dem Volk der Bukanier. Unsere Vorfahren waren einst sehr eng mit den euren vertraut.");
+        if (schmied != null)
+        {
+            yield return Sagt(rurik, MeisterName, "Dort hinten am Amboss arbeitet unser Schmied, Meister Orm. Er ist der Dritte in unserem Bund.");
+            yield return Sagt(schmied, SchmiedName, "Willkommen, Junge. Verzeih, wenn ich nicht aufstehe: Das Eisen wird nicht von allein heiß.");
+        }
+        if (repo != null)
+        {
+            Rahme(repo.transform.position + Vector3.up * 0.55f);
+            yield return gespraech.Sage(Ich, "Was macht die Maschine hier?");
+            sela.Blicke(spieler.position);
+            sela.Rede(6f);
+            yield return gespraech.Sage(FrauName, "Keine Panik, der ist harmlos. Den haben wir mit neuer Technologie und alter Schmiedekunst friedlich hergestellt. Maschinen sind nicht automatisch böse, sie werden böse gemacht.");
+        }
+        yield return Sagt(rurik, MeisterName, "Außerdem haben wir eine Rüstung, die dich noch stärker macht.");
+        yield return Sagt(sela, FrauName, "Sie wurde aus modernen Materialien geschmiedet, aber nach der alten Schmiedekunst der Bukanier.");
+        yield return Sagt(rurik, MeisterName, "Aber vorher musst du mich besiegen.");
         Rahme(rurik.Kopf);
-        yield return gespraech.Waehle("Rurik", "Bist du bereit für ein Sparring?", "Ich bin bereit", "Noch nicht");
+        yield return gespraech.Waehle(MeisterName, "Bist du bereit für ein Sparring?", "Ich bin bereit", "Noch nicht");
         bool sofort = gespraech.Wahl == 0;
         FilmEnde();
         Abschliessen();
         if (sofort) SparringStarten();
-        else gespraech.Zuruf("Rurik", "Dann komm zu mir, wenn du so weit bist.", 4f);
+        else gespraech.Zuruf(MeisterName, "Dann komm zu mir, wenn du so weit bist.", 4f);
     }
 
     void SparringStarten()
@@ -1100,7 +1164,7 @@ public class Geschichte : MonoBehaviour
         sparringZone.Aktiv = false;
         InteraktionsZone.AlleVerlassen();
         sela.GeheZu(selaOrt + (selaOrt - rurikOrt).normalized * 2.5f, 2f);
-        gespraech.Zuruf("Rurik", "Zeig, was in dir steckt!", 2.5f);
+        gespraech.Zuruf(MeisterName, "Zeig, was in dir steckt!", 2.5f);
         sparring.Beginnen(spieler.gameObject, gewonnen => StartCoroutine(SparringEnde(gewonnen)));
     }
 
@@ -1111,9 +1175,22 @@ public class Geschichte : MonoBehaviour
         if (gewonnen)
         {
             rurik.Aufstehen();
-            yield return Sagt(rurik, "Rurik", "Genug! Gut gekämpft, Lunaria. Die Rüstung gehört dir: moderne Materialien, Bukanier-Handwerk. Sie steht dort drüben.");
+            yield return Sagt(rurik, MeisterName, "Genug! Gut gekämpft, Lunaria. Darf ich einen Blick auf dein Schwert werfen?");
+            gespraech.Zuruf("", "Du reichst ihm das Schwert deines Opas ...", 2.6f);
+            yield return new WaitForSeconds(2.8f);
+            yield return Sagt(rurik, MeisterName, "Hm ... die Klinge ist stumpf. Damit richtest du gegen die Maschinen nur wenig aus.");
+            yield return Sagt(rurik, MeisterName, "Aber keine Sorge: Unser Schmied ist ein Meister seines Fachs. Er macht dir das Schwert wieder scharf und fertigt dir außerdem eine Rüstung an.");
+            yield return gespraech.Sage(Ich, "Danke. Mein Opa hat mir auch einen Brief hinterlassen und diesen Schlüssel. Er soll die Tore der Stadt öffnen. Dahinter soll der Supercomputer stehen, der die Maschinen kontrolliert.");
+            Rahme(rurik.Kopf);
+            yield return Sagt(rurik, MeisterName, "Dein Opa, der alte Haudegen, hatte ihn also doch all die Jahre ... Aber was er nicht wusste: Man braucht insgesamt drei Schlüssel.");
+            yield return Sagt(rurik, MeisterName, "Das habe ich über die Jahre bei den vielen Versuchen der verzweifelten Rebellionen mitbekommen.");
+            yield return Sagt(rurik, MeisterName, "Dein Schlüssel öffnet nicht das Tor. Er ist dafür da, einen der Computer abzuschalten.");
+            yield return Sagt(rurik, MeisterName, "Soweit ich weiß, braucht man drei: einen, der die Tore öffnet, und zwei, um die beiden Computer abzuschalten.");
+            yield return Sagt(rurik, MeisterName, "Die anderen beiden sollen irgendwo hier in den Slums liegen. Einer davon in der Metro. Und jetzt, wo der dritte endlich aufgetaucht ist, besteht wieder Hoffnung.");
+            yield return Sagt(rurik, MeisterName, "Finde die Schlüssel und komm zu uns zurück. Bis dahin sind dein Schwert und deine Rüstung fertig. Wenn du wissen willst, wo du suchen musst, sprich mich noch einmal an.");
+            SchluesselWissen();
         }
-        else yield return Sagt(rurik, "Rurik", "Du bist noch nicht so weit. Ruh dich kurz aus und versuch es noch einmal.");
+        else yield return Sagt(rurik, MeisterName, "Du bist noch nicht so weit. Ruh dich kurz aus und versuch es noch einmal.");
         if (leben != null) leben.Ausruhen();
         FilmEnde();
         sparring.Weglegen();
@@ -1124,15 +1201,62 @@ public class Geschichte : MonoBehaviour
         else sparringZone.Aktiv = true;
     }
 
+    IEnumerator SchluesselHinweise()
+    {
+        laeuftSzene = true;
+        redeZone.Aktiv = false;
+        FilmStart(true);
+        if (!SpielStand.Hat("SchluesselOrt"))
+        {
+            yield return Sagt(rurik, MeisterName, "Du willst wissen, wo du suchen sollst? Hör gut zu.");
+            yield return Sagt(rurik, MeisterName, "Den Torschlüssel hat vor Jahren ein Rebell auf der Flucht in der alten Metrostation verloren. Dort unten liegt er noch immer.");
+            yield return Sagt(rurik, MeisterName, "Der zweite Computerschlüssel soll zwischen den Trümmern der zerstörten Kuppel liegen.");
+            yield return Sagt(rurik, MeisterName, "Genau weiß ich es nicht. Ich habe dir beide Gegenden auf deiner Karte eingekreist. Irgendwo darin musst du suchen.");
+            SpielStand.Setze("SchluesselOrt");
+            gespraech.Zuruf("", "Die Suchgebiete sind jetzt auf deiner Karte markiert. Öffne sie mit [M].", 5f);
+        }
+        else yield return Sagt(rurik, MeisterName, "Die Suchgebiete sind auf deiner Karte eingekreist: der Torschlüssel in der alten Metro, der zweite Schlüssel bei den Trümmern der Kuppel.");
+        FilmEnde();
+        laeuftSzene = false;
+        if (schritt == Schritt.Schluessel) redeZone.Aktiv = true;
+    }
+
+    IEnumerator Rueckkehr()
+    {
+        laeuftSzene = true;
+        FilmStart(true);
+        yield return Sagt(rurik, MeisterName, "Du bist zurück! Und du hast beide Schlüssel gefunden ...");
+        yield return gespraech.Sage(Ich, "Den Torschlüssel aus der Metro und den zweiten Computerschlüssel. Zusammen mit dem von Opa sind es jetzt alle drei.");
+        if (schmied != null) yield return Sagt(schmied, SchmiedName, "Dann wird es Zeit, dass ich mein Versprechen halte. Hier ist dein Schwert, scharf wie am ersten Tag.");
+        else yield return Sagt(rurik, MeisterName, "Dann wird es Zeit: Dein Schwert ist wieder scharf.");
+        schwertStumpf = false;
+        gespraech.Zuruf("", "Das Schwert deines Opas ist wieder scharf: voller Schaden.", 4f);
+        yield return Sagt(sela, FrauName, "Und deine Rüstung steht dort drüben für dich bereit.");
+        FilmEnde();
+        laeuftSzene = false;
+        Abschliessen();
+    }
+
     IEnumerator Maschine()
     {
         laeuftSzene = true;
         yield return new WaitForSeconds(2f);
         FilmStart(true);
-        yield return Sagt(sela, "Sela", "Und die Maschine da gehört jetzt auch dir. Zu Fuß kommst du nicht weit.");
+        yield return Sagt(sela, FrauName, "Und die Maschine da gehört jetzt auch dir. Zu Fuß kommst du nicht weit.");
         FilmEnde();
         laeuftSzene = false;
         Abschliessen();
+    }
+
+    void Beileid(Vector3 ort)
+    {
+        if (!Bereit || imFilm || Time.time < beileidAb || cam == null) return;
+        var d = ort - spieler.position;
+        if (d.sqrMagnitude > 45f * 45f) return;
+        var v = cam.WorldToViewportPoint(ort + Vector3.up);
+        if (v.z <= 0f || v.x < 0f || v.x > 1f || v.y < 0f || v.y > 1f) return;
+        beileidAb = Time.time + 25f;
+        gespraech.Zuruf(Ich, "Wieder eine arme Seele, die von uns gegangen ist ...", 5f);
     }
 
     public void Ueberspringen()
@@ -1194,6 +1318,14 @@ public class Geschichte : MonoBehaviour
             case Schritt.Gefuehl:
                 Versetzen(AufBoden(rurikOrt + rurik.transform.forward * 3f), rurikOrt);
                 Wechsle(Schritt.Bukanier);
+                break;
+            case Schritt.Sparring:
+                SchluesselWissen();
+                Abschliessen();
+                break;
+            case Schritt.Schluessel:
+                SchluesselGeben();
+                Versetzen(AufBoden(rurikOrt + rurik.transform.forward * 3f), rurikOrt);
                 break;
             case Schritt.Belohnung:
                 ruestung.Setzen(true);
@@ -1276,7 +1408,18 @@ public class Geschichte : MonoBehaviour
                     rurik.Stelle(rurikOrt, rurikDreh);
                     sela.Stelle(selaOrt, selaDreh);
                     sparringZone.Aktiv = true;
-                    gespraech.Zuruf("Rurik", "Wegrennen zählt nicht. Komm zurück, wenn du so weit bist.", 4f);
+                    gespraech.Zuruf(MeisterName, "Wegrennen zählt nicht. Komm zurück, wenn du so weit bist.", 4f);
+                }
+                break;
+            case Schritt.Schluessel:
+                if (Inventar.Hat(TorSchluessel) && Inventar.Hat(ComputerSchluessel))
+                {
+                    if (!schluesselHinweis)
+                    {
+                        schluesselHinweis = true;
+                        gespraech.Zuruf("", "Du hast beide Schlüssel. Kehre zu den Bukaniern ins Lager zurück.", 5f);
+                    }
+                    if (Nah(rurikOrt, 9f)) StartCoroutine(Rueckkehr());
                 }
                 break;
             case Schritt.Belohnung:

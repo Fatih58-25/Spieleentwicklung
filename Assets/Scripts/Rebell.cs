@@ -14,6 +14,8 @@ public class Rebell : MonoBehaviour
     float ende;
     int widerstand;
 
+    public static event System.Action<Vector3> Gefallen;
+
     public bool Lebt { get; private set; }
     public bool Frei => !Lebt && !zieht && Time.time >= ende;
 
@@ -49,6 +51,7 @@ public class Rebell : MonoBehaviour
         figur.Rede(false);
         var a = figur.animator;
         if (a != null && a.isActiveAndEnabled) a.CrossFadeInFixedTime("Tod", 0.1f, 0, 0f);
+        Gefallen?.Invoke(transform.position);
     }
 
     public void Schritt(float dt, Vector3 auge, Transform spieler, float sichtweite)

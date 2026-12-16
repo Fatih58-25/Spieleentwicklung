@@ -5,6 +5,8 @@ public class NpcFigur : MonoBehaviour
     public string rufname;
     public Color namensFarbe = Color.white;
     public Animator animator;
+    public bool drehen = true;
+    public float kopfHoehe = 1.6f;
 
     CharacterController koerper;
     Transform kopf;
@@ -21,7 +23,7 @@ public class NpcFigur : MonoBehaviour
 
     public bool Angekommen => !laeuft;
     public bool Tot => tot;
-    public Vector3 Kopf => kopf != null ? kopf.position : transform.position + Vector3.up * 1.6f;
+    public Vector3 Kopf => kopf != null ? kopf.position : transform.position + Vector3.up * kopfHoehe;
 
     void Awake()
     {
@@ -120,7 +122,7 @@ public class NpcFigur : MonoBehaviour
         var vorne = richtung;
         if (vorne == Vector3.zero && blickt) vorne = blick - transform.position;
         vorne.y = 0f;
-        if (!tot && vorne.sqrMagnitude > 0.01f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(vorne), 420f * dt);
+        if (!tot && drehen && vorne.sqrMagnitude > 0.01f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(vorne), 420f * dt);
 
         if (animator == null || !animator.isActiveAndEnabled) return;
         animator.SetFloat("Tempo", weg.magnitude / dt, 0.12f, dt);
@@ -139,7 +141,7 @@ public class NpcFigur : MonoBehaviour
         if (string.IsNullOrEmpty(rufname) || tot || Time.timeScale <= 0f || Geschichte.ImFilm) return;
         var cam = Camera.main;
         if (cam == null) return;
-        var v = cam.WorldToScreenPoint(transform.position + Vector3.up * 2.15f);
+        var v = cam.WorldToScreenPoint(transform.position + Vector3.up * (kopfHoehe + 0.55f));
         if (v.z <= 0f || v.z > 20f) return;
         if (stil == null) stil = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 20, fontStyle = FontStyle.Bold };
         var r = new Rect(v.x - 100f, Screen.height - v.y - 14f, 200f, 28f);

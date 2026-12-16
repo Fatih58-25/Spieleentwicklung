@@ -136,7 +136,7 @@ public class Freund : InteraktionsZone
         if (!Folgt || HausUebergang.Laeuft) return;
         fest = tempo > 0f && echt < tempo * 0.25f ? fest + dt : 0f;
         bool boden = spielerKoerper == null || spielerKoerper.isGrounded;
-        if (transform.position.y < -15f || (boden && (abstand > 35f || hoehe > 4f || fest > 1.2f))) Nachholen();
+        if (transform.position.y < -15f || (boden && (abstand > 40f || hoehe > 4f || fest > 1.2f))) Nachholen();
     }
 
     void Merken()

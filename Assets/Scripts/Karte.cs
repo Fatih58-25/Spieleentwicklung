@@ -838,18 +838,73 @@ public class Karte : MonoBehaviour
         GUI.DrawTexture(ansicht, nebelSchirm, ScaleMode.StretchToFill, true);
     }
 
+    public const float SuchRadius = 70f;
+
+    public static Vector3 SuchMitte(GegenstandAufheben g)
+    {
+        float winkel = Mathf.Abs(g.gegenstandName.GetHashCode() % 360) * Mathf.Deg2Rad;
+        return g.transform.position + new Vector3(Mathf.Sin(winkel), 0f, Mathf.Cos(winkel)) * SuchRadius * 0.4f;
+    }
+
+    Texture2D suchRing;
+
+    Texture2D SuchRingBild()
+    {
+        if (suchRing != null) return suchRing;
+        const int n = 128;
+        suchRing = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        var farben = new Color32[n * n];
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float dx = x - n / 2f + 0.5f, dy = y - n / 2f + 0.5f;
+                float r = Mathf.Sqrt(dx * dx + dy * dy) / (n / 2f);
+                float rand = Mathf.Clamp01(1f - Mathf.Abs(r - 0.96f) / 0.035f);
+                float fuell = r < 0.96f ? 0.16f : 0f;
+                farben[y * n + x] = new Color(1f, 1f, 1f, Mathf.Max(rand, fuell));
+            }
+        suchRing.SetPixels32(farben);
+        suchRing.Apply();
+        return suchRing;
+    }
+
+    bool OhneRand(Vector3 welt, out Vector2 gui)
+    {
+        gui = Vector2.zero;
+        if (dreiD)
+        {
+            if (kartenKamera == null) return false;
+            var v = kartenKamera.WorldToViewportPoint(welt);
+            if (v.z <= 0f) return false;
+            gui = new Vector2(Ansicht.x + v.x * Ansicht.width, Ansicht.y + (1f - v.y) * Ansicht.height);
+            return true;
+        }
+        if (daten == null) return false;
+        float u = (welt.x - daten.ursprung.x) / daten.groesse;
+        float w = (welt.z - daten.ursprung.y) / daten.groesse;
+        gui = Ansicht.center + new Vector2((u - blick.x) * Massstab(), -(w - blick.y) * Massstab());
+        return true;
+    }
+
     void Schluesselzeichen()
     {
-        if (!SpielStand.Hat("BriefGelesen") || schluessel == null) return;
+        if (!SpielStand.Hat("SchluesselOrt") || schluessel == null) return;
         foreach (var g in schluessel)
         {
             if (g == null || g.Genommen) continue;
-            if (g.gegenstandName == null || !g.gegenstandName.StartsWith("Schluessel_")) continue;
-            if (NebelAn && !WarDa(g.transform.position)) continue;
-            if (!AufSchirm(g.transform.position, out var p)) continue;
-            Raute(p, 16f, new Color(1f, 0.82f, 0.2f));
-            string buchstabe = g.gegenstandName.Substring(g.gegenstandName.Length - 1);
-            Beschriften(new Rect(p.x + 14f, p.y - 14f, 200f, 28f), "Schlüssel " + buchstabe, textStil, new Color(1f, 0.9f, 0.4f));
+            if (g.gegenstandName == null || !g.gegenstandName.StartsWith("Schluessel_") || Inventar.Hat(g.gegenstandName)) continue;
+            var mitte = SuchMitte(g);
+            if (!OhneRand(mitte, out var p) || !OhneRand(mitte + Vector3.right * SuchRadius, out var rand)) continue;
+            float px = Mathf.Max(10f, Vector2.Distance(p, rand));
+            var kreis = new Rect(p.x - px, p.y - px, px * 2f, px * 2f);
+            if (!kreis.Overlaps(Ansicht)) continue;
+            var alt = GUI.color;
+            GUI.color = new Color(1f, 0.82f, 0.2f, 0.95f);
+            GUI.DrawTexture(kreis, SuchRingBild());
+            GUI.color = alt;
+            if (!Ansicht.Contains(p)) continue;
+            string text = g.gegenstandName == "Schluessel_Tor" ? "Torschlüssel (Metro)" : "Computerschlüssel";
+            Beschriften(new Rect(p.x - 130f, p.y - 14f, 260f, 28f), text, mitteStil, new Color(1f, 0.9f, 0.4f));
         }
     }
 

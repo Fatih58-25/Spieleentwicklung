@@ -29,6 +29,11 @@ public class RobotAI : MonoBehaviour
 
     private float gereiztBis;
 
+    public void Reizen(float dauer)
+    {
+        gereiztBis = Mathf.Max(gereiztBis, Time.time + dauer);
+    }
+
     void Start()
     {
         var leben = GetComponent<EnemyHitReceiver>();
