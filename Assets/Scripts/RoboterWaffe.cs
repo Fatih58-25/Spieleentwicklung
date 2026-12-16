@@ -126,7 +126,7 @@ public class RoboterWaffe : MonoBehaviour
         }
         float weite = reichweite * (PlayerFaehigkeiten.Schleicht ? 0.4f : 1f);
         greiftAn = held != null && !held.Tot && (held.transform.position - transform.position).sqrMagnitude < weite * weite
-            && (Gereizt || !Friedenszone.Gilt(transform.position)) && Frei(held.transform);
+            && (Gereizt || (!Friedenszone.Gilt(transform.position) && Friedenszone.InDerStadt(held.transform.position))) && Frei(held.transform);
         if (greiftAn && Gereizt) Reizen(6f);
         bool benommen = leben != null && leben.IsStaggered;
         if (patrouille != null) patrouille.pausiert = greiftAn || benommen;

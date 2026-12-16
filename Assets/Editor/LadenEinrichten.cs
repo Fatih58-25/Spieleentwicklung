@@ -44,7 +44,6 @@ public static class LadenEinrichten
 
         var alt = raeume.Find("Raum_Supermarkt");
         if (alt != null) Object.DestroyImmediate(alt.gameObject);
-        foreach (var altTuer in laden.GetComponentsInChildren<Transform>(true).Where(t => t.name == "Laden_Tuermodell" || t.name == "Laden_Schild").ToArray()) Object.DestroyImmediate(altTuer.gameObject);
 
         float rechts = float.MinValue;
         float zMitte = 0f;
@@ -129,7 +128,13 @@ public static class LadenEinrichten
         aussenTuer.ortsName = "Kais Laden";
         aussenTuer.hinweis = "[E] Kais Laden betreten";
 
-        FassadeUmbauen(laden);
+        LadenAufraeumen(laden, out var kante);
+        var slumSzene = EditorSceneManager.OpenScene(SlumSzene, OpenSceneMode.Additive);
+        Physics.SyncTransforms();
+        if (!Wandplatz(LadenMitte, 70f, out var wandPunkt, out var wandNormal, out var wandBoden)) throw new System.Exception("Keine Wand fuer Kais Laden gefunden.");
+        laden.SetPositionAndRotation(new Vector3(wandPunkt.x, wandBoden, wandPunkt.z) + wandNormal * 0.02f, Quaternion.LookRotation(wandNormal));
+        EditorSceneManager.CloseScene(slumSzene, true);
+        FassadeUmbauen(laden, kante);
         raum.gameObject.SetActive(false);
 
         EditorSceneManager.MarkSceneDirty(szene);
@@ -138,44 +143,108 @@ public static class LadenEinrichten
         Debug.Log("Spiel: Supermarkt eingerichtet, " + lichter + " Lichter, Tuer " + (tuerModell != null));
     }
 
-    static bool Nahe(float a, float b) => Mathf.Abs(a - b) < 0.02f;
+    static readonly Vector3 LadenMitte = new Vector3(-373.5f, 0.1f, -190.3f);
 
-    static void FassadeUmbauen(Transform laden)
+    static bool Wandplatz(Vector3 mitte, float radius, out Vector3 punkt, out Vector3 normal, out float bodenY)
     {
-        const float halb = 0.5f;
+        punkt = normal = Vector3.zero;
+        bodenY = 0f;
+        float beste = float.MinValue;
+        for (float gx = -radius; gx <= radius; gx += 3f)
+            for (float gz = -radius; gz <= radius; gz += 3f)
+            {
+                if (!Physics.Raycast(new Vector3(mitte.x + gx, mitte.y + 30f, mitte.z + gz), Vector3.down, out var g, 60f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (g.normal.y < 0.9f || Mathf.Abs(g.point.y - mitte.y) > 1f) continue;
+                for (int w = 0; w < 360; w += 20)
+                {
+                    var d = Quaternion.Euler(0f, w, 0f) * Vector3.forward;
+                    if (!Physics.Raycast(g.point + Vector3.up * 1.2f, d, out var h, 14f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    if (h.distance < 2f || Mathf.Abs(h.normal.y) > 0.15f) continue;
+                    var n = new Vector3(h.normal.x, 0f, h.normal.z).normalized;
+                    if (Vector3.Dot(n, -d) < 0.85f) continue;
+                    var quer = Vector3.Cross(Vector3.up, n);
+                    bool flach = true;
+                    foreach (float sx in new[] { -0.8f, 0f, 0.8f })
+                        foreach (float y in new[] { 0.4f, 1.3f, 2.2f, 3.1f })
+                        {
+                            var q = h.point + n * 0.5f + quer * sx;
+                            q.y = g.point.y + y;
+                            flach &= Physics.Raycast(q, -n, out var h2, 1f, ~0, QueryTriggerInteraction.Ignore) && Mathf.Abs(h2.distance - 0.5f) < 0.1f;
+                        }
+                    if (!flach) continue;
+                    float frei = 26f;
+                    foreach (float y in new[] { 1.3f, 2.6f })
+                    {
+                        var q = h.point + n * 0.4f;
+                        q.y = g.point.y + y;
+                        if (Physics.Raycast(q, n, out var h3, 26f, ~0, QueryTriggerInteraction.Ignore)) frei = Mathf.Min(frei, h3.distance);
+                    }
+                    if (frei < 15f) continue;
+                    var davor = h.point + n * 1.2f;
+                    if (!Physics.Raycast(new Vector3(davor.x, g.point.y + 2f, davor.z), Vector3.down, out var gh, 4f, ~0, QueryTriggerInteraction.Ignore) || Mathf.Abs(gh.point.y - g.point.y) > 0.3f) continue;
+                    if (Physics.CheckCapsule(gh.point + Vector3.up * 0.45f, gh.point + Vector3.up * 1.7f, 0.4f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    float wert = frei - Vector3.Distance(h.point, mitte) * 0.15f;
+                    if (wert <= beste) continue;
+                    beste = wert;
+                    punkt = h.point;
+                    normal = n;
+                    bodenY = gh.point.y;
+                }
+            }
+        return beste > float.MinValue;
+    }
+
+    static void LadenAufraeumen(Transform laden, out Material kante)
+    {
+        kante = null;
         foreach (Transform c in laden)
         {
-            var s = c.localScale;
-            var p = c.localPosition;
-            if (c.GetComponent<MeshRenderer>() == null) continue;
-            if (Nahe(s.x, 2.6f) && p.z < 0f) c.localScale = new Vector3(halb * 2f + 1.2f, s.y, s.z);
-            else if (Nahe(s.x, 1.4f) && Nahe(s.z, 0.12f)) c.gameObject.SetActive(false);
-            else if (Nahe(s.x, 0.05f) && Nahe(s.z, 0.03f)) c.gameObject.SetActive(false);
-            else if (Nahe(s.x, 0.3f) && Nahe(s.z, 0.3f) && s.y > 1f) c.localPosition = new Vector3(Mathf.Sign(p.x) * (halb + 0.15f), p.y, p.z);
-            else if (Nahe(s.y, 0.3f) && Nahe(s.z, 0.3f) && s.x > 1f) c.localScale = new Vector3(halb * 2f + 0.6f, s.y, s.z);
-            else if (Nahe(s.x, 1.4f) && Nahe(s.y, 0.16f)) c.localScale = new Vector3(halb * 2f, s.y, s.z);
-            else if (Nahe(s.x, 0.22f) && Nahe(s.y, 0.3f)) c.localPosition = new Vector3(halb + 0.5f, p.y, p.z);
+            var r = c.GetComponent<MeshRenderer>();
+            if (r != null && kante == null && r.sharedMaterial != null && r.sharedMaterial.name.ToLower().Contains("kante")) kante = r.sharedMaterial;
         }
-        var tuer = TuerModell(laden, "Laden_Tuermodell", "wood_door_G", 2.45f, laden.position, laden.forward);
-        if (tuer != null)
+        if (kante == null)
+            foreach (Transform c in laden)
+            {
+                var r = c.GetComponent<MeshRenderer>();
+                if (r != null && r.sharedMaterial != null && !r.sharedMaterial.name.ToLower().Contains("blatt")) { kante = r.sharedMaterial; break; }
+            }
+        foreach (var c in laden.Cast<Transform>().Where(c => c.GetComponent<MeshRenderer>() != null || c.name.StartsWith("Laden_")).ToArray())
+            Object.DestroyImmediate(c.gameObject);
+    }
+
+    static void FassadeUmbauen(Transform laden, Material kante)
+    {
+        const float breite = 0.885f;
+        void Rahmen(string name, Vector3 ort, Vector3 groesse)
         {
-            tuer.transform.SetParent(laden, true);
-            var s = new GameObject("Laden_Schild");
-            s.transform.SetParent(laden, false);
-            s.transform.localPosition = new Vector3(0f, 3.55f, 0.3f);
-            s.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-            var text = s.AddComponent<TextMesh>();
-            text.text = "KAIS LADEN";
-            text.anchor = TextAnchor.MiddleCenter;
-            text.alignment = TextAlignment.Center;
-            text.characterSize = 0.22f;
-            text.fontSize = 64;
-            text.fontStyle = FontStyle.Bold;
-            text.color = new Color(1f, 0.86f, 0.5f);
-            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.font = font;
-            s.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+            var w = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            w.name = name;
+            w.transform.SetParent(laden, false);
+            w.transform.localPosition = ort;
+            w.transform.localScale = groesse;
+            Object.DestroyImmediate(w.GetComponent<BoxCollider>());
+            if (kante != null) w.GetComponent<MeshRenderer>().sharedMaterial = kante;
         }
+        Rahmen("Laden_Pfosten_L", new Vector3(-breite / 2f - 0.07f, 1.2f, 0.1f), new Vector3(0.14f, 2.4f, 0.2f));
+        Rahmen("Laden_Pfosten_R", new Vector3(breite / 2f + 0.07f, 1.2f, 0.1f), new Vector3(0.14f, 2.4f, 0.2f));
+        Rahmen("Laden_Sturz", new Vector3(0f, 2.38f, 0.1f), new Vector3(breite + 0.42f, 0.16f, 0.2f));
+        var tuer = TuerModell(laden, "Laden_Tuermodell", "wood_door_G", 2.3f, laden.position, laden.forward);
+        var s = new GameObject("Laden_Schild");
+        s.transform.SetParent(laden, false);
+        s.transform.localPosition = new Vector3(0f, 2.85f, 0.14f);
+        s.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        var text = s.AddComponent<TextMesh>();
+        text.text = "KAIS LADEN";
+        text.anchor = TextAnchor.MiddleCenter;
+        text.alignment = TextAlignment.Center;
+        text.characterSize = 0.14f;
+        text.fontSize = 64;
+        text.fontStyle = FontStyle.Bold;
+        text.color = new Color(1f, 0.86f, 0.5f);
+        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.font = font;
+        s.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+        Debug.Log("Spiel: Ladentuer " + laden.position.ToString("F1") + " Blick " + laden.forward.ToString("F2") + " Modell " + (tuer != null));
     }
 
     static GameObject TuerModell(Transform eltern, string name, string variante, float hoehe, Vector3 grund, Vector3 normal)

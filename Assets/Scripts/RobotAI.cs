@@ -55,7 +55,7 @@ public class RobotAI : MonoBehaviour
         if (agent == null || !agent.isOnNavMesh) return;
         if (player == null) return;
 
-        if (Friedenszone.Gilt(transform.position) && Time.time >= gereiztBis)
+        if ((Friedenszone.Gilt(transform.position) || !Friedenszone.InDerStadt(player.position)) && Time.time >= gereiztBis)
         {
             currentState = State.Idle;
             agent.isStopped = true;

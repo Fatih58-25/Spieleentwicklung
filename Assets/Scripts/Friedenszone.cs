@@ -7,6 +7,14 @@ public static class Friedenszone
     const float Innen = 920f;
     const float Aussen = 1600f;
 
+    const float StadtRadius = 905f;
+
+    public static bool InDerStadt(Vector3 ort)
+    {
+        float x = ort.x - MitteX, z = ort.z - MitteZ;
+        return x * x + z * z < StadtRadius * StadtRadius;
+    }
+
     public static bool Gilt(Vector3 ort)
     {
         float x = ort.x - MitteX, z = ort.z - MitteZ;

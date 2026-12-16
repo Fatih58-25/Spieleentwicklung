@@ -127,7 +127,7 @@ public class WaechterVerwaltung : MonoBehaviour
         {
             var nach = stadtMitte - mitten[i];
             nach.y = 0f;
-            tore[i] = mitten[i] + nach.normalized * 14f;
+            tore[i] = mitten[i] - nach.normalized * 12f;
         }
         return true;
     }
