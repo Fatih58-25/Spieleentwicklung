@@ -84,6 +84,14 @@ public class Waechter : MonoBehaviour
         opfer = null;
     }
 
+    public void Beruhigen()
+    {
+        wutBis = 0f;
+        opfer = null;
+        ziel = null;
+        if (strahl != null) strahl.enabled = false;
+    }
+
     public void Angreifen(Rebell r)
     {
         if (tot || Wuetend) return;
@@ -94,7 +102,7 @@ public class Waechter : MonoBehaviour
     {
         tot = true;
         if (strahl != null) strahl.enabled = false;
-        animator.speed = 1f;
+        if (animator != null) animator.speed = 1f;
         Spiele("Tod", 0.1f, true);
         foreach (var k in GetComponentsInChildren<Collider>()) k.enabled = false;
     }
@@ -106,7 +114,7 @@ public class Waechter : MonoBehaviour
         sichtbar = an;
         foreach (var r in teile)
             if (r != null && r != strahl) r.enabled = an;
-        animator.enabled = an;
+        if (animator != null) animator.enabled = an;
         if (!an && strahl != null) strahl.enabled = false;
         zustand = "";
     }
@@ -118,6 +126,7 @@ public class Waechter : MonoBehaviour
         boden = transform.position.y;
         weg.Clear();
         schritt = 0;
+        if (netz != null && Menschenstadt.Aktiv != null) netz.Weg(netz.Naechster(transform.position), netz.Naechster(ziel), weg);
     }
 
     void Marsch(float dt)
@@ -132,9 +141,13 @@ public class Waechter : MonoBehaviour
             Versetzen(new Vector3(marschZiel.x, boden, marschZiel.z));
             return;
         }
-        Drehen(marschZiel, dt);
+        while (schritt < weg.Count && Flach(weg[schritt], transform.position) < 1.5f) schritt++;
+        var punkt = schritt < weg.Count ? weg[schritt] : marschZiel;
+        var bis = punkt - transform.position;
+        bis.y = 0f;
+        Drehen(punkt, dt);
         float tempo = sichtbar ? laufTempo : 16f;
-        transform.position += d.normalized * Mathf.Min(tempo * dt, d.magnitude);
+        transform.position += bis.normalized * Mathf.Min(tempo * dt, bis.magnitude);
         if (sichtbar) Spiele("Laufen");
     }
 
@@ -158,6 +171,11 @@ public class Waechter : MonoBehaviour
     public void Schritt(float dt, SpielerLeben spieler)
     {
         if (strahl != null && strahl.enabled && Time.time > strahlAus) strahl.enabled = false;
+        if (Anlage.Stillgelegt)
+        {
+            if (animator != null) animator.speed = 0f;
+            return;
+        }
         if (marschiert && !tot) { Marsch(dt); return; }
         if (tot || !sichtbar) return;
         held = spieler;

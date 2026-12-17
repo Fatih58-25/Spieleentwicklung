@@ -47,6 +47,15 @@ public class RoboterWaffe : MonoBehaviour
         gereiztBis = Mathf.Max(gereiztBis, Time.time + dauer);
     }
 
+    public void Beruhigen()
+    {
+        gereiztBis = 0f;
+        greiftAn = false;
+        offen = 0;
+        ziel = null;
+        if (patrouille != null) patrouille.pausiert = false;
+    }
+
     void Getroffen()
     {
         Reizen(30f);
@@ -107,7 +116,7 @@ public class RoboterWaffe : MonoBehaviour
     void Update()
     {
         if (blitz != null) blitz.intensity = Mathf.MoveTowards(blitz.intensity, 0f, Time.deltaTime * 60f);
-        if (leben != null && leben.IsDead) return;
+        if (Anlage.Stillgelegt || leben != null && leben.IsDead) return;
         if (selbststaendig) Angreifen();
         if (offen > 0 && ziel != null && Time.time >= naechsterSchuss)
         {

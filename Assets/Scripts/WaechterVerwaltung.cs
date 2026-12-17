@@ -50,6 +50,24 @@ public class WaechterVerwaltung : MonoBehaviour
         VorlagenBauen();
     }
 
+    public void NeuVerteilen(WegNetz neu, System.Func<Vector3, bool> ersetzt)
+    {
+        netz = neu;
+        foreach (var w in waechter)
+        {
+            if (w == null) continue;
+            w.netz = neu;
+            if (ersetzt(w.transform.position)) w.Versetzen(neu.punkte[neu.Naechster(w.transform.position)]);
+        }
+        if (eintraege == null) return;
+        foreach (var e in eintraege)
+        {
+            if (e == null || !ersetzt(e.heimat)) continue;
+            var ort = neu.punkte[neu.Naechster(e.heimat)];
+            e.heimat = ort;
+        }
+    }
+
     void Update()
     {
         if (kamera == null) kamera = Camera.main;
@@ -74,7 +92,7 @@ public class WaechterVerwaltung : MonoBehaviour
 
         if (held == null) return;
         Nachschub(auge);
-        if (Time.time >= umzug)
+        if (Time.time >= umzug && !Anlage.Stillgelegt)
         {
             umzug = Time.time + 2f;
             Umziehen(auge, kamera.transform.forward);
@@ -134,7 +152,7 @@ public class WaechterVerwaltung : MonoBehaviour
 
     void Nachschub(Vector3 auge)
     {
-        if (!nachschub || eintraege == null) return;
+        if (!nachschub || eintraege == null || Anlage.Stillgelegt) return;
         for (int i = 0; i < eintraege.Length; i++)
         {
             var e = eintraege[i];

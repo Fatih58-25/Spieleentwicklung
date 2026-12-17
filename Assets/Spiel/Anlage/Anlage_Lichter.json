@@ -1,0 +1,634 @@
+{
+ "lichter": [
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 13.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.5,
+    0.9,
+    1.0
+   ],
+   "weite": 20.0,
+   "staerke": 4.0,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.85,
+    0.9,
+    1.0
+   ],
+   "weite": 11.0,
+   "staerke": 2.8,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.85,
+    0.9,
+    1.0
+   ],
+   "weite": 11.0,
+   "staerke": 2.8,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.7,
+    0.85,
+    1.0
+   ],
+   "weite": 12.0,
+   "staerke": 2.8,
+   "gruppe": "Rechner1"
+  },
+  {
+   "farbe": [
+    0.7,
+    0.85,
+    1.0
+   ],
+   "weite": 12.0,
+   "staerke": 2.8,
+   "gruppe": "Rechner1"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.9,
+    1.0
+   ],
+   "weite": 14.0,
+   "staerke": 3.5,
+   "gruppe": "Kern1"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.9,
+    1.0
+   ],
+   "weite": 18.0,
+   "staerke": 3.5,
+   "gruppe": "Kern1"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.7,
+    1.0
+   ],
+   "weite": 14.0,
+   "staerke": 2.2,
+   "gruppe": "Kern1"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.7,
+    1.0
+   ],
+   "weite": 14.0,
+   "staerke": 2.2,
+   "gruppe": "Kern1"
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 8.0,
+   "staerke": 2.0,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.7,
+    0.85,
+    1.0
+   ],
+   "weite": 12.0,
+   "staerke": 2.8,
+   "gruppe": "Rechner2"
+  },
+  {
+   "farbe": [
+    0.7,
+    0.85,
+    1.0
+   ],
+   "weite": 12.0,
+   "staerke": 2.8,
+   "gruppe": "Rechner2"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.9,
+    1.0
+   ],
+   "weite": 14.0,
+   "staerke": 3.5,
+   "gruppe": "Kern2"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.9,
+    1.0
+   ],
+   "weite": 18.0,
+   "staerke": 3.5,
+   "gruppe": "Kern2"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.7,
+    1.0
+   ],
+   "weite": 14.0,
+   "staerke": 2.2,
+   "gruppe": "Kern2"
+  },
+  {
+   "farbe": [
+    0.2,
+    0.7,
+    1.0
+   ],
+   "weite": 14.0,
+   "staerke": 2.2,
+   "gruppe": "Kern2"
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 8.0,
+   "staerke": 2.0,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.82,
+    0.7
+   ],
+   "weite": 18.0,
+   "staerke": 3.4,
+   "gruppe": "Meister"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.82,
+    0.7
+   ],
+   "weite": 18.0,
+   "staerke": 3.4,
+   "gruppe": "Meister"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.82,
+    0.7
+   ],
+   "weite": 18.0,
+   "staerke": 3.4,
+   "gruppe": "Meister"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.82,
+    0.7
+   ],
+   "weite": 18.0,
+   "staerke": 3.4,
+   "gruppe": "Meister"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.82,
+    0.7
+   ],
+   "weite": 18.0,
+   "staerke": 3.4,
+   "gruppe": "Meister"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.82,
+    0.7
+   ],
+   "weite": 18.0,
+   "staerke": 3.4,
+   "gruppe": "Meister"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.65,
+    0.35
+   ],
+   "weite": 6.0,
+   "staerke": 1.8,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.75,
+    0.45
+   ],
+   "weite": 8.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.7,
+    0.95,
+    0.95
+   ],
+   "weite": 11.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.7,
+    0.95,
+    0.95
+   ],
+   "weite": 11.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "weite": 11.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.92,
+    0.8
+   ],
+   "weite": 11.0,
+   "staerke": 2.6,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.65,
+    0.35
+   ],
+   "weite": 6.0,
+   "staerke": 1.8,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.88,
+    0.72
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.88,
+    0.72
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.65,
+    0.35
+   ],
+   "weite": 6.0,
+   "staerke": 1.8,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.65,
+    0.35
+   ],
+   "weite": 6.0,
+   "staerke": 1.8,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "weite": 9.0,
+   "staerke": 2.2,
+   "gruppe": ""
+  },
+  {
+   "farbe": [
+    1.0,
+    0.75,
+    0.55
+   ],
+   "weite": 14.0,
+   "staerke": 2.8,
+   "gruppe": "Werk"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.75,
+    0.55
+   ],
+   "weite": 14.0,
+   "staerke": 2.8,
+   "gruppe": "Werk"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.75,
+    0.55
+   ],
+   "weite": 14.0,
+   "staerke": 2.8,
+   "gruppe": "Werk"
+  },
+  {
+   "farbe": [
+    1.0,
+    0.75,
+    0.55
+   ],
+   "weite": 14.0,
+   "staerke": 2.8,
+   "gruppe": "Werk"
+  }
+ ]
+}

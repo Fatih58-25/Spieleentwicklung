@@ -9,6 +9,8 @@ public class Tuer : InteraktionsZone
     public string hinweis = "[E] Eintreten";
     public string ortsName = "";
 
+    public bool Leise => name.StartsWith("Metro");
+
     protected override string HinweisText()
     {
         return hinweis;
@@ -23,7 +25,7 @@ public class Tuer : InteraktionsZone
     {
         var spieler = GameObject.FindGameObjectWithTag(spielerTag);
         if (spieler == null) return;
-        Klang.Tuer();
+        if (!Leise) Klang.Tuer();
         TuerBlende.Starten(this, spieler);
     }
 

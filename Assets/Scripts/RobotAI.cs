@@ -34,6 +34,13 @@ public class RobotAI : MonoBehaviour
         gereiztBis = Mathf.Max(gereiztBis, Time.time + dauer);
     }
 
+    public void Beruhigen()
+    {
+        gereiztBis = 0f;
+        currentState = State.Idle;
+        if (agent != null && agent.enabled && agent.isOnNavMesh) agent.ResetPath();
+    }
+
     void Start()
     {
         var leben = GetComponent<EnemyHitReceiver>();
@@ -52,6 +59,11 @@ public class RobotAI : MonoBehaviour
 
     void Update()
     {
+        if (Anlage.Stillgelegt)
+        {
+            if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
+            return;
+        }
         if (agent == null || !agent.isOnNavMesh) return;
         if (player == null) return;
 

@@ -409,6 +409,7 @@ public class MaschinenPatrouille : MonoBehaviour
 
     public void Schritt(float dt)
     {
+        if (Anlage.Stillgelegt) return;
         Vorbereiten();
         uhr += dt;
         bool nav = NavMeshAktiv();

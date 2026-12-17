@@ -63,7 +63,7 @@ public class RoboterNachschub : MonoBehaviour
 
     void Update()
     {
-        if (Time.timeScale <= 0f) return;
+        if (Time.timeScale <= 0f || Anlage.Stillgelegt) return;
         if (Time.time >= suche)
         {
             suche = Time.time + 8f;

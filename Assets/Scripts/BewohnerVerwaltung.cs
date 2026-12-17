@@ -64,8 +64,33 @@ public class BewohnerVerwaltung : MonoBehaviour
     public int Anzahl(Phase phase) => belegschaft.FindAll(a => a.phase == phase).Count;
     public int StehendeGruppen => runden.FindAll(r => r.steht).Count;
 
+    bool aufgestellt;
+
     void Start()
     {
+        if (!aufgestellt) Aufstellen();
+    }
+
+    public void NeuVerteilen(WegNetz neu, System.Func<Vector3, bool> ersetzt)
+    {
+        netz = neu;
+        if (heimTueren != null)
+            for (int i = 0; i < heimTueren.Length; i++)
+                if (heimTueren[i] != Vector3.zero && ersetzt(heimTueren[i])) heimTueren[i] = Vector3.zero;
+        foreach (var a in belegschaft)
+        {
+            a.figur.Verstecken(false);
+            a.figur.Rede(false);
+        }
+        belegschaft.Clear();
+        schlange.Clear();
+        runden.Clear();
+        Aufstellen();
+    }
+
+    void Aufstellen()
+    {
+        aufgestellt = true;
         var held = GameObject.FindWithTag("Player");
         if (held != null) spieler = held.transform;
         torKnoten = netz.Naechster(tor + schlangeRichtung * 18f);

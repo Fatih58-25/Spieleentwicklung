@@ -1,0 +1,87 @@
+{
+ "stoffe": [
+  {
+   "name": "Holo__Alien_Spaceship_wall_sci_fi",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_0.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 1.0
+  },
+  {
+   "name": "Holo__GL_basic_Glass_material",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    0.30860355496406555
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Holo__Holo_Light_Rainbow_SHD",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    0.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Holo__Procedural_Animated_Plasma",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    0.24140377342700958
+   ],
+   "bild": null,
+   "licht": [
+    0.24769799411296844,
+    1.0,
+    0.1842470020055771
+   ],
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Holo__Animated_Blue_Hologram_008",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    0.08867698907852173
+   ],
+   "bild": null,
+   "licht": [
+    0.0,
+    2.154559940099716,
+    3.0
+   ],
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 1.0,
+   "glatt": 0.0
+  }
+ ]
+}

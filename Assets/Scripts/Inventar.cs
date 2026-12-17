@@ -125,6 +125,11 @@ public class Inventar : MonoBehaviour
             name = "Computerschlüssel";
             beschreibung = "Der zweite Schlüssel zum Abschalten der Computer. Er lag in den Slums.";
         }
+        else if (id == "Schluesselkarte")
+        {
+            name = "Schlüsselkarte";
+            beschreibung = "Die Karte aus dem Wächter. Nur sie schaltet den Zentralrechner ab.";
+        }
         else if (id == "Schluessel_Tor")
         {
             name = "Torschlüssel";
@@ -480,7 +485,13 @@ public class Inventar : MonoBehaviour
         briefRollen = GUI.BeginScrollView(sicht, briefRollen, new Rect(0f, 0f, breit, hoch));
         GUI.Label(new Rect(0f, 0f, breit, hoch), text, briefTextStil);
         GUI.EndScrollView();
-        if (GUI.Button(new Rect(blatt.center.x - 120f, blatt.yMax - 66f, 240f, 46f), "Zurück [Esc]")) ZurListe();
+        bool holo = aktuell != null && aktuell.id == "OpaBrief" && Geschichte.Instanz != null && Geschichte.Instanz.HologrammMoeglich;
+        if (GUI.Button(new Rect(blatt.center.x - (holo ? 260f : 120f), blatt.yMax - 66f, 240f, 46f), "Zurück [Esc]")) ZurListe();
+        if (holo && GUI.Button(new Rect(blatt.center.x + 20f, blatt.yMax - 66f, 240f, 46f), "Hologramm ansehen"))
+        {
+            Schliessen();
+            Geschichte.Instanz.HologrammAnsehen();
+        }
     }
 
     void BildZeichnen()

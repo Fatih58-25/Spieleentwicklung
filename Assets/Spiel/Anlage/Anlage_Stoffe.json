@@ -1,0 +1,4376 @@
+{
+ "stoffe": [
+  {
+   "name": "Bau__Wand",
+   "farbe": [
+    0.42,
+    0.46,
+    0.52,
+    1
+   ],
+   "bild": "GWC_Rough_Cast_Steel_BaseColor_1000.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.4,
+   "glatt": 0.35
+  },
+  {
+   "name": "Bau__Boden",
+   "farbe": [
+    0.5,
+    0.52,
+    0.55,
+    1
+   ],
+   "bild": "GWC_Basic_Steel_BaseColor_1001.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.4
+  },
+  {
+   "name": "Bau__Dunkel",
+   "farbe": [
+    0.07,
+    0.08,
+    0.1,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.4
+  },
+  {
+   "name": "Bau__Blau",
+   "farbe": [
+    0.05,
+    0.25,
+    0.3,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.1,
+    1.4,
+    1.8
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Bau__Orange",
+   "farbe": [
+    0.3,
+    0.12,
+    0.02,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    1.8,
+    0.7,
+    0.05
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Bau__Weiss",
+   "farbe": [
+    0.8,
+    0.85,
+    0.9,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.9,
+    1.0,
+    1.15
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "KERN1__Ring",
+   "farbe": [
+    0.05,
+    0.3,
+    0.35,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.2,
+    2.2,
+    2.8
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "KERN2__Ring",
+   "farbe": [
+    0.05,
+    0.3,
+    0.35,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.2,
+    2.2,
+    2.8
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Nabe__Material_013",
+   "farbe": [
+    0.14731399714946747,
+    0.14731399714946747,
+    0.14731399714946747,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.033394813537597656
+  },
+  {
+   "name": "Nabe__Material_007",
+   "farbe": [
+    0.01108780037611723,
+    0.01108780037611723,
+    0.01108780037611723,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.0024793148040771484
+  },
+  {
+   "name": "Nabe__emission",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    0.35045093297958374,
+    1.0,
+    1.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5897484719753265
+  },
+  {
+   "name": "Nabe__Material_001",
+   "farbe": [
+    0.03967960178852081,
+    0.03967960178852081,
+    0.03967960178852081,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.008872628211975098
+  },
+  {
+   "name": "Nabe__Cylinder_003_0",
+   "farbe": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.3999999761581421
+  },
+  {
+   "name": "Nabe__Material_012",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.21908903121948242
+  },
+  {
+   "name": "Nabe__material_0",
+   "farbe": [
+    0.01884870044887066,
+    0.01884870044887066,
+    0.01884870044887066,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.0042147040367126465
+  },
+  {
+   "name": "Nabe__Glass",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Nabe__MAT_CHAR_Cooper_Body",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Nabe__MAT_CHAR_Cooper_Head",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Nabe__Material_015",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Nabe__ohne",
+   "farbe": [
+    0.3,
+    0.32,
+    0.35,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.4
+  },
+  {
+   "name": "Gang__material_0_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1002.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1003.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Schleuse__material_0_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1004.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1005.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__piston",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "piston_diffuse_png_1006.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lock",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lock_diffuse_png_1007.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "door_diffuse_png_1008.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door_glass",
+   "farbe": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "bild": "door_diffuse_png_1009.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 1.0
+  },
+  {
+   "name": "Tuer__pipes2",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipes2_diffuse_png_1010.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__breakers",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "breakers_diffuse_png_1011.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__pipe1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipe1_diffuse_png_1012.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__clips",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "clips_diffuse_png_1013.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__tank",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "tank_diffuse_png_1014.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__box",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "box_diffuse_png_1015.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lights",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lights_diffuse_png_1016.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__light_emit",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__wall",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "wall_diffuse_png_1017.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__controller",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "controller_diffuse_png_1018.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Schiff__01_Default",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1019.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1020.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Schiff__Material_187",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_186",
+   "farbe": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_190",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_189",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_191",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Tuer__piston_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "piston_diffuse_png_1021.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lock_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lock_diffuse_png_1022.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "door_diffuse_png_1023.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door_glass_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "bild": "door_diffuse_png_1024.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 1.0
+  },
+  {
+   "name": "Tuer__pipes2_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipes2_diffuse_png_1025.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__breakers_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "breakers_diffuse_png_1026.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__pipe1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipe1_diffuse_png_1027.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__clips_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "clips_diffuse_png_1028.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__tank_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "tank_diffuse_png_1029.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__box_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lights_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lights_diffuse_png_1030.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__light_emit_001",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__wall_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "wall_diffuse_png_1031.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__controller_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "controller_diffuse_png_1032.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_1033.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor_1034.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Konsole__MAT_Monitors01",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1035.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1036.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Konsole__MAT_Monitors02",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_1037.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_6_1038.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tafel__Base",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_1039.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_1040.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_1041.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_1042.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_1043.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_1044.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "KERN1__Reaktor_0_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_0_palette1F_1045.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_1_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_1_palette1F_1046.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_2_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_2_palette1F_1047.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_3_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_3_palette1F_1048.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_4_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_4_palette1F_1049.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_5_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_5_palette1F_1050.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_6_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_6_palette1F_1051.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_7_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_7_palette1F_1052.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_8_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_8_palette1F_1053.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN1__Reaktor_9_palette1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_9_palette1F_1054.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "Schiff__01_Default_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1055.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1056.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Schiff__Material_187_001",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_186_001",
+   "farbe": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_190_001",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_189_001",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Schiff__Material_191_001",
+   "farbe": [
+    0.5879999995231628,
+    0.5879999995231628,
+    0.5879999995231628,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Tuer__piston_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "piston_diffuse_png_1057.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lock_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lock_diffuse_png_1058.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "door_diffuse_png_1059.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door_glass_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "bild": "door_diffuse_png_1060.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 1.0
+  },
+  {
+   "name": "Tuer__pipes2_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipes2_diffuse_png_1061.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__breakers_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "breakers_diffuse_png_1062.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__pipe1_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipe1_diffuse_png_1063.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__clips_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "clips_diffuse_png_1064.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__tank_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "tank_diffuse_png_1065.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__box_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lights_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lights_diffuse_png_1066.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__light_emit_002",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__wall_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "wall_diffuse_png_1067.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__controller_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "controller_diffuse_png_1068.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_png_1069.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor__1070.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Konsole__MAT_Monitors01_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1071.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1072.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Konsole__MAT_Monitors02_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_1073.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_6_1074.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tafel__Base_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_1075.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_1076.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_1077.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_1078.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_005",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_1079.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_1080.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "KERN2__Reaktor_0_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_0_palette1F_1081.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_1_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_1_palette1F_1082.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_2_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_2_palette1F_1083.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_3_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_3_palette1F_1084.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_4_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_4_palette1F_1085.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_5_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_5_palette1F_1086.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_6_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_6_palette1F_1087.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_7_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_7_palette1F_1088.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_8_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_8_palette1F_1089.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "KERN2__Reaktor_9_palette1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Reaktor_9_palette1F_1090.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.14352697134017944
+  },
+  {
+   "name": "Tuer__piston_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "piston_diffuse_png_1091.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lock_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lock_diffuse_png_1092.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "door_diffuse_png_1093.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__door_glass_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "bild": "door_diffuse_png_1094.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 1.0
+  },
+  {
+   "name": "Tuer__pipes2_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipes2_diffuse_png_1095.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__breakers_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "breakers_diffuse_png_1096.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__pipe1_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "pipe1_diffuse_png_1097.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__clips_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "clips_diffuse_png_1098.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__tank_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "tank_diffuse_png_1099.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__box_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__lights_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "lights_diffuse_png_1100.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__light_emit_003",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__wall_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "wall_diffuse_png_1101.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tuer__controller_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "controller_diffuse_png_1102.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.3,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rohr__METAL",
+   "farbe": [
+    0.012138841673731804,
+    0.012947126291692257,
+    0.012785691767930984,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rohr__Twall",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1103.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.1386973261833191
+  },
+  {
+   "name": "Rohr__TUNNEL_METAL",
+   "farbe": [
+    0.023137830197811127,
+    0.024776551872491837,
+    0.024448826909065247,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.35862070322036743,
+   "glatt": 0.24827587604522705
+  },
+  {
+   "name": "Rohr__R_Light",
+   "farbe": [
+    1.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.1959591507911682
+  },
+  {
+   "name": "Rohr__Y_Light",
+   "farbe": [
+    1.0,
+    0.740955650806427,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.1959591507911682
+  },
+  {
+   "name": "Rohr__material_0_003",
+   "farbe": [
+    0.41591835021972656,
+    0.7157825827598572,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 1.0
+  },
+  {
+   "name": "Rohr__GLASS_glass4_1_1_001",
+   "farbe": [
+    0.02775478921830654,
+    0.02775478921830654,
+    0.03323371708393097,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.0540386438369751
+  },
+  {
+   "name": "Rohr__Material_002",
+   "farbe": [
+    0.1410743147134781,
+    0.4304274320602417,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.1959591507911682
+  },
+  {
+   "name": "Rohr__Material_003",
+   "farbe": [
+    0.0,
+    0.1864841729402542,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.1959591507911682
+  },
+  {
+   "name": "Halle__Corrugated",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1104.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__MetCorrugated",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_3_1105.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__Grill01",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_6_1106.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__Panel01",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_9_1107.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__Plate",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_12_1108.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__Blackout",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.3999999761581421
+  },
+  {
+   "name": "Halle__Floor",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_15_1109.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__Grid",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_18_1110.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__Light02",
+   "farbe": [
+    0.6488111615180969,
+    0.7328380942344666,
+    0.7494345307350159,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    0.975028395652771,
+    1.0,
+    1.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5043824911117554,
+   "glatt": 0.6297131478786469
+  },
+  {
+   "name": "Halle__BlueLight",
+   "farbe": [
+    0.3960779905319214,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    0.597504198551178,
+    1.0,
+    1.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.49219197034835815,
+   "glatt": 0.6784752011299133
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_png_1111.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor__1112.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_png_1113.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor__1114.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Meister__Material_1626",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1115.png",
+   "licht": [
+    1.624521017074585,
+    1.624521017074585,
+    1.624521017074585
+   ],
+   "lichtbild": "Image_1_1116.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "ModT__Hulle",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "ModT__SG_LightW",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "ModT__Gaenge",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    0.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "ModT__Material_2142148966",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "Labor__drzwi",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_28_1117.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_30_1118.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__Panel_sciana",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1119.jpg",
+   "licht": [
+    0.8936431407928467,
+    0.8936431407928467,
+    0.8936431407928467
+   ],
+   "lichtbild": "Image_2_1120.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__Panel_sterowania",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_1121.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_6_1122.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__Podoga2",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_9_1123.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_11_1124.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__SCIANA_MAA",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_17_1125.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_19_1126.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__duz_soik_szybka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_32_1127.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_34_1128.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__duzy_soik",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_36_1129.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_38_1130.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__SCIANA_PODLOGA",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_21_1131.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_23_1132.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__rura_przod",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_59_1133.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_61_1134.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__rura_gwna_baza",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_55_1135.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_57_1136.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__rura_glowna_podloga",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_47_1137.jpg",
+   "licht": [
+    1.259744644165039,
+    1.259744644165039,
+    1.259744644165039
+   ],
+   "lichtbild": "Image_49_1138.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__rura_glowna_szybka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_51_1139.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_53_1140.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__stolik",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_70_1141.jpg",
+   "licht": [
+    1.8699136972427368,
+    1.8699136972427368,
+    1.8699136972427368
+   ],
+   "lichtbild": "Image_72_1142.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__panel",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_40_1143.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_42_1144.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__szafka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_78_1145.jpg",
+   "licht": [
+    1.7478798627853394,
+    1.7478798627853394,
+    1.7478798627853394
+   ],
+   "lichtbild": "Image_80_1146.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__stolik_szybka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_74_1147.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_76_1148.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__szafka_body",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_82_1149.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_84_1150.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__szyba_przegroda",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_94_1151.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_96_1152.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__soik_may_szybka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_102_1153.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_104_1154.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__soik_may",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_98_1155.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_100_1156.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__tablica",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_106_1157.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_108_1158.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__szafka_szybka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_90_1159.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_92_1160.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__szafka_szyba",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_86_1161.png",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_88_1162.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__rura_tylna",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_63_1163.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_65_1164.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__SZYBKA",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_25_1165.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__SCIANA_DUZA",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_13_1166.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_15_1167.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__panel3",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_44_1168.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Labor__sciana3",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_67_1169.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1_004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_png_1170.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1_004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor__1171.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Gang__material_0_004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1172.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1173.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Leitstand__Material_017",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_1_1174.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.590302050113678,
+   "glatt": 0.8315671533346176
+  },
+  {
+   "name": "Leitstand__Material_014",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_3_1175.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.35103294253349304,
+   "glatt": 1.0
+  },
+  {
+   "name": "Leitstand__Material_018",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_5_1176.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0739845260977745,
+   "glatt": 0.8504568189382553
+  },
+  {
+   "name": "Leitstand__Material_019",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_7_1177.jpg",
+   "licht": [
+    0.7398452162742615,
+    0.7398452162742615,
+    0.7398452162742615
+   ],
+   "lichtbild": "Image_8_1178.jpg",
+   "alpha": false,
+   "metall": 0.7917917966842651,
+   "glatt": 0.9386085867881775
+  },
+  {
+   "name": "Leitstand__Material_004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_10_1179.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.21250873804092407,
+   "glatt": 1.0
+  },
+  {
+   "name": "Leitstand__Material_005",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_12_1180.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.042501747608184814,
+   "glatt": 0.9008292555809021
+  },
+  {
+   "name": "Leitstand__Material_006",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_14_1181.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.32584673166275024,
+   "glatt": 0.8945327028632164
+  },
+  {
+   "name": "Leitstand__Material_028",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_16_1182.jpg",
+   "licht": [
+    0.36205193400382996,
+    0.36205193400382996,
+    0.36205193400382996
+   ],
+   "lichtbild": "Image_17_1183.jpg",
+   "alpha": false,
+   "metall": 0.34473639726638794,
+   "glatt": 0.8630499243736267
+  },
+  {
+   "name": "Leitstand__Material_011",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_19_1184.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.16843284666538239,
+   "glatt": 0.9889810280874372
+  },
+  {
+   "name": "Leitstand__Material_008",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_21_1185.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.27547428011894226,
+   "glatt": 0.4348841905593872
+  },
+  {
+   "name": "Leitstand__Material_023",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_5_1186.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.28806740045547485,
+   "glatt": 0.8882361426949501
+  },
+  {
+   "name": "Leitstand__Material_010",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_23_1187.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_23_1188.jpg",
+   "alpha": false,
+   "metall": 0.7225297093391418,
+   "glatt": 1.0
+  },
+  {
+   "name": "Leitstand__Material_021",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_25_1189.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_26_1190.jpg",
+   "alpha": false,
+   "metall": 0.5840054750442505,
+   "glatt": 0.5922980606555939
+  },
+  {
+   "name": "Leitstand__Material_009",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_28_1191.jpg",
+   "licht": [
+    0.2361208200454712,
+    0.2361208200454712,
+    0.2361208200454712
+   ],
+   "lichtbild": "Image_29_1192.jpg",
+   "alpha": false,
+   "metall": 0.26917773485183716,
+   "glatt": 1.0
+  },
+  {
+   "name": "Leitstand__Material_016",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_16_1193.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.27547428011894226,
+   "glatt": 1.0
+  },
+  {
+   "name": "Leitstand__Material_020",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_31_1194.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.30695706605911255,
+   "glatt": 0.844160258769989
+  },
+  {
+   "name": "Leitstand__Material",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_33_1195.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.6217848062515259,
+   "glatt": 0.8630499243736267
+  },
+  {
+   "name": "Leitstand__Material_022",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_35_1196.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.869346484541893
+  },
+  {
+   "name": "Leitstand__Material_024",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_37_1197.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.9574982523918152
+  },
+  {
+   "name": "Leitstand__Material_025",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_39_1198.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.17472940683364868,
+   "glatt": 0.869346484541893
+  },
+  {
+   "name": "Leitstand__black",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.3999999761581421
+  },
+  {
+   "name": "Leitstand__sky_base_color",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1199.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_0_1200.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 1.0
+  },
+  {
+   "name": "ModT__Hulle_001",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "ModT__SG_LightW_001",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "ModT__Gaenge_001",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    0.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "ModT__Material_2142148966_001",
+   "farbe": [
+    0.2158605009317398,
+    0.2158605009317398,
+    0.2158605009317398,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.4472135901451111
+  },
+  {
+   "name": "Ruhe__Walls",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1201.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1202.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__FloorCeilling",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_5_1203.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Airlock",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_8_1204.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__VentLeder",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_11_1205.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Ventilation",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_14_1206.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Door",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_17_1207.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_19_1208.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__DecorativePanels",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_21_1209.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__AirPipe",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_24_1210.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Pipe",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_27_1211.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__CeillingLamp",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_30_1212.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_32_1213.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Camera",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_34_1214.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__BedFrame",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_37_1215.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__BedFabrics",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_40_1216.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__AmmoBox",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_43_1217.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Tables",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_46_1218.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Books",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_49_1219.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.19999998807907104
+  },
+  {
+   "name": "Ruhe__Papers",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_50_1220.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Ruhe__Sofa",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_51_1221.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__ChairMetal",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_54_1222.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Chair",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_57_1223.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__OfficeChair",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_60_1224.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__HandcuffsBottle",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_63_1225.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Keyboard",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_66_1226.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_68_1227.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__MonitorMouse",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_70_1228.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_72_1229.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__material",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_74_1230.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_76_1231.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__Plant",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_78_1232.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Ruhe__ChineseSoldier",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_81_1233.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.19999998807907104
+  },
+  {
+   "name": "ModK__Hulle_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1234.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "ModK__SG_LightW_002",
+   "farbe": [
+    0.2158609926700592,
+    0.2158609926700592,
+    0.2158609926700592,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.3999999761581421
+  },
+  {
+   "name": "ModK__Material_2142148966_002",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_3_1235.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.042294859886169434
+  },
+  {
+   "name": "ModK__Material_2142148001",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_4_1236.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.042294859886169434
+  },
+  {
+   "name": "ModK__Material_2142153246",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_4_1237.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.042294859886169434
+  },
+  {
+   "name": "ModK__Material_2142153303",
+   "farbe": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_5_1238.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.042294859886169434
+  },
+  {
+   "name": "Garage__Box566_0",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1239.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1240.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Fridge_and_Cupboard",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_1241.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Computer_Light",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_7_1242.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_9_1243.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Metal_Work",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_11_1244.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__09_Desk_and_Plant_Pot",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_14_1245.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_16_1246.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Window_Frames",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_18_1247.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_20_1248.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Door_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_22_1249.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_24_1250.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Box566_0_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1251.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1252.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Fridge_and_Cupboard_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_1253.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Lift",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_26_1254.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_28_1255.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Sofa_and_Hologram",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_30_1256.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_32_1257.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Barrel_and_Crate",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_1258.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_1259.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Table_and_Bed",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_34_1260.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Building",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_37_1261.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_39_1262.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Companion",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_41_1263.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_43_1264.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Computer_and_Desk",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_45_1265.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_47_1266.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__White_Board_and_Lights",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_49_1267.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_51_1268.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Lights",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_53_1269.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_55_1270.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Locker_and_Cart",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_57_1271.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_59_1272.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__09_Desk_and_Plant_Pot_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_14_1273.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_16_1274.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Railing",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_61_1275.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Sofa_and_Hologram_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_30_1276.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_32_1277.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Car_Lift",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_64_1278.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_66_1279.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Garage__Glass_001",
+   "farbe": [
+    0.0,
+    0.8282921314239502,
+    1.0,
+    0.1719549000263214
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Garage__Glass_002",
+   "farbe": [
+    0.0,
+    0.8282921314239502,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Garage__Door_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_22_1280.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_24_1281.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  }
+ ]
+}

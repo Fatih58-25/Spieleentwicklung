@@ -145,7 +145,7 @@ public static class LadenEinrichten
 
     static readonly Vector3 LadenMitte = new Vector3(-373.5f, 0.1f, -190.3f);
 
-    static bool Wandplatz(Vector3 mitte, float radius, out Vector3 punkt, out Vector3 normal, out float bodenY)
+    internal static bool Wandplatz(Vector3 mitte, float radius, out Vector3 punkt, out Vector3 normal, out float bodenY, float von = 30f, float freiMin = 15f, float halb = 0.8f)
     {
         punkt = normal = Vector3.zero;
         bodenY = 0f;
@@ -153,7 +153,7 @@ public static class LadenEinrichten
         for (float gx = -radius; gx <= radius; gx += 3f)
             for (float gz = -radius; gz <= radius; gz += 3f)
             {
-                if (!Physics.Raycast(new Vector3(mitte.x + gx, mitte.y + 30f, mitte.z + gz), Vector3.down, out var g, 60f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (!Physics.Raycast(new Vector3(mitte.x + gx, mitte.y + von, mitte.z + gz), Vector3.down, out var g, 60f, ~0, QueryTriggerInteraction.Ignore)) continue;
                 if (g.normal.y < 0.9f || Mathf.Abs(g.point.y - mitte.y) > 1f) continue;
                 for (int w = 0; w < 360; w += 20)
                 {
@@ -164,7 +164,7 @@ public static class LadenEinrichten
                     if (Vector3.Dot(n, -d) < 0.85f) continue;
                     var quer = Vector3.Cross(Vector3.up, n);
                     bool flach = true;
-                    foreach (float sx in new[] { -0.8f, 0f, 0.8f })
+                    foreach (float sx in new[] { -halb, 0f, halb })
                         foreach (float y in new[] { 0.4f, 1.3f, 2.2f, 3.1f })
                         {
                             var q = h.point + n * 0.5f + quer * sx;
@@ -179,7 +179,7 @@ public static class LadenEinrichten
                         q.y = g.point.y + y;
                         if (Physics.Raycast(q, n, out var h3, 26f, ~0, QueryTriggerInteraction.Ignore)) frei = Mathf.Min(frei, h3.distance);
                     }
-                    if (frei < 15f) continue;
+                    if (frei < freiMin) continue;
                     var davor = h.point + n * 1.2f;
                     if (!Physics.Raycast(new Vector3(davor.x, g.point.y + 2f, davor.z), Vector3.down, out var gh, 4f, ~0, QueryTriggerInteraction.Ignore) || Mathf.Abs(gh.point.y - g.point.y) > 0.3f) continue;
                     if (Physics.CheckCapsule(gh.point + Vector3.up * 0.45f, gh.point + Vector3.up * 1.7f, 0.4f, ~0, QueryTriggerInteraction.Ignore)) continue;

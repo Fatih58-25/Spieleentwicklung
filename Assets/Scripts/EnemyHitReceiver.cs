@@ -152,6 +152,9 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
     private bool isStaggered;
     private bool liegt;
     private Coroutine liegeFahrt;
+    private Vector3 liegeOrt;
+    private Quaternion liegeDreh;
+    private bool liegeBereit;
     private float staggerEndTime;
     private float lastHitTime = -999f;
 
@@ -359,6 +362,7 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
         richtung.y = 0f;
         if (richtung.sqrMagnitude < 0.001f) richtung = -transform.forward;
         richtung.Normalize();
+        liegeBereit = false;
         var gestoppt = new List<Behaviour>();
         foreach (var b in GetComponentsInChildren<Behaviour>(false))
         {
@@ -384,29 +388,19 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
         var drehung = Quaternion.AngleAxis(84f, achse);
         float bodenY = startOrt.y;
         var strahlStart = startOrt + Vector3.up * 0.5f;
-        foreach (var h in Physics.RaycastAll(strahlStart, Vector3.down, 80f, ~0, QueryTriggerInteraction.Ignore).OrderBy(x => x.distance))
+        foreach (var h in Physics.RaycastAll(strahlStart, Vector3.down, 80f, ~(1 << 2), QueryTriggerInteraction.Ignore).OrderBy(x => x.distance))
         {
-            if (h.collider.transform.IsChildOf(transform)) continue;
+            if (h.collider.transform.IsChildOf(transform) || h.collider is CharacterController || h.collider.GetComponentInParent<EnemyHitReceiver>() != null) continue;
             bodenY = h.point.y;
             break;
         }
-        float tiefstes = 0f;
-        if (teile.Length > 0)
-        {
-            tiefstes = float.MaxValue;
-            foreach (var r in teile)
-            {
-                var bb = r.bounds;
-                for (int i = 0; i < 8; i++)
-                {
-                    var ecke = bb.center + new Vector3((i & 1) == 0 ? -bb.extents.x : bb.extents.x, (i & 2) == 0 ? -bb.extents.y : bb.extents.y, (i & 4) == 0 ? -bb.extents.z : bb.extents.z);
-                    float y = (startOrt + drehung * (ecke - startOrt)).y;
-                    if (y < tiefstes) tiefstes = y;
-                }
-            }
-            tiefstes -= startOrt.y;
-        }
-        var liegeOrt = new Vector3(startOrt.x, bodenY - tiefstes + 0.02f, startOrt.z);
+        liegeDreh = drehung * startDrehung;
+        transform.rotation = liegeDreh;
+        float tiefstes = TiefsterPunkt(teile);
+        transform.rotation = startDrehung;
+        if (tiefstes == float.MaxValue) tiefstes = startOrt.y;
+        liegeOrt = new Vector3(startOrt.x, bodenY - (tiefstes - startOrt.y) + 0.02f, startOrt.z);
+        liegeBereit = true;
 
         for (float t = 0f; t < 1f; t += Time.deltaTime / 0.45f)
         {
@@ -415,7 +409,7 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
             transform.position = Vector3.Lerp(startOrt, liegeOrt, w);
             yield return null;
         }
-        transform.rotation = drehung * startDrehung;
+        transform.rotation = liegeDreh;
         transform.position = liegeOrt;
 
         yield return new WaitForSeconds(liegedauer);
@@ -438,12 +432,63 @@ public class EnemyHitReceiver : MonoBehaviour, IDamageable
         liegeFahrt = null;
     }
 
+    public static float TiefsterPunkt(Renderer[] teile)
+    {
+        float tief = float.MaxValue;
+        var netz = new Mesh();
+        var punkte = new List<Vector3>();
+        foreach (var r in teile)
+        {
+            if (r == null || !r.enabled) continue;
+            var welt = r.transform.localToWorldMatrix;
+            Mesh quelle = null;
+            if (r is SkinnedMeshRenderer haut)
+            {
+                if (haut.sharedMesh == null) continue;
+                if (haut.sharedMesh.isReadable || Application.isEditor)
+                {
+                    haut.BakeMesh(netz, true);
+                    quelle = netz;
+                }
+                else
+                {
+                    foreach (var knochen in haut.bones)
+                        if (knochen != null) tief = Mathf.Min(tief, knochen.position.y - 0.12f);
+                    continue;
+                }
+            }
+            else
+            {
+                var filter = r.GetComponent<MeshFilter>();
+                if (filter == null || filter.sharedMesh == null) continue;
+                if (filter.sharedMesh.isReadable) quelle = filter.sharedMesh;
+                else
+                {
+                    var kasten = filter.sharedMesh.bounds;
+                    for (int i = 0; i < 8; i++)
+                        tief = Mathf.Min(tief, welt.MultiplyPoint3x4(kasten.center + Vector3.Scale(kasten.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) / 2 - 1))).y);
+                    continue;
+                }
+            }
+            quelle.GetVertices(punkte);
+            foreach (var p in punkte) tief = Mathf.Min(tief, welt.MultiplyPoint3x4(p).y);
+        }
+        if (Application.isPlaying) Destroy(netz);
+        else DestroyImmediate(netz);
+        return tief;
+    }
+
     private void Die()
     {
         if (liegeFahrt != null)
         {
             StopCoroutine(liegeFahrt);
             liegeFahrt = null;
+        }
+        if (liegt && liegeBereit)
+        {
+            transform.rotation = liegeDreh;
+            transform.position = liegeOrt;
         }
         liegt = false;
         isDead = true;

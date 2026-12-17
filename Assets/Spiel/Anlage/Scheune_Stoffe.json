@@ -1,0 +1,372 @@
+{
+ "stoffe": [
+  {
+   "name": "Scheune__Tool",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_0.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Plank",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_3_1.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Bark_2",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_6_2.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.006775498390197754
+  },
+  {
+   "name": "Scheune__Bark",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_6_3.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.006775498390197754
+  },
+  {
+   "name": "Scheune__Lantern",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_7_4.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Door",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_10_5.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Door_Main",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_13_6.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Support_Beams",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_16_7.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Barn",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_19_8.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Barn_Floor",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_22_9.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Roof_Beams",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_25_10.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__material",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_28_11.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Hay_Stack",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_31_12.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Snack",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_33_13.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Anvil",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_36_14.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Firepit",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_39_15.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Fire",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_42_16.jpg",
+   "licht": [
+    2.953043580055237,
+    0.4937644302845001,
+    0.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Gloves",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_44_17.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Cart_and_Wagon",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_47_18.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Ladder",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_50_19.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Workbench",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_53_20.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__material_21",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_56_21.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__Stool",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_59_22.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Scheune__firefly",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_42_23.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_63_24.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  }
+ ]
+}

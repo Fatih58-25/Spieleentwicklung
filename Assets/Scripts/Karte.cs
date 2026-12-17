@@ -117,6 +117,28 @@ public class Karte : MonoBehaviour
     static Rect Ansicht => new Rect(20f, 62f, Screen.width - 40f, Screen.height - 130f);
     static Rect Umschalter => new Rect(Screen.width - 220f, 14f, 200f, 38f);
     static Rect Nebelschalter => new Rect(Screen.width - 530f, 14f, 300f, 38f);
+    static Rect Planschalter => new Rect(20f, 14f, 280f, 38f);
+
+    ZentralePlan plan;
+    bool planGeladen;
+    bool zentrale;
+    float planZoom = 1f;
+    Vector2 planMitte;
+
+    public bool ZentraleOffen => offen && zentrale;
+
+    ZentralePlan Zentralplan
+    {
+        get
+        {
+            if (!planGeladen)
+            {
+                plan = Resources.Load<ZentralePlan>("ZentralePlan");
+                planGeladen = true;
+            }
+            return plan;
+        }
+    }
 
     void Awake()
     {
@@ -144,7 +166,7 @@ public class Karte : MonoBehaviour
             if (offen) Schliessen();
             else if (!InteraktionsZone.GlobalGesperrt)
             {
-                if (Freigeschaltet) Oeffnen();
+                if (Freigeschaltet || Zentralplan != null) Oeffnen();
                 else keineKarteBis = Time.unscaledTime + 2.5f;
             }
             return;
@@ -153,6 +175,12 @@ public class Karte : MonoBehaviour
         if (k.escapeKey.wasPressedThisFrame)
         {
             Schliessen();
+            return;
+        }
+        if (k.tabKey.wasPressedThisFrame) KarteWechseln();
+        if (zentrale)
+        {
+            PlanBedienen(k);
             return;
         }
         if (k.vKey.wasPressedThisFrame) Umschalten();
@@ -197,6 +225,11 @@ public class Karte : MonoBehaviour
         {
             int neu = m.leftButton.wasPressedThisFrame ? 0 : m.rightButton.wasPressedThisFrame ? 1 : -1;
             if (neu < 0) return;
+            if (neu == 0 && Planschalter.Contains(ort))
+            {
+                KarteWechseln();
+                return;
+            }
             if (neu == 0 && Umschalter.Contains(ort))
             {
                 Umschalten();
@@ -546,6 +579,120 @@ public class Karte : MonoBehaviour
         if (zoom > 1f) ZumSpieler();
         else blick = new Vector2(0.5f, 0.5f);
         neuZeichnen = true;
+        zentrale = Zentralplan != null && (!Freigeschaltet || spieler != null && spieler.position.y > 1000f);
+        PlanZuruecksetzen();
+    }
+
+    void KarteWechseln()
+    {
+        if (Zentralplan == null || !Freigeschaltet) return;
+        zentrale = !zentrale;
+        maustaste = -1;
+        neuZeichnen = true;
+        if (kartenKamera != null && zentrale) kartenKamera.enabled = false;
+        if (zentrale) PlanZuruecksetzen();
+    }
+
+    void PlanZuruecksetzen()
+    {
+        planZoom = 1f;
+        if (Zentralplan != null) planMitte = plan.ecke + plan.groesse * 0.5f;
+    }
+
+    float PlanMassstab() => Mathf.Min(Ansicht.width / plan.groesse.x, Ansicht.height / plan.groesse.y) * planZoom;
+
+    void PlanBedienen(Keyboard k)
+    {
+        float x = (k.dKey.isPressed || k.rightArrowKey.isPressed ? 1f : 0f) - (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1f : 0f);
+        float y = (k.wKey.isPressed || k.upArrowKey.isPressed ? 1f : 0f) - (k.sKey.isPressed || k.downArrowKey.isPressed ? 1f : 0f);
+        planMitte += new Vector2(x, y) * (600f * Time.unscaledDeltaTime / PlanMassstab());
+        if (k.fKey.wasPressedThisFrame && spieler != null && spieler.position.y > 1000f)
+        {
+            planZoom = 3f;
+            planMitte = new Vector2(spieler.position.x, spieler.position.z);
+        }
+        var m = Mouse.current;
+        if (m == null) return;
+        var roh = m.position.ReadValue();
+        var ort = new Vector2(roh.x, Screen.height - roh.y);
+        float rad = m.scroll.ReadValue().y;
+        if (rad != 0f && Ansicht.Contains(ort)) planZoom = Mathf.Clamp(planZoom * (rad > 0f ? 1.25f : 0.8f), 1f, 8f);
+        if (m.leftButton.wasPressedThisFrame)
+        {
+            if (Planschalter.Contains(ort))
+            {
+                KarteWechseln();
+                return;
+            }
+            letzterOrt = ort;
+        }
+        else if (m.leftButton.isPressed)
+        {
+            var weg = ort - letzterOrt;
+            letzterOrt = ort;
+            planMitte += new Vector2(-weg.x, weg.y) / PlanMassstab();
+        }
+        planMitte = Vector2.Max(plan.ecke, Vector2.Min(plan.ecke + plan.groesse, planMitte));
+    }
+
+    void ZentraleZeichnen()
+    {
+        var ansicht = Ansicht;
+        Beschriften(new Rect(0f, 12f, Screen.width, 44f), "Plan der Zentrale", titelStil, new Color(0.95f, 0.85f, 0.6f));
+        Flaeche(ansicht, new Color(10f / 255f, 16f / 255f, 28f / 255f, 1f));
+        float m = PlanMassstab();
+        var mitte = new Vector2(ansicht.width, ansicht.height) * 0.5f;
+        Vector2 Bild(float x, float z) => mitte + new Vector2((x - planMitte.x) * m, -(z - planMitte.y) * m);
+        GUI.BeginGroup(ansicht);
+        var oben = Bild(plan.ecke.x, plan.ecke.y + plan.groesse.y);
+        if (plan.bild != null) GUI.DrawTexture(new Rect(oben.x, oben.y, plan.groesse.x * m, plan.groesse.y * m), plan.bild, ScaleMode.StretchToFill, false);
+        var anlage = Anlage.Instanz;
+        foreach (var o in plan.orte)
+        {
+            var p = Bild(o.ort.x, o.ort.z);
+            var farbe = new Color(0.75f, 0.85f, 1f);
+            string name = o.name;
+            if (o.rechner > 0)
+            {
+                bool aus = Anlage.Stillgelegt || o.rechner < 3 && anlage != null && anlage.RechnerAus(o.rechner - 1);
+                farbe = aus ? new Color(0.35f, 1f, 0.45f) : new Color(1f, 0.62f, 0.15f);
+                if (aus) name += " (aus)";
+            }
+            else if (o.name == "Wächter")
+            {
+                farbe = new Color(1f, 0.3f, 0.25f);
+                if (anlage != null && anlage.BossBesiegt) continue;
+            }
+            Raute(p, o.rechner > 0 ? 16f : 10f, farbe);
+            Beschriften(new Rect(p.x - 150f, p.y + (o.name == "Kern" ? 10f : -36f), 300f, 24f), name, mitteStil, farbe);
+        }
+        bool drinnen = spieler != null && spieler.position.y > 1000f;
+        if (drinnen)
+        {
+            var p = Bild(spieler.position.x, spieler.position.z);
+            var alt = GUI.matrix;
+            var farbe = GUI.color;
+            GUIUtility.RotateAroundPivot(spieler.eulerAngles.y, p);
+            GUI.color = Color.black;
+            GUI.DrawTexture(new Rect(p.x - 17f, p.y - 17f, 34f, 34f), pfeil);
+            GUI.color = new Color(0.3f, 0.9f, 1f);
+            GUI.DrawTexture(new Rect(p.x - 13f, p.y - 13f, 26f, 26f), pfeil);
+            GUI.color = farbe;
+            GUI.matrix = alt;
+        }
+        GUI.EndGroup();
+        Rahmen(ansicht, new Color(0.95f, 0.85f, 0.6f, 0.9f), 3f);
+        float y = ansicht.yMax + 8f;
+        Beschriften(new Rect(ansicht.x, y, ansicht.width, 26f), drinnen ? "Orange: Rechner läuft   Grün: abgeschaltet   Rot: Wächter mit der Schlüsselkarte" : "Du bist nicht in der Zentrale. Der Eingang ist im Hauptgebäude in der Mitte der Stadt.", textStil, Color.white);
+        Beschriften(new Rect(ansicht.x, y + 28f, ansicht.width, 26f), "Mausrad: Zoom   Ziehen oder [WASD]: verschieben   [F] zu mir   [M]/[Esc] schließen", textStil, new Color(0.8f, 0.85f, 0.9f));
+    }
+
+    void SchalterZeichnen()
+    {
+        if (Zentralplan == null || !Freigeschaltet) return;
+        Flaeche(Planschalter, new Color(0.15f, 0.18f, 0.24f, 1f));
+        Rahmen(Planschalter, new Color(0.95f, 0.85f, 0.6f, 0.9f), 2f);
+        Beschriften(Planschalter, zentrale ? "[Tab] Stadtkarte" : "[Tab] Plan der Zentrale", mitteStil, Color.white);
     }
 
     void Schliessen()
@@ -659,10 +806,16 @@ public class Karte : MonoBehaviour
             if (Time.unscaledTime < keineKarteBis) Beschriften(new Rect(0f, Screen.height * 0.2f, Screen.width, 40f), "Du hast noch keine Karte.", mitteStil, Color.white);
             if (InteraktionsZone.GlobalGesperrt) return;
             Wegweiser();
-            if (Freigeschaltet) GUI.Label(new Rect(Screen.width - 260f, Screen.height - 74f, 240f, 30f), "[M] Karte", ecke);
+            if (Freigeschaltet || Zentralplan != null) GUI.Label(new Rect(Screen.width - 260f, Screen.height - 74f, 240f, 30f), Freigeschaltet ? "[M] Karte" : "[M] Plan der Zentrale", ecke);
             return;
         }
         Flaeche(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, 0.85f));
+        SchalterZeichnen();
+        if (zentrale)
+        {
+            ZentraleZeichnen();
+            return;
+        }
         Beschriften(new Rect(0f, 12f, Screen.width, 44f), dreiD ? "Weltkarte in 3D" : "Weltkarte", titelStil, new Color(0.95f, 0.85f, 0.6f));
         Flaeche(Umschalter, new Color(0.15f, 0.18f, 0.24f, 1f));
         Rahmen(Umschalter, new Color(0.95f, 0.85f, 0.6f, 0.9f), 2f);
@@ -708,7 +861,7 @@ public class Karte : MonoBehaviour
         var teil = Rect.MinMaxRect(Mathf.Max(ganz.xMin, ansicht.xMin), Mathf.Max(ganz.yMin, ansicht.yMin), Mathf.Min(ganz.xMax, ansicht.xMax), Mathf.Min(ganz.yMax, ansicht.yMax));
         if (teil.width <= 0f || teil.height <= 0f) return;
         var uv = new Rect((teil.x - ganz.x) / s, (ganz.yMax - teil.yMax) / s, teil.width / s, teil.height / s);
-        GUI.DrawTextureWithTexCoords(teil, daten.karte, uv, false);
+        GUI.DrawTextureWithTexCoords(teil, Menschenstadt.KartenBild != null ? Menschenstadt.KartenBild : daten.karte, uv, false);
 
         if (daten.regionen == null) return;
         foreach (var r in daten.regionen)
@@ -721,7 +874,7 @@ public class Karte : MonoBehaviour
             Linie(new Rect(k.x, k.yMax - 3f, k.width, 3f), ansicht, farbe);
             Linie(new Rect(k.x, k.y, 3f, k.height), ansicht, farbe);
             Linie(new Rect(k.xMax - 3f, k.y, 3f, k.height), ansicht, farbe);
-            if (zoom < 3f && ansicht.Contains(k.center)) Beschriften(new Rect(k.x - 100f, k.center.y - 20f, k.width + 200f, 40f), r.name, regionStil, r.farbe);
+            if (zoom < 3f && ansicht.Contains(k.center)) Beschriften(new Rect(k.x - 100f, k.center.y - 20f, k.width + 200f, 40f), Menschenstadt.Aktiv != null && r.name == "Slums" ? "Menschenstadt" : r.name, regionStil, r.farbe);
         }
     }
 
@@ -903,7 +1056,7 @@ public class Karte : MonoBehaviour
             GUI.DrawTexture(kreis, SuchRingBild());
             GUI.color = alt;
             if (!Ansicht.Contains(p)) continue;
-            string text = g.gegenstandName == "Schluessel_Tor" ? "Torschlüssel (Metro)" : "Computerschlüssel";
+            string text = g.gegenstandName == "Schluessel_Tor" ? "Torschlüssel (Metro)" : "Computerschlüssel (Scheune)";
             Beschriften(new Rect(p.x - 130f, p.y - 14f, 260f, 28f), text, mitteStil, new Color(1f, 0.9f, 0.4f));
         }
     }

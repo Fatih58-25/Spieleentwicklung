@@ -128,7 +128,7 @@ public class CityDronePatrol : MonoBehaviour
     void Update()
     {
         float dt = Time.deltaTime;
-        if (dt <= 0f || stopped) return;
+        if (dt <= 0f || stopped || Anlage.Stillgelegt) return;
 
         // Hasar alma / durdurma: yerinde sonumle, hover ve egilme devam etsin
         if (pausedTimer > 0f)

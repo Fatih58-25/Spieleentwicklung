@@ -23,7 +23,7 @@ public class Gespraech : MonoBehaviour
     public IEnumerator Sage(string wer, string text)
     {
         sprecher = wer;
-        satz = text;
+        satz = SpielerWahl.Einsetzen(text);
         wahl = null;
         sichtbar = true;
         zurufBis = 0f;
@@ -36,7 +36,7 @@ public class Gespraech : MonoBehaviour
     public IEnumerator Waehle(string wer, string text, params string[] moeglich)
     {
         sprecher = wer;
-        satz = text;
+        satz = SpielerWahl.Einsetzen(text);
         wahl = moeglich;
         gewaehlt = -1;
         sichtbar = true;
@@ -69,7 +69,7 @@ public class Gespraech : MonoBehaviour
     public void Zuruf(string wer, string text, float sekunden)
     {
         zurufSprecher = wer;
-        zuruf = text;
+        zuruf = SpielerWahl.Einsetzen(text);
         zurufBis = Time.time + sekunden;
     }
 
@@ -131,7 +131,7 @@ public class Gespraech : MonoBehaviour
         {
             Flaeche(r, new Color(0.05f, 0.05f, 0.07f, 0.85f));
             nameStil.normal.textColor = sprecher == "Du" ? new Color(0.55f, 0.85f, 1f) : new Color(0.95f, 0.82f, 0.45f);
-            GUI.Label(new Rect(r.x + 28f * s, r.y + 14f * s, b - 56f * s, 34f * s), sprecher, nameStil);
+            GUI.Label(new Rect(r.x + 28f * s, r.y + 14f * s, b - 56f * s, 34f * s), sprecher == "Du" ? SpielerWahl.Name : sprecher, nameStil);
             GUI.Label(new Rect(r.x + 28f * s, r.y + 56f * s, b - 56f * s, 120f * s), satz, textStil);
             if (wahl == null) GUI.Label(new Rect(r.x, r.y, b - 16f * s, r.height - 10f * s), "[" + Tasten.Anzeige(Tasten.Aktion.Interagieren) + "] / Klick: weiter", hinweis);
             else
@@ -145,7 +145,7 @@ public class Gespraech : MonoBehaviour
         else if (Time.time < zurufBis)
         {
             var z = new Rect(r.x, Screen.height - 230f * s, b, 100f * s);
-            var text = string.IsNullOrEmpty(zurufSprecher) ? zuruf : zurufSprecher + ": " + zuruf;
+            var text = string.IsNullOrEmpty(zurufSprecher) ? zuruf : (zurufSprecher == "Du" ? SpielerWahl.Name : zurufSprecher) + ": " + zuruf;
             textStil.alignment = TextAnchor.MiddleCenter;
             textStil.normal.textColor = Color.black;
             GUI.Label(new Rect(z.x + 2f, z.y + 2f, z.width, z.height), text, textStil);

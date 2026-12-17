@@ -69,13 +69,13 @@ public class Freund : InteraktionsZone
         if (!begruesst)
         {
             begruesst = true;
-            Meldung(vorname + ": Hey, schön dich zu sehen! Drück nochmal " + Tasten.Anzeige(Tasten.Aktion.Interagieren) + ", dann komme ich mit.", 3.5f);
+            Meldung(vorname + ": Hey " + SpielerWahl.Name + ", schön dich zu sehen! Drück nochmal " + Tasten.Anzeige(Tasten.Aktion.Interagieren) + ", dann komme ich mit.", 3.5f);
             return;
         }
         Folgt = !Folgt;
         spur.Clear();
         fest = 0f;
-        Meldung(Folgt ? vorname + ": Klar, ich bleibe bei dir!" : vorname + ": Alles klar, ich warte hier.", 3f);
+        Meldung(Folgt ? vorname + ": Klar, " + SpielerWahl.Name + ", ich bleibe bei dir!" : vorname + ": Alles klar, ich warte hier.", 3f);
     }
 
     protected override void Update()

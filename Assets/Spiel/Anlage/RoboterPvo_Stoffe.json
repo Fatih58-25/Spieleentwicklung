@@ -1,0 +1,361 @@
+{
+ "stoffe": [
+  {
+   "name": "RoboterPvo__Kamuflage",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_0.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__DarkBlestyshka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_3_1.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__BlackMetall",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_6_2.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__LightBlestyashka",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_9_3.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__RoketMetalW",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_12_4.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__SolidKamuflage",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_15_5.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__Rubber",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_18_6.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__ZadnieFanari",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_21_7.jpg",
+   "licht": [
+    0.141170471906662,
+    0.008202822878956795,
+    0.008202822878956795
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__BlackMetall_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_24_8.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__Kamuflage_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_27_9.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__DarkBlestyshka_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_30_10.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__SolidKamuflage_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_33_11.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__Fara",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_36_12.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__Yashik",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_39_13.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__Rubber_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_42_14.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__LightBlestyashka_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_45_15.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__Glass",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_48_16.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__RedEmissive",
+   "farbe": [
+    0.1861329972743988,
+    0.7107130289077759,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    0.14729182691992104,
+    0.7840581009194452,
+    0.8309444148046836
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.13542383909225464
+  },
+  {
+   "name": "RoboterPvo__GrenEmissive",
+   "farbe": [
+    0.7464858889579773,
+    0.7579697370529175,
+    0.03678496181964874,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    0.6497907127752356,
+    0.6579589976931643,
+    0.07895190907638128
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.04852575063705444
+  },
+  {
+   "name": "RoboterPvo__GunMetal",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_50_17.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__RoketMetalR",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_53_18.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__RoketMetalW_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_56_19.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterPvo__Remni",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_59_20.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  }
+ ]
+}

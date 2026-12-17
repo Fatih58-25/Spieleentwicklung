@@ -41,7 +41,7 @@ public class BriefLesen : InteraktionsZone
     protected override void Interagieren()
     {
         genommen = true;
-        Inventar.Hinzufuegen("Brief", "Brief von Opa", "Ein Brief von deinem Opa. Lies ihn mit der linken Maustaste.", GegenstandArt.Brief, null, titel, text);
+        Inventar.Hinzufuegen("Brief", "Brief von Opa", "Ein Brief von deinem Opa. Lies ihn mit der linken Maustaste.", GegenstandArt.Brief, null, titel, text.Replace("lieber Enkel", SpielerWahl.Je("lieber Enkel", "liebe Enkelin") + " " + SpielerWahl.Name).Replace("der Nächste,", SpielerWahl.Je("der Nächste,", "die Nächste,")));
         if (objekt == null && transform.parent != null)
         {
             var geschwister = transform.parent.Find("Paket_Brief");

@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class Geschichte : MonoBehaviour
 {
-    public enum Schritt { Aufwachen, Tuer, Besuch, FolgeKai, Treffen, ErstSchlafen, Treffpunkt, Heimweg, KaiStirbt, Trauer, Klopfen, Kiste, Ring, Gefuehl, Bukanier, Sparring, Schluessel, Belohnung, Ende }
+    public enum Schritt { Aufwachen, Tuer, Besuch, FolgeKai, Treffen, ErstSchlafen, Treffpunkt, Heimweg, KaiStirbt, Trauer, Klopfen, Kiste, Ring, Gefuehl, Buccaneer, Sparring, Schluessel, Belohnung, Ende }
 
     static readonly string[] missionen =
     {
@@ -13,7 +13,7 @@ public class Geschichte : MonoBehaviour
         "Geh zum Treffpunkt (X auf der Karte)", "Geh nach Hause", "Sprich mit Kai", "Geh ins Haus und ruh dich aus",
         "Sieh an der Tür nach", "Geh zur Stelle mit dem roten X", "Zieh den Ring an (Inventar)", "Folge deinem Gefühl",
         "Sprich mit den Fremden", "Besiege Tenzin im Sparring", "Finde die zwei Schlüssel und kehre ins Lager zurück", "Nimm die Rüstung",
-        "Erkunde die Stadt (Fortsetzung folgt)"
+        "Finde die Zentrale unter der Stadt (Karte)"
     };
 
     const string Ich = "Du";
@@ -48,6 +48,8 @@ public class Geschichte : MonoBehaviour
 
     [Header("Rebellen")]
     public GameObject rebellenGruppe;
+    public Schlacht schlacht;
+    public Transform falk;
     public NpcFigur mira;
     public NpcFigur tarek;
 
@@ -59,7 +61,7 @@ public class Geschichte : MonoBehaviour
     public Animator truheAnimator;
     public StoryZone truheZone;
     public GameObject truheInhalt;
-    public GameObject bukanierGruppe;
+    public GameObject buccaneerGruppe;
     public NpcFigur rurik;
     public NpcFigur sela;
     public NpcFigur schmied;
@@ -68,6 +70,7 @@ public class Geschichte : MonoBehaviour
     public StoryZone sparringZone;
     public StoryZone redeZone;
     public RuestungsStaender staender;
+    public GameObject hologrammVorlage;
     public Motorrad motorrad;
 
     [Header("Kartenzeichen")]
@@ -97,7 +100,16 @@ public class Geschichte : MonoBehaviour
         }
     }
 
-    public static string MissionsText => Instanz == null || Instanz.FreiesSpiel ? null : "Tag " + Instanz.Tag + "  ·  Mission: " + Instanz.Mission;
+    public static string MissionsText
+    {
+        get
+        {
+            if (Instanz == null) return null;
+            var zentrale = Anlage.Ziel;
+            if (zentrale != null) return "Mission: " + zentrale;
+            return Instanz.FreiesSpiel ? null : "Tag " + Instanz.Tag + "  ·  Mission: " + Instanz.Mission;
+        }
+    }
 
     public Schritt Aktuell => schritt;
     public int Tag { get; private set; } = 1;
@@ -142,6 +154,14 @@ public class Geschichte : MonoBehaviour
     float gefuehl;
     bool zeigtSkizze;
     bool zeigtBrief;
+    bool hologrammWunsch;
+    bool holoLaeuft;
+    int holoWahl;
+    int figurWahl;
+    int welt;
+    bool baut;
+    bool nameFertig;
+    string eingabe = "";
     float overlaySeit;
     bool overlayZu;
     Vector2 rollen;
@@ -161,14 +181,14 @@ public class Geschichte : MonoBehaviour
     Quaternion rurikDreh, selaDreh;
 
     public const string BriefTitelText = "Ein Brief von Opa";
-    public const string BriefText =
-        "Mein Sohn, mein geliebter Enkel,\n\n" +
+    public static string BriefText =>
+        SpielerWahl.Je("Mein Junge, mein geliebter Enkel ", "Mein Kind, meine geliebte Enkelin ") + SpielerWahl.Name + ",\n\n" +
         "wenn du diesen Brief liest, bin ich wahrscheinlich gestorben. Verzeih mir, dass ich dir das alles nicht selbst erzählen konnte.\n\n" +
-        "Ich habe dich aufwachsen sehen und jeden Tag überlegt, ob ich dir die Wahrheit sagen soll. Solange du nichts wusstest, haben dich die Maschinen für einen gewöhnlichen Jungen gehalten. Dein Nichtwissen war dein Schutz, und mein Schweigen war meine Angst.\n\n" +
+        "Ich habe dich aufwachsen sehen und jeden Tag überlegt, ob ich dir die Wahrheit sagen soll. Solange du nichts wusstest, haben dich die Maschinen für " + SpielerWahl.Je("einen gewöhnlichen Jungen", "ein gewöhnliches Mädchen") + " gehalten. Dein Nichtwissen war dein Schutz, und mein Schweigen war meine Angst.\n\n" +
         "Als die Maschinen die Stadt übernahmen, habe ich gekämpft. Ich habe Freunde verloren, gute Menschen, die an mich geglaubt haben. Jahrelang habe ich mich versteckt und auf jemanden gewartet, der stärker ist als ich.\n\n" +
         "Dieses Schwert hat mich durch viele Nächte begleitet. Jetzt gehört es dir.\n\n" +
         "In der Kiste liegt außerdem ein alter Schlüssel. Er öffnet die Tore der Stadt. Hinter diesen Toren steht der Supercomputer, der alle Maschinen kontrolliert. Du musst ihn finden und abschalten, dann sind die Maschinen machtlos.\n\n" +
-        "Hör mir gut zu: Du bist kein gewöhnlicher Mensch. Vielleicht hast du es schon immer gewusst, vielleicht war es dir auch nicht bewusst, aber du bist der letzte Nachfahre eines besonderen Volkes. Wir sind Lunaria und besitzen übermenschliche Kräfte. Der Ring kanalisiert die Kräfte, die in dir schlummern, und mit diesen Kräften kannst du die Menschheit endlich aus der Tyrannei der Maschinen befreien.\n\n" +
+        "Hör mir gut zu: Du bist kein gewöhnlicher Mensch. Vielleicht hast du es schon immer gewusst, vielleicht war es dir auch nicht bewusst, aber du bist " + SpielerWahl.Je("der letzte Nachfahre", "die letzte Nachfahrin") + " eines besonderen Volkes. Wir sind Lunaria und besitzen übermenschliche Kräfte. Der Ring kanalisiert die Kräfte, die in dir schlummern, und mit diesen Kräften kannst du die Menschheit endlich aus der Tyrannei der Maschinen befreien.\n\n" +
         "Ich habe es leider nicht geschafft.\n\n" +
         "Dein Opa";
 
@@ -226,7 +246,7 @@ public class Geschichte : MonoBehaviour
         verletzt = kaiFigur.gameObject.AddComponent<Verletzt>();
         verletzt.figur = kaiFigur;
         verletzt.enabled = false;
-        if (bukanierGruppe != null) bukanierGruppe.SetActive(false);
+        if (buccaneerGruppe != null) buccaneerGruppe.SetActive(false);
         if (truhe != null) truhe.SetActive(false);
         umschlag.SetActive(false);
         tageslicht.SetActive(false);
@@ -259,11 +279,22 @@ public class Geschichte : MonoBehaviour
     {
         waehlt = true;
         wahl = 0;
+        figurWahl = 0;
+        welt = 0;
+        baut = false;
+        bool mitStadt = Menschenstadt.Vorhanden;
+        nameFertig = false;
+        eingabe = SpielerWahl.Gespeichert;
+        var frau = bewegung.GetComponent<FrauFigur>();
         InteraktionsZone.GlobalGesperrt = true;
         Time.timeScale = 0f;
         bool bewegungWarAn = bewegung.enabled;
         bool kameraWarAn = tps != null && tps.enabled;
+        bool faehigkeitenWarAn = faehigkeiten.enabled;
+        bool animationenWarAn = animationen != null && animationen.enabled;
         bewegung.enabled = false;
+        faehigkeiten.enabled = false;
+        if (animationen != null) animationen.enabled = false;
         if (tps != null) tps.enabled = false;
         while (wahl == 0)
         {
@@ -271,12 +302,40 @@ public class Geschichte : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             var k = Keyboard.current;
-            if (k != null && (k.digit1Key.wasPressedThisFrame || k.numpad1Key.wasPressedThisFrame)) wahl = 1;
-            else if (k != null && (k.digit2Key.wasPressedThisFrame || k.numpad2Key.wasPressedThisFrame)) wahl = 2;
+            int taste = 0;
+            if (k != null && (k.digit1Key.wasPressedThisFrame || k.numpad1Key.wasPressedThisFrame)) taste = 1;
+            else if (k != null && (k.digit2Key.wasPressedThisFrame || k.numpad2Key.wasPressedThisFrame)) taste = 2;
+            Tasten.Schreibt = true;
+            if (k != null && k.escapeKey.wasPressedThisFrame) Zurueck();
+            else if (frau != null && figurWahl == 0)
+            {
+                if (taste != 0) figurWahl = taste;
+            }
+            else if (!nameFertig)
+            {
+                if (k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)) NameBestaetigen();
+            }
+            else if (mitStadt && welt == 0) welt = taste;
+            else if (taste != 0) wahl = taste;
             yield return null;
+        }
+        Tasten.Schreibt = false;
+        if (welt == 2)
+        {
+            baut = true;
+            yield return null;
+            yield return null;
+            var stadt = Menschenstadt.Bauen();
+            if (stadt != null) stadt.Uebernehmen();
+            yield return null;
+            baut = false;
+            Time.timeScale = 0f;
         }
         FreiesSpiel = wahl == 2;
         waehlt = false;
+        faehigkeiten.enabled = faehigkeitenWarAn;
+        if (animationen != null) animationen.enabled = animationenWarAn;
+        if (SpielerWahl.Weiblich && frau != null) frau.Anlegen();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         bewegung.enabled = bewegungWarAn;
@@ -310,7 +369,7 @@ public class Geschichte : MonoBehaviour
         LagerZeigen();
         if (staender != null) staender.gesperrt = false;
         if (motorrad != null) motorrad.Frei = true;
-        gespraech.Zuruf("", "Freies Spielen: Die Stadt gehört dir. Rüstung und Motorrad warten bei den Bukaniern, die Karte öffnest du mit [M].", 8f);
+        gespraech.Zuruf("", "Freies Spielen: Die Stadt gehört dir. Rüstung und Motorrad warten bei den Buccaneers, die Karte öffnest du mit [M].", 8f);
     }
 
     void AuswahlZeichnen()
@@ -326,6 +385,34 @@ public class Geschichte : MonoBehaviour
         float breit = 620f * s;
         float x = (Screen.width - breit) / 2f;
         float y = Screen.height * 0.22f;
+        var frau = bewegung != null ? bewegung.GetComponent<FrauFigur>() : null;
+        if (frau != null && figurWahl == 0)
+        {
+            FigurZeichnen(frau, s, kopf, taste);
+            return;
+        }
+        if (!nameFertig)
+        {
+            NameZeichnen(s, x, y, breit, kopf, zeile, taste);
+            return;
+        }
+        if (baut)
+        {
+            GUI.Label(new Rect(0f, Screen.height * 0.42f, Screen.width, 80f * s), "Die Stadt wird gebaut ...", kopf);
+            return;
+        }
+        if (welt == 0 && Menschenstadt.Vorhanden)
+        {
+            GUI.Label(new Rect(x - 200f * s, y, breit + 400f * s, 80f * s), "Wo willst du leben?", kopf);
+            y += 140f * s;
+            if (GUI.Button(new Rect(x, y, breit, 90f * s), "[1]  Die Slums", taste)) welt = 1;
+            GUI.Label(new Rect(x - 100f * s, y + 94f * s, breit + 200f * s, 40f * s), "Die Welt wie bisher", zeile);
+            y += 180f * s;
+            if (GUI.Button(new Rect(x, y, breit, 90f * s), "[2]  Menschliche Stadt", taste)) welt = 2;
+            GUI.Label(new Rect(x - 100f * s, y + 94f * s, breit + 200f * s, 40f * s), "Gassen, Plätze und Häuser, so weit man sieht", zeile);
+            ZurueckKnopf(x, y + 170f * s, breit, s, taste);
+            return;
+        }
         GUI.Label(new Rect(x - 200f * s, y, breit + 400f * s, 80f * s), "Wie willst du spielen?", kopf);
         y += 140f * s;
         if (GUI.Button(new Rect(x, y, breit, 90f * s), "[1]  Story Mode", taste)) wahl = 1;
@@ -333,12 +420,75 @@ public class Geschichte : MonoBehaviour
         y += 180f * s;
         if (GUI.Button(new Rect(x, y, breit, 90f * s), "[2]  Freies Spielen", taste)) wahl = 2;
         GUI.Label(new Rect(x, y + 94f * s, breit, 40f * s), "Alles offen, keine Missionen", zeile);
+        ZurueckKnopf(x, y + 170f * s, breit, s, taste);
+    }
+
+    void ZurueckKnopf(float x, float y, float breit, float s, GUIStyle taste)
+    {
+        if (GUI.Button(new Rect(x + breit * 0.2f, y, breit * 0.6f, 64f * s), "[Esc]  Zurück", taste)) Zurueck();
+    }
+
+    void Zurueck()
+    {
+        if (!nameFertig)
+        {
+            if (bewegung != null && bewegung.GetComponent<FrauFigur>() != null) figurWahl = 0;
+        }
+        else if (Menschenstadt.Vorhanden && welt != 0) welt = 0;
+        else nameFertig = false;
+    }
+
+    void FigurZeichnen(FrauFigur frau, float s, GUIStyle kopf, GUIStyle taste)
+    {
+        GUI.Label(new Rect(0f, 90f * s, Screen.width, 80f * s), "Wen willst du spielen?", kopf);
+        float breit = 440f * s, hoch = 660f * s, luecke = 90f * s;
+        float x = Screen.width / 2f - breit - luecke / 2f;
+        float y = 210f * s;
+        for (int i = 0; i < 2; i++)
+        {
+            var feld = new Rect(x + i * (breit + luecke), y, breit, hoch);
+            Flaeche(feld, new Color(0.09f, 0.11f, 0.16f));
+            var bild = i == 0 ? frau.bildMann : frau.bildFrau;
+            if (bild != null) GUI.DrawTexture(feld, bild, ScaleMode.ScaleToFit);
+            bool geklickt = GUI.Button(feld, GUIContent.none, GUIStyle.none);
+            if (GUI.Button(new Rect(feld.x, feld.yMax + 16f * s, breit, 80f * s), i == 0 ? "[1]  Mann" : "[2]  Frau", taste) || geklickt) figurWahl = i + 1;
+        }
+    }
+
+    void NameZeichnen(float s, float x, float y, float breit, GUIStyle kopf, GUIStyle zeile, GUIStyle taste)
+    {
+        SpielerWahl.Weiblich = figurWahl == 2;
+        var e = Event.current;
+        if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter || e.character == '\n'))
+        {
+            e.Use();
+            NameBestaetigen();
+            return;
+        }
+        GUI.Label(new Rect(x - 200f * s, y, breit + 400f * s, 80f * s), "Wie heißt du?", kopf);
+        y += 140f * s;
+        var feld = new GUIStyle(GUI.skin.textField) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.RoundToInt(40f * s), fontStyle = FontStyle.Bold };
+        GUI.SetNextControlName("name");
+        eingabe = GUI.TextField(new Rect(x, y, breit, 90f * s), eingabe, SpielerWahl.Laenge, feld);
+        GUI.FocusControl("name");
+        GUI.Label(new Rect(x, y + 100f * s, breit, 40f * s), "So werden dich alle ansprechen", zeile);
+        y += 190f * s;
+        if (GUI.Button(new Rect(x, y, breit, 90f * s), "[Enter]  Weiter", taste)) NameBestaetigen();
+        if (bewegung != null && bewegung.GetComponent<FrauFigur>() != null) ZurueckKnopf(x, y + 110f * s, breit, s, taste);
+    }
+
+    void NameBestaetigen()
+    {
+        if (nameFertig) return;
+        SpielerWahl.Weiblich = figurWahl == 2;
+        SpielerWahl.Benennen(eingabe);
+        nameFertig = true;
     }
 
     public void Wechsle(Schritt neu)
     {
         schritt = neu;
-        if (neu != Schritt.Aufwachen && neu != Schritt.Besuch && neu != Schritt.Treffen && neu != Schritt.KaiStirbt && neu != Schritt.Bukanier)
+        if (neu != Schritt.Aufwachen && neu != Schritt.Besuch && neu != Schritt.Treffen && neu != Schritt.KaiStirbt && neu != Schritt.Buccaneer)
         {
             banner = "Neue Mission: " + Mission;
             bannerBis = Time.time + 4f;
@@ -416,7 +566,7 @@ public class Geschichte : MonoBehaviour
                 Weiser(zielGefuehl.titel);
                 StartCoroutine(Fuehlen());
                 break;
-            case Schritt.Bukanier:
+            case Schritt.Buccaneer:
                 LagerZeigen();
                 zielGefuehl.enabled = false;
                 Weiser("");
@@ -436,6 +586,7 @@ public class Geschichte : MonoBehaviour
                 break;
             case Schritt.Ende:
                 LagerZeigen();
+                Weiser("Zentrale");
                 schwertStumpf = false;
                 motorrad.Frei = true;
                 break;
@@ -507,8 +658,8 @@ public class Geschichte : MonoBehaviour
 
     void LagerZeigen()
     {
-        bukanierGruppe.SetActive(true);
-        if (staender != null) staender.gameObject.SetActive(true);
+        buccaneerGruppe.SetActive(true);
+        if (staender != null) staender.gameObject.SetActive(FreiesSpiel || schritt >= Schritt.Belohnung);
         if (motorrad != null) motorrad.gameObject.SetActive(true);
     }
 
@@ -848,9 +999,9 @@ public class Geschichte : MonoBehaviour
             Rahme(kaiFigur.Kopf);
             yield return null;
         }
-        yield return Sagt(kaiFigur, "Kai", "Na endlich! Ich klopfe seit einer Ewigkeit.");
+        yield return Sagt(kaiFigur, "Kai", "Na endlich, {name}! Ich klopfe seit einer Ewigkeit.");
         kaiFigur.Lache(3.2f);
-        yield return Sagt(kaiFigur, "Kai", "Hahaha! Sieh dich an! Du hast geschlafen wie ein Stein. Es ist schon Mittag!");
+        yield return Sagt(kaiFigur, "Kai", "Hahaha! Sieh dich an, {name}! Du hast geschlafen wie ein Stein. Es ist schon Mittag!");
         yield return gespraech.Sage(Ich, "Ich hatte einen merkwürdigen Traum.");
         yield return Sagt(kaiFigur, "Kai", "Ach ja? Wovon hast du geträumt?");
         yield return gespraech.Sage(Ich, "Ach, nicht so wichtig. Aber warum bist du hier?");
@@ -879,7 +1030,7 @@ public class Geschichte : MonoBehaviour
         {
             if (abstand > 40f) return;
             unterwegs = true;
-            gespraech.Zuruf("Kai", "Komm, hier lang. Bleib dicht bei mir.", 4f);
+            gespraech.Zuruf("Kai", "Komm, {name}, hier lang. Bleib dicht bei mir.", 4f);
             festSeit = Time.time;
             festOrt = kaiFigur.transform.position;
         }
@@ -893,7 +1044,7 @@ public class Geschichte : MonoBehaviour
             if (Time.time >= rufAb)
             {
                 rufAb = Time.time + 7f;
-                gespraech.Zuruf("Kai", "Komm schon! Ich warte hier auf dich.", 3f);
+                gespraech.Zuruf("Kai", "Komm schon, {name}! Ich warte hier auf dich.", 3f);
             }
             return;
         }
@@ -947,12 +1098,19 @@ public class Geschichte : MonoBehaviour
         FilmStart(true);
         var mitte = rebellenGruppe.transform.position;
         kaiFigur.Bleib();
-        yield return Sagt(mira, "Mira", "Da seid ihr ja. Kommt ran, wir haben nicht viel Zeit.");
+        yield return Sagt(mira, "Mira", "Da seid ihr ja, Kai und {name}. Kommt ran, wir haben nicht viel Zeit.");
         yield return Sagt(tarek, "Tarek", "Letzte Woche haben die Maschinen wieder drei von uns geholt. So geht es nicht weiter.");
         yield return Sagt(mira, "Mira", "Darum schlagen wir zurück. Der Kampf gegen die Roboter ist morgen.");
+        if (falk != null)
+        {
+            var falkKopf = falk.position + Vector3.up * 1.62f;
+            filmOrt = falkKopf + falk.forward * 1.15f + falk.right * 0.7f + Vector3.up * 0.1f;
+            filmDreh = Quaternion.LookRotation(falkKopf - Vector3.up * 0.15f - filmOrt);
+            yield return gespraech.Sage("Falk", "Du bist also {name}. Meine Leute und ich stehen morgen mit euch da draußen. Wir haben Gewehre und genug Wut.");
+        }
         yield return gespraech.Sage(Ich, "Morgen schon? Und wo?");
         yield return Sagt(mira, "Mira", "Wir sammeln uns draußen vor dem Südtor. Wer mitkämpft, ist morgen dort.");
-        yield return Sagt(kaiFigur, "Kai", "Du hast noch nichts, womit du dich wehren kannst. Hier, nimm die.");
+        yield return Sagt(kaiFigur, "Kai", "{name}, du hast noch nichts, womit du dich wehren kannst. Hier, nimm die.");
         GegenstandStange();
         yield return Sagt(kaiFigur, "Kai", "Eine Eisenstange. Nicht schön, aber sie tut weh. Mit [" + Tasten.Anzeige(Tasten.Aktion.Schwert) + "] ziehst du sie, mit der linken Maustaste schlägst du zu.");
         Rahme(kaiFigur.Kopf);
@@ -960,7 +1118,7 @@ public class Geschichte : MonoBehaviour
         yield return gespraech.Sage(Ich, "Nein, noch nicht.");
         yield return Sagt(kaiFigur, "Kai", "Dann nimm meine. Klar siehst du darauf nur, wo du schon gewesen bist. Den Rest kannst du auf der Karte ein- und ausblenden.");
         yield return Sagt(kaiFigur, "Kai", "Den Treffpunkt habe ich dir mit einem X markiert. Sieh nach mit [" + Tasten.Anzeige(Tasten.Aktion.Karte) + "].");
-        yield return Sagt(mira, "Mira", "Geh nach Hause und schlaf dich aus. Morgen wird ein harter Tag.");
+        yield return Sagt(mira, "Mira", "Geh nach Hause und schlaf dich aus, {name}. Morgen wird ein harter Tag.");
         FilmEnde();
         Abschliessen();
     }
@@ -968,9 +1126,20 @@ public class Geschichte : MonoBehaviour
     IEnumerator Niemand()
     {
         laeuftSzene = true;
-        FilmStart(false);
+        FilmStart(schlacht != null);
         yield return gespraech.Sage(Ich, "Hier ist niemand ...");
         yield return gespraech.Sage(Ich, "Keine Mira, kein Tarek, kein Kai. Bin ich zu früh? Oder zu spät?");
+        if (schlacht != null)
+        {
+            yield return gespraech.Sage(Ich, "Warte ... das sind Schüsse!");
+            yield return schlacht.Ablauf(gespraech, (ort, blick) =>
+            {
+                filmOrt = ort;
+                filmDreh = Quaternion.LookRotation(blick - ort);
+                cam.transform.SetPositionAndRotation(filmOrt, filmDreh);
+            });
+            yield return gespraech.Sage(Ich, "Falk und seine Leute ... sie hatten keine Chance. Wieder so viele Seelen, die von uns gegangen sind.");
+        }
         yield return gespraech.Sage(Ich, "Ich gehe besser nach Hause.");
         FilmEnde();
         laeuftSzene = false;
@@ -983,7 +1152,7 @@ public class Geschichte : MonoBehaviour
         kaiFigur.Blicke(spieler.position);
         Rahme(kaiFigur.Kopf);
         yield return gespraech.Sage(Ich, "Kai?! Was ist passiert? Du blutest ... dein Arm!");
-        yield return Sagt(kaiFigur, "Kai", "Wo warst du so lange?");
+        yield return Sagt(kaiFigur, "Kai", "{name} ... wo warst du so lange?");
         yield return Sagt(kaiFigur, "Kai", "Wir hätten deine Hilfe gebrauchen können ... wir waren absolut chancenlos.");
         kaiFigur.Sterben();
         for (float t = 0f; t < 2.6f; t += Time.deltaTime)
@@ -1091,6 +1260,138 @@ public class Geschichte : MonoBehaviour
         Cursor.visible = false;
         zeigtBrief = false;
         FilmEnde();
+        if (hologrammWunsch)
+        {
+            hologrammWunsch = false;
+            yield return Hologramm();
+        }
+    }
+
+    public void SzeneStarten()
+    {
+        FilmStart(true);
+    }
+
+    public void SzeneBlick(Vector3 ort, Vector3 ziel, bool sofort)
+    {
+        filmOrt = ort;
+        filmDreh = Quaternion.LookRotation(ziel - ort);
+        if (sofort && cam != null) cam.transform.SetPositionAndRotation(filmOrt, filmDreh);
+    }
+
+    public void SzeneBeenden()
+    {
+        FilmEnde();
+    }
+
+    public bool HologrammMoeglich => Bereit && hologrammVorlage != null && !imFilm && !laeuftSzene;
+
+    public void HologrammAnsehen()
+    {
+        if (HologrammMoeglich) StartCoroutine(HologrammAllein());
+    }
+
+    IEnumerator HologrammAllein()
+    {
+        laeuftSzene = true;
+        yield return Hologramm();
+        laeuftSzene = false;
+    }
+
+    IEnumerator Hologramm()
+    {
+        if (hologrammVorlage == null) yield break;
+        var vorn = spieler.forward;
+        vorn.y = 0f;
+        vorn.Normalize();
+        foreach (float w in new[] { 0f, 45f, -45f, 90f, -90f, 135f, -135f, 180f })
+        {
+            var richtung = Quaternion.Euler(0f, w, 0f) * vorn;
+            if (Physics.Raycast(spieler.position + Vector3.up * 1.1f, richtung, 3f, ~(1 << 2), QueryTriggerInteraction.Ignore)) continue;
+            vorn = richtung;
+            break;
+        }
+        var ort = spieler.position + vorn * 2.2f;
+        if (Physics.Raycast(ort + Vector3.up * 1.5f, Vector3.down, out var boden, 4f, ~(1 << 2), QueryTriggerInteraction.Ignore)) ort.y = boden.point.y;
+        var geraet = Instantiate(hologrammVorlage, ort, Quaternion.LookRotation(-vorn));
+        geraet.SetActive(true);
+        var bild = geraet.GetComponent<BriefHologramm>();
+        FilmStart(true);
+        var blick = ort + Vector3.up * 1.45f;
+        var platz = ort - vorn * 2.5f + Vector3.Cross(Vector3.up, vorn) * 0.8f + Vector3.up * 1.95f;
+        var hin = platz - blick;
+        if (Physics.Raycast(blick + hin.normalized * 0.8f, hin.normalized, out var wand, hin.magnitude - 0.8f, ~(1 << 2), QueryTriggerInteraction.Ignore) && !wand.transform.IsChildOf(spieler))
+            platz = blick + hin.normalized * (0.65f + wand.distance);
+        SzeneBlick(platz, blick, true);
+        var sperre = Cursor.lockState;
+        bool zeigerAn = Cursor.visible;
+        holoWahl = 0;
+        holoLaeuft = true;
+        for (float t = 0f; t < 1.2f && holoWahl == 0; t += Time.deltaTime)
+        {
+            HoloTasten();
+            yield return null;
+        }
+        foreach (var teil in BriefTeile())
+        {
+            if (holoWahl != 0) break;
+            var satz = gespraech.Sage("Opa (Hologramm)", teil);
+            while (holoWahl == 0)
+            {
+                HoloTasten();
+                if (holoWahl != 0 || !satz.MoveNext()) break;
+                yield return satz.Current;
+            }
+        }
+        gespraech.Abbrechen();
+        holoLaeuft = false;
+        Cursor.lockState = sperre;
+        Cursor.visible = zeigerAn;
+        bild.aufbau = 0f;
+        yield return new WaitForSeconds(holoWahl == 0 ? 1.2f : 0.35f);
+        Destroy(geraet);
+        FilmEnde();
+        if (holoWahl == 1) yield return BriefZeigen();
+    }
+
+    static Rect HoloKnopf(int nr)
+    {
+        float s = Screen.height / 1080f;
+        return new Rect(Screen.width - 340f * s, (40f + nr * 76f) * s, 300f * s, 62f * s);
+    }
+
+    void HoloTasten()
+    {
+        if (Time.timeScale <= 0f) return;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        var k = Keyboard.current;
+        var m = Mouse.current;
+        var ort = m != null ? m.position.ReadValue() : Vector2.zero;
+        ort.y = Screen.height - ort.y;
+        bool klick = m != null && m.leftButton.wasPressedThisFrame;
+        if (k != null && k.bKey.wasPressedThisFrame || klick && HoloKnopf(0).Contains(ort)) holoWahl = 1;
+        else if (k != null && k.xKey.wasPressedThisFrame || klick && HoloKnopf(1).Contains(ort)) holoWahl = 2;
+    }
+
+    static List<string> BriefTeile()
+    {
+        var teile = new List<string>();
+        foreach (var absatz in BriefText.Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries))
+        {
+            var stueck = "";
+            foreach (var satz in System.Text.RegularExpressions.Regex.Split(absatz, @"(?<=[.!?])\s+"))
+            {
+                if (stueck.Length > 0 && stueck.Length + satz.Length > 170)
+                {
+                    teile.Add(stueck);
+                    stueck = "";
+                }
+                stueck = stueck.Length == 0 ? satz : stueck + " " + satz;
+            }
+            if (stueck.Length > 0) teile.Add(stueck);
+        }
+        return teile;
     }
 
     IEnumerator Truhe()
@@ -1131,12 +1432,12 @@ public class Geschichte : MonoBehaviour
         yield return new WaitForSeconds(3.4f);
         Rahme(sela.Kopf, true);
         yield return Schwarz(0f, 0.9f);
-        yield return gespraech.Sage(Ich, "Woher kennt ihr den Ring?");
-        yield return Sagt(sela, FrauName, "Wir sind aus dem Volk der Bukanier. Unsere Vorfahren waren einst sehr eng mit den euren vertraut.");
+        yield return gespraech.Sage(Ich, "Ich heiße {name}. Woher kennt ihr den Ring?");
+        yield return Sagt(sela, FrauName, "Wir sind aus dem Volk der Buccaneers. Unsere Vorfahren waren einst sehr eng mit den euren vertraut.");
         if (schmied != null)
         {
             yield return Sagt(rurik, MeisterName, "Dort hinten am Amboss arbeitet unser Schmied, Meister Orm. Er ist der Dritte in unserem Bund.");
-            yield return Sagt(schmied, SchmiedName, "Willkommen, Junge. Verzeih, wenn ich nicht aufstehe: Das Eisen wird nicht von allein heiß.");
+            yield return Sagt(schmied, SchmiedName, "Willkommen, {name}. Verzeih, wenn ich nicht aufstehe: Das Eisen wird nicht von allein heiß.");
         }
         if (repo != null)
         {
@@ -1147,15 +1448,15 @@ public class Geschichte : MonoBehaviour
             yield return gespraech.Sage(FrauName, "Keine Panik, der ist harmlos. Den haben wir mit neuer Technologie und alter Schmiedekunst friedlich hergestellt. Maschinen sind nicht automatisch böse, sie werden böse gemacht.");
         }
         yield return Sagt(rurik, MeisterName, "Außerdem haben wir eine Rüstung, die dich noch stärker macht.");
-        yield return Sagt(sela, FrauName, "Sie wurde aus modernen Materialien geschmiedet, aber nach der alten Schmiedekunst der Bukanier.");
-        yield return Sagt(rurik, MeisterName, "Aber vorher musst du mich besiegen.");
+        yield return Sagt(sela, FrauName, "Sie wurde aus modernen Materialien geschmiedet, aber nach der alten Schmiedekunst der Buccaneers.");
+        yield return Sagt(rurik, MeisterName, "Aber vorher musst du mich besiegen, {name}.");
         Rahme(rurik.Kopf);
         yield return gespraech.Waehle(MeisterName, "Bist du bereit für ein Sparring?", "Ich bin bereit", "Noch nicht");
         bool sofort = gespraech.Wahl == 0;
         FilmEnde();
         Abschliessen();
         if (sofort) SparringStarten();
-        else gespraech.Zuruf(MeisterName, "Dann komm zu mir, wenn du so weit bist.", 4f);
+        else gespraech.Zuruf(MeisterName, "Dann komm zu mir, wenn du so weit bist, {name}.", 4f);
     }
 
     void SparringStarten()
@@ -1164,7 +1465,7 @@ public class Geschichte : MonoBehaviour
         sparringZone.Aktiv = false;
         InteraktionsZone.AlleVerlassen();
         sela.GeheZu(selaOrt + (selaOrt - rurikOrt).normalized * 2.5f, 2f);
-        gespraech.Zuruf(MeisterName, "Zeig, was in dir steckt!", 2.5f);
+        gespraech.Zuruf(MeisterName, "Zeig, was in dir steckt, {name}!", 2.5f);
         sparring.Beginnen(spieler.gameObject, gewonnen => StartCoroutine(SparringEnde(gewonnen)));
     }
 
@@ -1175,7 +1476,7 @@ public class Geschichte : MonoBehaviour
         if (gewonnen)
         {
             rurik.Aufstehen();
-            yield return Sagt(rurik, MeisterName, "Genug! Gut gekämpft, Lunaria. Darf ich einen Blick auf dein Schwert werfen?");
+            yield return Sagt(rurik, MeisterName, "Genug! Gut gekämpft, {name}. Darf ich einen Blick auf dein Schwert werfen?");
             gespraech.Zuruf("", "Du reichst ihm das Schwert deines Opas ...", 2.6f);
             yield return new WaitForSeconds(2.8f);
             yield return Sagt(rurik, MeisterName, "Hm ... die Klinge ist stumpf. Damit richtest du gegen die Maschinen nur wenig aus.");
@@ -1190,7 +1491,7 @@ public class Geschichte : MonoBehaviour
             yield return Sagt(rurik, MeisterName, "Finde die Schlüssel und komm zu uns zurück. Bis dahin sind dein Schwert und deine Rüstung fertig. Wenn du wissen willst, wo du suchen musst, sprich mich noch einmal an.");
             SchluesselWissen();
         }
-        else yield return Sagt(rurik, MeisterName, "Du bist noch nicht so weit. Ruh dich kurz aus und versuch es noch einmal.");
+        else yield return Sagt(rurik, MeisterName, "Du bist noch nicht so weit, {name}. Ruh dich kurz aus und versuch es noch einmal.");
         if (leben != null) leben.Ausruhen();
         FilmEnde();
         sparring.Weglegen();
@@ -1208,14 +1509,14 @@ public class Geschichte : MonoBehaviour
         FilmStart(true);
         if (!SpielStand.Hat("SchluesselOrt"))
         {
-            yield return Sagt(rurik, MeisterName, "Du willst wissen, wo du suchen sollst? Hör gut zu.");
+            yield return Sagt(rurik, MeisterName, "Du willst wissen, wo du suchen sollst, {name}? Hör gut zu.");
             yield return Sagt(rurik, MeisterName, "Den Torschlüssel hat vor Jahren ein Rebell auf der Flucht in der alten Metrostation verloren. Dort unten liegt er noch immer.");
-            yield return Sagt(rurik, MeisterName, "Der zweite Computerschlüssel soll zwischen den Trümmern der zerstörten Kuppel liegen.");
+            yield return Sagt(rurik, MeisterName, "Der zweite Computerschlüssel soll in einer alten Scheune am Rand der Slums versteckt sein.");
             yield return Sagt(rurik, MeisterName, "Genau weiß ich es nicht. Ich habe dir beide Gegenden auf deiner Karte eingekreist. Irgendwo darin musst du suchen.");
             SpielStand.Setze("SchluesselOrt");
             gespraech.Zuruf("", "Die Suchgebiete sind jetzt auf deiner Karte markiert. Öffne sie mit [M].", 5f);
         }
-        else yield return Sagt(rurik, MeisterName, "Die Suchgebiete sind auf deiner Karte eingekreist: der Torschlüssel in der alten Metro, der zweite Schlüssel bei den Trümmern der Kuppel.");
+        else yield return Sagt(rurik, MeisterName, "Die Suchgebiete sind auf deiner Karte eingekreist: der Torschlüssel in der alten Metro, der zweite Schlüssel in der alten Scheune.");
         FilmEnde();
         laeuftSzene = false;
         if (schritt == Schritt.Schluessel) redeZone.Aktiv = true;
@@ -1225,12 +1526,13 @@ public class Geschichte : MonoBehaviour
     {
         laeuftSzene = true;
         FilmStart(true);
-        yield return Sagt(rurik, MeisterName, "Du bist zurück! Und du hast beide Schlüssel gefunden ...");
+        yield return Sagt(rurik, MeisterName, "{name}, du bist zurück! Und du hast beide Schlüssel gefunden ...");
         yield return gespraech.Sage(Ich, "Den Torschlüssel aus der Metro und den zweiten Computerschlüssel. Zusammen mit dem von Opa sind es jetzt alle drei.");
         if (schmied != null) yield return Sagt(schmied, SchmiedName, "Dann wird es Zeit, dass ich mein Versprechen halte. Hier ist dein Schwert, scharf wie am ersten Tag.");
         else yield return Sagt(rurik, MeisterName, "Dann wird es Zeit: Dein Schwert ist wieder scharf.");
         schwertStumpf = false;
         gespraech.Zuruf("", "Das Schwert deines Opas ist wieder scharf: voller Schaden.", 4f);
+        if (staender != null) staender.gameObject.SetActive(true);
         yield return Sagt(sela, FrauName, "Und deine Rüstung steht dort drüben für dich bereit.");
         FilmEnde();
         laeuftSzene = false;
@@ -1242,7 +1544,8 @@ public class Geschichte : MonoBehaviour
         laeuftSzene = true;
         yield return new WaitForSeconds(2f);
         FilmStart(true);
-        yield return Sagt(sela, FrauName, "Und die Maschine da gehört jetzt auch dir. Zu Fuß kommst du nicht weit.");
+        yield return Sagt(sela, FrauName, "Und die Maschine da gehört jetzt auch dir, {name}. Zu Fuß kommst du nicht weit.");
+        yield return Sagt(rurik, MeisterName, "Die Rechner stehen in der Zentrale unter der Stadt. Den Eingang habe ich dir auf der Karte markiert.");
         FilmEnde();
         laeuftSzene = false;
         Abschliessen();
@@ -1317,7 +1620,7 @@ public class Geschichte : MonoBehaviour
                 break;
             case Schritt.Gefuehl:
                 Versetzen(AufBoden(rurikOrt + rurik.transform.forward * 3f), rurikOrt);
-                Wechsle(Schritt.Bukanier);
+                Wechsle(Schritt.Buccaneer);
                 break;
             case Schritt.Sparring:
                 SchluesselWissen();
@@ -1399,7 +1702,7 @@ public class Geschichte : MonoBehaviour
                 }
                 break;
             case Schritt.Gefuehl:
-                if (Nah(rurik.transform.position, 6f)) Wechsle(Schritt.Bukanier);
+                if (Nah(rurik.transform.position, 6f)) Wechsle(Schritt.Buccaneer);
                 break;
             case Schritt.Sparring:
                 if (sparring.Laeuft && !Nah(rurikOrt, 28f))
@@ -1408,7 +1711,7 @@ public class Geschichte : MonoBehaviour
                     rurik.Stelle(rurikOrt, rurikDreh);
                     sela.Stelle(selaOrt, selaDreh);
                     sparringZone.Aktiv = true;
-                    gespraech.Zuruf(MeisterName, "Wegrennen zählt nicht. Komm zurück, wenn du so weit bist.", 4f);
+                    gespraech.Zuruf(MeisterName, "Wegrennen zählt nicht, {name}. Komm zurück, wenn du so weit bist.", 4f);
                 }
                 break;
             case Schritt.Schluessel:
@@ -1417,7 +1720,7 @@ public class Geschichte : MonoBehaviour
                     if (!schluesselHinweis)
                     {
                         schluesselHinweis = true;
-                        gespraech.Zuruf("", "Du hast beide Schlüssel. Kehre zu den Bukaniern ins Lager zurück.", 5f);
+                        gespraech.Zuruf("", "Du hast beide Schlüssel. Kehre zu den Buccaneers ins Lager zurück.", 5f);
                     }
                     if (Nah(rurikOrt, 9f)) StartCoroutine(Rueckkehr());
                 }
@@ -1567,10 +1870,21 @@ public class Geschichte : MonoBehaviour
             rollen = GUI.BeginScrollView(sicht, rollen, new Rect(0f, 0f, breit, hoch));
             GUI.Label(new Rect(0f, 0f, breit, hoch), BriefText, briefStil);
             GUI.EndScrollView();
-            if (GUI.Button(new Rect(blatt.center.x - 150f * s, blatt.yMax - 66f * s, 300f * s, 50f * s), "Brief einstecken [" + Tasten.Anzeige(Tasten.Aktion.Interagieren) + "]", knopf)) overlayZu = true;
+            bool holo = hologrammVorlage != null;
+            if (GUI.Button(new Rect(blatt.center.x - (holo ? 340f : 150f) * s, blatt.yMax - 66f * s, 300f * s, 50f * s), "Brief einstecken [" + Tasten.Anzeige(Tasten.Aktion.Interagieren) + "]", knopf)) overlayZu = true;
+            if (holo && GUI.Button(new Rect(blatt.center.x + 40f * s, blatt.yMax - 66f * s, 300f * s, 50f * s), "Hologramm ansehen", knopf))
+            {
+                hologrammWunsch = true;
+                overlayZu = true;
+            }
         }
 
         if (Time.timeScale <= 0f) return;
+        if (holoLaeuft)
+        {
+            GUI.Button(HoloKnopf(0), "[B]  Brief lesen", knopf);
+            GUI.Button(HoloKnopf(1), "[X]  Überspringen", knopf);
+        }
         if (Time.time < bannerBis && !zeigtBrief && !zeigtSkizze)
         {
             var r = new Rect(0f, 118f * s, b, 46f * s);

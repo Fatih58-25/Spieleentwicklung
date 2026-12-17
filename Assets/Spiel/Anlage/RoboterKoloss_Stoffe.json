@@ -1,0 +1,68 @@
+{
+ "stoffe": [
+  {
+   "name": "Koloss__Panzer",
+   "farbe": [
+    0.16,
+    0.19,
+    0.24,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.75,
+   "glatt": 0.45
+  },
+  {
+   "name": "Koloss__Dunkel",
+   "farbe": [
+    0.06,
+    0.07,
+    0.09,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.8,
+   "glatt": 0.45
+  },
+  {
+   "name": "Koloss__Akzent",
+   "farbe": [
+    0.55,
+    0.22,
+    0.05,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.6,
+   "glatt": 0.45
+  },
+  {
+   "name": "Koloss__Glut",
+   "farbe": [
+    0.3,
+    0.02,
+    0.02,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    2.2,
+    0.12,
+    0.05
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.45
+  }
+ ]
+}

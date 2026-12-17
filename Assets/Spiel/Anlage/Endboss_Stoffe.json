@@ -1,0 +1,68 @@
+{
+ "stoffe": [
+  {
+   "name": "Boss__Panzer",
+   "farbe": [
+    0.13,
+    0.13,
+    0.16,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.85,
+   "glatt": 0.45
+  },
+  {
+   "name": "Boss__Dunkel",
+   "farbe": [
+    0.05,
+    0.05,
+    0.06,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.85,
+   "glatt": 0.45
+  },
+  {
+   "name": "Boss__Stahl",
+   "farbe": [
+    0.42,
+    0.44,
+    0.48,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.9,
+   "glatt": 0.45
+  },
+  {
+   "name": "Boss__Glut",
+   "farbe": [
+    0.35,
+    0.01,
+    0.01,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    2.6,
+    0.08,
+    0.02
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.45
+  }
+ ]
+}

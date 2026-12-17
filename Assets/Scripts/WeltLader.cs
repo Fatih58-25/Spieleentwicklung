@@ -15,7 +15,6 @@ public class WeltLader : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Starten()
     {
-        if (Application.isEditor) return;
         if (SceneManager.GetActiveScene().name != Startszene) return;
         var go = new GameObject("WeltLader");
         DontDestroyOnLoad(go);

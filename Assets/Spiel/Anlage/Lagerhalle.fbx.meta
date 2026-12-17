@@ -1,0 +1,295 @@
+fileFormatVersion: 2
+guid: df56de472fa154442a2dd8fde022243f
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_001
+    second: {fileID: 2100000, guid: 548b0f9b1fc81cd418af1eab4155598b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_002
+    second: {fileID: 2100000, guid: 80152beb70fd0cb42858acf88c432d00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_003
+    second: {fileID: 2100000, guid: 64d5b64be6c3f7046a099764b82d5072, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_004
+    second: {fileID: 2100000, guid: ad7184a56e32af94c851344eb9760037, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_005
+    second: {fileID: 2100000, guid: 0cbf3eceabb954f46af8563d35710c38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_006
+    second: {fileID: 2100000, guid: 233d51676e919644eb6be6a3ac1ab0b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_007
+    second: {fileID: 2100000, guid: 442bba4804a758c42b4c050d458ca043, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_008
+    second: {fileID: 2100000, guid: d4b5b2a651cf076499126d6d19a9edfe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_009
+    second: {fileID: 2100000, guid: 114e2149d7676fc42a69523448e2a092, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_010
+    second: {fileID: 2100000, guid: 1a1ee3747f37162449330e9d5a8ab2ef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_011
+    second: {fileID: 2100000, guid: c1c78b7cf35a7c6498ee4e1dcf0647e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_012
+    second: {fileID: 2100000, guid: abf2bdbb88d6a034aaf492bc0ae7e6bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_013
+    second: {fileID: 2100000, guid: ad7b6f0740b52a340b64c73020d36465, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_014
+    second: {fileID: 2100000, guid: b6b1fd95461869c4b84acffa1d648f27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_015
+    second: {fileID: 2100000, guid: 1ad3cde6199838843adf6343d7b34e28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_016
+    second: {fileID: 2100000, guid: 017f36b16aea70249bd33329f2a2c7e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_017
+    second: {fileID: 2100000, guid: 295f331dba3e1b847ae681440181b141, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_018
+    second: {fileID: 2100000, guid: 96d7e5f77a8b85f4694dce0588c7590d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_019
+    second: {fileID: 2100000, guid: 28b9a02639d63fd47b56facabe2e5c20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_020
+    second: {fileID: 2100000, guid: 0413ff656a9da8c4d9b1ed7b452b8238, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_021
+    second: {fileID: 2100000, guid: 11d94b5cfdae24740acc7c47bcc2d3f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_022
+    second: {fileID: 2100000, guid: e9041e282af576f41938003934be3391, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_023
+    second: {fileID: 2100000, guid: 8b3cff14262046247ba85608d0307ad1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_024
+    second: {fileID: 2100000, guid: 8b7499279b6b6e244b219ecc587d6598, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_025
+    second: {fileID: 2100000, guid: 9e27f0ec8d064694ab13bb17a8ab9882, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_026
+    second: {fileID: 2100000, guid: 66399b292b04bfa4f9be5fad423308af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_027
+    second: {fileID: 2100000, guid: 5659d8a3d6875664ca81bebdd67bbe15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_028
+    second: {fileID: 2100000, guid: fa42fb3dc6fa11d4199ae419b1ab4b17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_029
+    second: {fileID: 2100000, guid: 0ad1319e1a48c5f4cb1a7db9da5aee68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_030
+    second: {fileID: 2100000, guid: 6a771d4ca84f0454c9b9a6d29641035c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_031
+    second: {fileID: 2100000, guid: 4a148fba476d15c4db64a563f8fea3c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_032
+    second: {fileID: 2100000, guid: 9c1dd2ef7776e4148af149e0bcf3dce8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_034
+    second: {fileID: 2100000, guid: 691f2efa5dd9c6149bb5bf3acb961543, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_035
+    second: {fileID: 2100000, guid: dab6c3ed73e78f344b0c2a0a8c20b737, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_036
+    second: {fileID: 2100000, guid: b1edda0f3ce631c43997997da2ddca6b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__Material_037
+    second: {fileID: 2100000, guid: 686a96f2d8b3d9841b4a741cc9e72ab3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Halle__material
+    second: {fileID: 2100000, guid: 5ccd4d0a009ddf04ebf9c50ea0bd0a01, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

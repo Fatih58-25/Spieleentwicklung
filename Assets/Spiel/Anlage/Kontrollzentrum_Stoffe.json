@@ -1,0 +1,435 @@
+{
+ "stoffe": [
+  {
+   "name": "Bau__Wand",
+   "farbe": [
+    0.42,
+    0.46,
+    0.52,
+    1
+   ],
+   "bild": "GWC_Rough_Cast_Steel_BaseColor_2000.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.4,
+   "glatt": 0.35
+  },
+  {
+   "name": "Bau__Boden",
+   "farbe": [
+    0.5,
+    0.52,
+    0.55,
+    1
+   ],
+   "bild": "GWC_Basic_Steel_BaseColor_2001.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.4
+  },
+  {
+   "name": "Bau__Dunkel",
+   "farbe": [
+    0.07,
+    0.08,
+    0.1,
+    1
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5,
+   "glatt": 0.4
+  },
+  {
+   "name": "Bau__Blau",
+   "farbe": [
+    0.05,
+    0.25,
+    0.3,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.1,
+    1.4,
+    1.8
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Bau__Weiss",
+   "farbe": [
+    0.8,
+    0.85,
+    0.9,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.9,
+    1.0,
+    1.15
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Zentrum__Schirm",
+   "farbe": [
+    0.02,
+    0.09,
+    0.14,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.05,
+    0.42,
+    0.62
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Zentrum__Linie",
+   "farbe": [
+    0.1,
+    0.5,
+    0.6,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    0.4,
+    1.9,
+    2.4
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Zentrum__Warnung",
+   "farbe": [
+    0.5,
+    0.2,
+    0.02,
+    1
+   ],
+   "bild": null,
+   "licht": [
+    2.2,
+    0.8,
+    0.1
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2,
+   "glatt": 0.3
+  },
+  {
+   "name": "Zbruecke__Material_1626",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_2002.png",
+   "licht": [
+    1.624521017074585,
+    1.624521017074585,
+    1.624521017074585
+   ],
+   "lichtbild": "Image_1_2003.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.10702866315841675
+  },
+  {
+   "name": "Konsole__MAT_Monitors01",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_2004.jpg",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_2_2005.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Konsole__MAT_Monitors02",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_2006.png",
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": "Image_6_2007.jpg",
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Tafel__Base",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_2008.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_2009.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_2010.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_2011.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_2012.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_2013.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_2014.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_2015.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_2016.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_2017.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Tafel__Base_005",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Base_png_2018.jpg",
+   "licht": [
+    1.3000001907348633,
+    1.3000001907348633,
+    1.3000001907348633
+   ],
+   "lichtbild": "emissive_png_2019.png",
+   "alpha": false,
+   "metall": 1.0,
+   "glatt": 0.0
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_2020.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor_2021.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_png_2022.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor__2023.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_png_2024.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor__2025.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Computers_by_JJ_gameasset_Mat_1_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Computers_by_JJ_gameasset_BaseColor_png_2026.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Rechner__Supercomputer_by_JJ_gameasset_Mat_1_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Supercomputer_by_JJ_gameasset_BaseColor__2027.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  }
+ ]
+}

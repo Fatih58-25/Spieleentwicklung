@@ -9,6 +9,7 @@ public static class HausEinrichten
     const string Ordner = "Assets/Spiel/Haus";
     const string Huette = "Assets/Slum/post-apocalyptic__house__dirty__old__wooden.glb";
     const float InnenHoehe = 500f;
+    static readonly Vector3 Wohnviertel = new Vector3(-275f, 0f, -175f);
 
     static readonly Vector3 TuerLokal = new Vector3(2.41f, 0f, 1.39f);
     static readonly Vector3 FlaecheMitte = new Vector3(0.3f, 0f, -3.15f);
@@ -36,7 +37,7 @@ public static class HausEinrichten
         Physics.SyncTransforms();
 
         var spieler = GameObject.FindGameObjectWithTag("Player").transform;
-        Platz(spieler.position, out Vector3 ort, out Quaternion dreh);
+        Platz(Wohnviertel, out Vector3 ort, out Quaternion dreh);
         var aussen = Aussen(ort, dreh, start);
         var innen = Innen(new Vector3(ort.x, InnenHoehe, ort.z), start);
 
@@ -45,6 +46,21 @@ public static class HausEinrichten
         var zurMitte = new Vector3(innen.transform.position.x - tuerBlatt.center.x, 0f, innen.transform.position.z - tuerBlatt.center.z);
         zurMitte = Mathf.Abs(zurMitte.x) > Mathf.Abs(zurMitte.z) ? new Vector3(Mathf.Sign(zurMitte.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(zurMitte.z));
         var drinnen = Punkt(innen.transform, "Hinter_der_Tuer", new Vector3(tuerBlatt.center.x, InnenHoehe + 0.05f, tuerBlatt.center.z) + zurMitte * 1.4f, Quaternion.LookRotation(zurMitte));
+
+        var steuerung = spieler.GetComponent<CharacterController>();
+        steuerung.enabled = false;
+        spieler.SetPositionAndRotation(draussen.position + Vector3.up * 0.2f, dreh);
+        steuerung.enabled = true;
+
+        var staender = start.GetRootGameObjects().FirstOrDefault(g => g.name == "RuestungsStaender");
+        if (staender != null)
+        {
+            var neben = ort + dreh * new Vector3(4.6f, 0f, 2.4f);
+            if (Physics.Raycast(neben + Vector3.up * 2f, Vector3.down, out var unten, 6f, ~0, QueryTriggerInteraction.Ignore)) neben.y = unten.point.y;
+            var blick = spieler.position - neben;
+            blick.y = 0f;
+            staender.transform.SetPositionAndRotation(neben, Quaternion.LookRotation(blick));
+        }
 
         var rein = Zone<Haustuer>(aussen.transform, "Eingang", ort + dreh * (TuerLokal + new Vector3(0f, 1f, 0.6f)));
         Kugel(rein.gameObject, 1.2f);
@@ -88,6 +104,11 @@ public static class HausEinrichten
         Debug.Log("Spiel: Haus bei " + ort.ToString("F1") + ", " + Vector3.Distance(ort, spieler.position).ToString("F0") + " m vom Start.");
     }
 
+    static bool Wohnboden(Vector3 punkt)
+    {
+        return Physics.Raycast(punkt + Vector3.up * 3f, Vector3.down, out var h, 8f, ~0, QueryTriggerInteraction.Ignore) && h.collider.name == "Boden";
+    }
+
     static void Platz(Vector3 spieler, out Vector3 ort, out Quaternion dreh)
     {
         var teile = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
@@ -99,7 +120,7 @@ public static class HausEinrichten
         ort = spieler;
         dreh = Quaternion.identity;
         bool gefunden = false;
-        for (float weite = 24f; weite <= 160f; weite += 3f)
+        for (float weite = 0f; weite <= 100f; weite += 3f)
         {
             for (int w = 0; w < 360; w += 8)
             {
@@ -134,6 +155,11 @@ public static class HausEinrichten
                         eben &= Physics.Raycast(new Vector3(q.x, p.y + 3f, q.z), Vector3.down, out var h, 8f, ~0, QueryTriggerInteraction.Ignore) && Mathf.Abs(h.point.y - p.y) < 0.35f;
                     }
                     if (!eben) continue;
+                    bool abseits = true;
+                    for (float lx = -8f; lx <= 8f; lx += 4f)
+                        for (float lz = -9f; lz <= 12f; lz += 3f)
+                            abseits &= Wohnboden(p + r * new Vector3(lx, 0f, FlaecheMitte.z + lz));
+                    if (!abseits) continue;
                     float wert = weite + (wand.distance - FlaecheHalb.z) * 4f;
                     if (wert >= besterWert) continue;
                     besterWert = wert;

@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -176,7 +177,7 @@ public class SpielerAnimationen : MonoBehaviour
     void Benutzen()
     {
         if (Nah<ChestOpen>(3.5f)) Spiele("S_Truhe");
-        else if (Nah<Tuer>(3f)) Spiele("S_Spind");
+        else if (FindObjectsByType<Tuer>(FindObjectsSortMode.None).Any(t => !t.Leise && (t.transform.position - transform.position).sqrMagnitude < 9f)) Spiele("S_Spind");
         else if (Nah<GegenstandAufheben>(2.8f) || Nah<RingAufheben>(2.8f) || Nah<BriefLesen>(2.8f) || Nah<PaketOeffnen>(2.8f) || Nah<SchwertImStein>(3f)) Spiele("S_Aufheben");
     }
 

@@ -1,0 +1,571 @@
+{
+ "stoffe": [
+  {
+   "name": "Halle__Material_010",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_0.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5219751596450806,
+   "glatt": 1.0
+  },
+  {
+   "name": "Halle__material",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_2_1.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_008",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_2.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_006",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_6_3.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.6252163052558899,
+   "glatt": 1.0
+  },
+  {
+   "name": "Halle__Material_007",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_7_4.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.5462672114372253,
+   "glatt": 1.0
+  },
+  {
+   "name": "Halle__Material_014",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_2_5.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_015",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_8_6.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_016",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_9_7.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_017",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_10_8.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_018",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_12_9.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.42480701208114624,
+   "glatt": 1.0
+  },
+  {
+   "name": "Halle__Material_019",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_14_10.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.6069973111152649,
+   "glatt": 0.8727704584598541
+  },
+  {
+   "name": "Halle__Material_020",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_16_11.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_021",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_18_12.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_022",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_19_13.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.2304707020521164,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_023",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_20_14.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_024",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_21_15.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_009",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_22_16.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.7891876101493835,
+   "glatt": 0.6905801594257355
+  },
+  {
+   "name": "Halle__Material_025",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_23_17.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_026",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_24_18.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_027",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_25_19.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.40051496028900146,
+   "glatt": 1.0
+  },
+  {
+   "name": "Halle__Material_028",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_26_20.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_029",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_27_21.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_031",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_28_22.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.40051496028900146,
+   "glatt": 0.8666974604129791
+  },
+  {
+   "name": "Halle__Material_030",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_30_23.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.39444196224212646,
+   "glatt": 0.9395735710859299
+  },
+  {
+   "name": "Halle__Material_035",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_31_24.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_034",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_32_25.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_32_26.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_037",
+   "farbe": [
+    0.8000069856643677,
+    0.7403990030288696,
+    0.3030790090560913,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    1.0,
+    0.6811609864234924,
+    0.41686201095581055
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.1613316535949707
+  },
+  {
+   "name": "Halle__Material_001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_33_27.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "Halle__Material_003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_36_28.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_37_29.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.26690876483917236,
+   "glatt": 1.0
+  },
+  {
+   "name": "Halle__Material_004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_38_30.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_005",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_39_31.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_011",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_40_32.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.4673180878162384,
+   "glatt": 0.9395735710859299
+  },
+  {
+   "name": "Halle__Material_012",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_42_33.png",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_013",
+   "farbe": [
+    1.0,
+    1.0,
+    1.0,
+    0.3701499104499817
+   ],
+   "bild": null,
+   "licht": null,
+   "lichtbild": null,
+   "alpha": true,
+   "metall": 0.0,
+   "glatt": 0.29563218355178833
+  },
+  {
+   "name": "Halle__Material_032",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_32_34.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  },
+  {
+   "name": "Halle__Material_036",
+   "farbe": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.17888545989990234
+  }
+ ]
+}

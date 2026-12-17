@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cb0dedc4851fc43b65e17e8e7f5aeb, type: 3}
+  m_Name: ZentralePlan
+  m_EditorClassIdentifier: Assembly-CSharp::ZentralePlan
+  bild: {fileID: 2800000, guid: 9b6bad299199d184daa31091545fb4c9, type: 3}
+  ecke: {x: 610.15344, y: -84.638}
+  groesse: {x: 399.2, y: 137.6}
+  orte:
+  - name: Eingang
+    ort: {x: 836.55347, y: 1800.1, z: 46.962}
+    rechner: 0
+  - name: Rechner 1
+    ort: {x: 952.32635, y: 1801, z: 1.3999913}
+    rechner: 1
+  - name: Rechner 2
+    ort: {x: 666.7806, y: 1801, z: -1.3999926}
+    rechner: 2
+  - name: Zentralrechner
+    ort: {x: 836.55347, y: 1801, z: -79.388115}
+    rechner: 3
+  - name: "W\xE4chter"
+    ort: {x: 836.55347, y: 1800.1, z: -67.69002}
+    rechner: 0
+  - name: Leitstand
+    ort: {x: 808.791, y: 1801, z: 27.762428}
+    rechner: 0
+  - name: Labor
+    ort: {x: 806.51166, y: 1801, z: -30.0418}
+    rechner: 0
+  - name: Kern
+    ort: {x: 961.27637, y: 1801, z: -0.000009416318}
+    rechner: 0
+  - name: Kern
+    ort: {x: 657.83057, y: 1801, z: 0.000007812227}
+    rechner: 0

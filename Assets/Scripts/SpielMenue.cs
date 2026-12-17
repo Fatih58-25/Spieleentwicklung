@@ -120,7 +120,7 @@ public class SpielMenue : MonoBehaviour
     void Update()
     {
         var k = Keyboard.current;
-        if (k == null || laedt) return;
+        if (k == null || laedt || global::Tasten.Schreibt) return;
         if (warten != null)
         {
             foreach (var t in k.allKeys)

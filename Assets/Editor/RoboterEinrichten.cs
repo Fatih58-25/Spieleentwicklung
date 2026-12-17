@@ -409,7 +409,7 @@ public static class RoboterEinrichten
         EditorUtility.SetDirty(p);
     }
 
-    static RoboterWaffe Waffe(GameObject go)
+    public static RoboterWaffe Waffe(GameObject go)
     {
         var waffe = go.GetComponent<RoboterWaffe>();
         if (waffe == null) waffe = go.AddComponent<RoboterWaffe>();

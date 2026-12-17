@@ -1,0 +1,340 @@
+{
+ "stoffe": [
+  {
+   "name": "RoboterRhino__RHINO_1005",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_0_0.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_2_1.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1013",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_4_2.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_6_3.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1024",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_8_4.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1033",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_11_5.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_13_6.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1012",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_15_7.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1014",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_18_8.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1015",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_21_9.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_23_10.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1025",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_25_11.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1032",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_28_12.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_30_13.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1022",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_32_14.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1002",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_35_15.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_37_16.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1021",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_39_17.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_41_18.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1031",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_43_19.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1035",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_46_20.jpg",
+   "licht": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "lichtbild": "Image_48_21.jpg",
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1023",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_49_22.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1034",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_52_23.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1001",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_55_24.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1003",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_58_25.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__RHINO_1004",
+   "farbe": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "bild": "Image_61_26.jpg",
+   "licht": null,
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.5
+  },
+  {
+   "name": "RoboterRhino__EYE_1011",
+   "farbe": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bild": null,
+   "licht": [
+    3.0,
+    0.9760766476392746,
+    0.0
+   ],
+   "lichtbild": null,
+   "alpha": false,
+   "metall": 0.0,
+   "glatt": 0.3999999761581421
+  }
+ ]
+}

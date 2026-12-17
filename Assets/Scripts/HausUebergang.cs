@@ -96,6 +96,9 @@ public class HausUebergang : MonoBehaviour
         yield return new WaitForSeconds(0.3f);
         yield return Blenden(0f, 0.9f);
         Sperren(spieler, false);
+        foreach (var w in FindObjectsByType<Waechter>(FindObjectsInactive.Include, FindObjectsSortMode.None)) w.Beruhigen();
+        foreach (var w in FindObjectsByType<RoboterWaffe>(FindObjectsInactive.Include, FindObjectsSortMode.None)) w.Beruhigen();
+        foreach (var r in FindObjectsByType<RobotAI>(FindObjectsInactive.Include, FindObjectsSortMode.None)) r.Beruhigen();
         Ausgeschlafen?.Invoke();
         yield return new WaitForSeconds(2f);
         if (!Laeuft) text = "";

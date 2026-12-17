@@ -19,6 +19,7 @@ public static class Friedenszone
     {
         float x = ort.x - MitteX, z = ort.z - MitteZ;
         float weite = x * x + z * z;
-        return weite > Innen * Innen && weite < Aussen * Aussen;
+        float aussen = Menschenstadt.Aktiv != null ? 2050f : Aussen;
+        return weite > Innen * Innen && weite < aussen * aussen;
     }
 }

@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public static class Tasten
 {
+    public static bool Schreibt;
+
     public enum Aktion { Vor, Zurueck, Links, Rechts, Rennen, Springen, Schleichen, Schwert, SchwererSchlag, Tritt, Interagieren, Zielen, Deckung, Sitzen, Lampe, Gesten, Karte, Inventar, Befreien, Werte }
 
     public static readonly string[] Namen =
@@ -55,6 +57,7 @@ public static class Tasten
 
     public static bool Gedrueckt(Aktion a)
     {
+        if (Schreibt) return false;
         var k = Keyboard.current;
         if (k == null) return false;
         var taste = Taste(a);
@@ -64,6 +67,7 @@ public static class Tasten
 
     public static bool Gehalten(Aktion a)
     {
+        if (Schreibt) return false;
         var k = Keyboard.current;
         if (k == null) return false;
         var taste = Taste(a);

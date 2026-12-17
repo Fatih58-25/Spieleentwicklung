@@ -39,6 +39,12 @@ public class Ruestung : MonoBehaviour
         Setzen(false);
     }
 
+    public void RueckenNeu(Vector3 versatz)
+    {
+        if (faehigkeiten.rueckenHalter != null) rueckenRuhe = faehigkeiten.rueckenHalter.localPosition - (Angelegt ? versatz : Vector3.zero);
+        rueckenVersatz = versatz;
+    }
+
     public void Setzen(bool an)
     {
         Angelegt = an;
