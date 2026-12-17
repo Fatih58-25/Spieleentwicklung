@@ -194,7 +194,7 @@ public class Anlage : MonoBehaviour
             var frei = new List<Transform>();
             foreach (Transform t in sieben)
                 if (t.name.StartsWith("Lager7_") && !t.name.EndsWith("Licht")) frei.Add(t);
-            Abstellen(sieben, frei, 14);
+            Abstellen(sieben, frei, Menge.Von(14));
         }
         if (!Drinnen) return;
         var halle = raum.Find("Lager_Zentrale");
@@ -203,7 +203,7 @@ public class Anlage : MonoBehaviour
             lagerBestueckt = true;
             var frei = new List<Transform>();
             foreach (var t in raum.GetComponentsInChildren<AnlageTuer>(true)) frei.Add(t.transform);
-            Abstellen(halle, frei, 10);
+            Abstellen(halle, frei, Menge.Von(10));
         }
         if (!gaengeBesetzt)
         {
@@ -283,6 +283,7 @@ public class Anlage : MonoBehaviour
             if (v.immerFeindlich) trooper = v.Vorlage("Trooper");
         for (int i = 0; i < plan.wachen.Length; i++)
         {
+            if (!Menge.Behalten(i)) continue;
             var w = Aufstellen(trooper != null && i % 3 != 2 ? trooper : vorlagen[0], plan.wachen[i], Quaternion.Euler(0f, i * 97f, 0f));
             if (w == null) continue;
             w.netz = null;

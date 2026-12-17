@@ -89,6 +89,28 @@ public class BewohnerVerwaltung : MonoBehaviour
         Aufstellen();
     }
 
+    public void Anpassen()
+    {
+        if (Menge.Anteil >= 1f) return;
+        var bleiben = new List<Bewohner>();
+        for (int i = 0; i < arbeiter.Length; i++)
+        {
+            if (Menge.Behalten(i)) bleiben.Add(arbeiter[i]);
+            else arbeiter[i].gameObject.SetActive(false);
+        }
+        var reste = new List<Gruppe>();
+        for (int i = 0; i < gruppen.Length; i++)
+        {
+            if (Menge.Behalten(i)) reste.Add(gruppen[i]);
+            else
+                foreach (var f in gruppen[i].leute) f.gameObject.SetActive(false);
+        }
+        arbeiter = bleiben.ToArray();
+        gruppen = reste.ToArray();
+        gruppenNah = Menge.Von(gruppenNah);
+        NeuVerteilen(netz, ort => false);
+    }
+
     void Aufstellen()
     {
         aufgestellt = true;

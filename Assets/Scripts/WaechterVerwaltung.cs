@@ -48,11 +48,19 @@ public class WaechterVerwaltung : MonoBehaviour
             foreach (var r in rebellen) r.figur.Verstecken(true);
         aufstand = Time.time + Random.Range(10f, 25f);
         VorlagenBauen();
-        if (immerFeindlich)
+    }
+
+    public void Anpassen()
+    {
+        for (int i = 0; i < waechter.Length; i++)
         {
-            Verstaerken(45);
-            inDerNaehe = 12;
+            if (waechter[i] == null || Menge.Behalten(i)) continue;
+            waechter[i].gameObject.SetActive(false);
+            waechter[i] = null;
+            if (eintraege != null) eintraege[i] = null;
         }
+        if (immerFeindlich) Verstaerken(Menge.Von(45));
+        inDerNaehe = Mathf.Max(2, Menge.Von(immerFeindlich ? 12 : inDerNaehe));
     }
 
     public GameObject Vorlage(string art) => vorlagen.TryGetValue(art, out var v) ? v : null;

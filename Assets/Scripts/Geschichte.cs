@@ -158,6 +158,7 @@ public class Geschichte : MonoBehaviour
     bool holoLaeuft;
     int holoWahl;
     int figurWahl;
+    int mengeWahl;
     int welt;
     bool baut;
     bool nameFertig;
@@ -280,6 +281,7 @@ public class Geschichte : MonoBehaviour
         waehlt = true;
         wahl = 0;
         figurWahl = 0;
+        mengeWahl = 0;
         welt = 0;
         baut = false;
         bool mitStadt = Menschenstadt.Vorhanden;
@@ -305,21 +307,26 @@ public class Geschichte : MonoBehaviour
             int taste = 0;
             if (k != null && (k.digit1Key.wasPressedThisFrame || k.numpad1Key.wasPressedThisFrame)) taste = 1;
             else if (k != null && (k.digit2Key.wasPressedThisFrame || k.numpad2Key.wasPressedThisFrame)) taste = 2;
+            else if (k != null && (k.digit3Key.wasPressedThisFrame || k.numpad3Key.wasPressedThisFrame)) taste = 3;
             Tasten.Schreibt = true;
             if (k != null && k.escapeKey.wasPressedThisFrame) Zurueck();
             else if (frau != null && figurWahl == 0)
             {
-                if (taste != 0) figurWahl = taste;
+                if (taste == 1 || taste == 2) figurWahl = taste;
             }
             else if (!nameFertig)
             {
                 if (k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)) NameBestaetigen();
             }
-            else if (mitStadt && welt == 0) welt = taste;
-            else if (taste != 0) wahl = taste;
+            else if (mitStadt && welt == 0) welt = taste < 3 ? taste : 0;
+            else if (mengeWahl == 0) mengeWahl = taste;
+            else if (taste == 1 || taste == 2) wahl = taste;
             yield return null;
         }
         Tasten.Schreibt = false;
+        Menge.Stufe = mengeWahl - 1;
+        foreach (var v in FindObjectsByType<WaechterVerwaltung>(FindObjectsSortMode.None)) v.Anpassen();
+        foreach (var v in FindObjectsByType<BewohnerVerwaltung>(FindObjectsSortMode.None)) v.Anpassen();
         if (welt == 2)
         {
             baut = true;
@@ -413,6 +420,11 @@ public class Geschichte : MonoBehaviour
             ZurueckKnopf(x, y + 170f * s, breit, s, taste);
             return;
         }
+        if (mengeWahl == 0)
+        {
+            MengeZeichnen(s, x, y, breit, kopf, zeile, taste);
+            return;
+        }
         GUI.Label(new Rect(x - 200f * s, y, breit + 400f * s, 80f * s), "Wie willst du spielen?", kopf);
         y += 140f * s;
         if (GUI.Button(new Rect(x, y, breit, 90f * s), "[1]  Story Mode", taste)) wahl = 1;
@@ -421,6 +433,24 @@ public class Geschichte : MonoBehaviour
         if (GUI.Button(new Rect(x, y, breit, 90f * s), "[2]  Freies Spielen", taste)) wahl = 2;
         GUI.Label(new Rect(x, y + 94f * s, breit, 40f * s), "Alles offen, keine Missionen", zeile);
         ZurueckKnopf(x, y + 170f * s, breit, s, taste);
+    }
+
+    void MengeZeichnen(float s, float x, float y, float breit, GUIStyle kopf, GUIStyle zeile, GUIStyle taste)
+    {
+        GUI.Label(new Rect(x - 300f * s, y, breit + 600f * s, 80f * s), "Wie viele Menschen und Roboter?", kopf);
+        y += 120f * s;
+        string[] namen = { "Viel", "Mittel", "Wenig" };
+        string[] zusatz = { "Volle Straßen, für starke PCs", "Für normale PCs", "Für schwache PCs" };
+        var alt = GUI.backgroundColor;
+        for (int i = 0; i < namen.Length; i++)
+        {
+            GUI.backgroundColor = Menge.Stufe == i ? new Color(1f, 0.75f, 0.25f) : alt;
+            if (GUI.Button(new Rect(x, y, breit, 90f * s), "[" + (i + 1) + "]  " + namen[i], taste)) mengeWahl = i + 1;
+            GUI.backgroundColor = alt;
+            GUI.Label(new Rect(x - 100f * s, y + 92f * s, breit + 200f * s, 40f * s), zusatz[i], zeile);
+            y += 160f * s;
+        }
+        ZurueckKnopf(x, y, breit, s, taste);
     }
 
     void ZurueckKnopf(float x, float y, float breit, float s, GUIStyle taste)
@@ -434,6 +464,7 @@ public class Geschichte : MonoBehaviour
         {
             if (bewegung != null && bewegung.GetComponent<FrauFigur>() != null) figurWahl = 0;
         }
+        else if (mengeWahl != 0) mengeWahl = 0;
         else if (Menschenstadt.Vorhanden && welt != 0) welt = 0;
         else nameFertig = false;
     }

@@ -58,7 +58,7 @@ public class Volk : MonoBehaviour
         Feier = new GameObject("Volk_Feier").AddComponent<Volk>();
         Feier.netz = netz;
         Feier.vorlagen = Muster(von);
-        Feier.anzahl = 60;
+        Feier.anzahl = Menge.Von(60);
         Feier.feier = true;
     }
 

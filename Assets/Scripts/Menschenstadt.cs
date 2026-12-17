@@ -458,14 +458,14 @@ public class Menschenstadt : MonoBehaviour
         if (bewohner != null)
         {
             bewohner.NeuVerteilen(netz, Ersetzt);
-            bewohner.gruppenNah = 16;
-            Volk.Spazieren(netz, bewohner, 48);
+            bewohner.gruppenNah = Menge.Von(16);
+            Volk.Spazieren(netz, bewohner, Menge.Von(48));
         }
         if (roboter != null)
         {
             roboter.NeuVerteilen(netz, Ersetzt);
-            roboter.Verstaerken(16);
-            roboter.inDerNaehe = 8;
+            roboter.Verstaerken(Menge.Von(16));
+            roboter.inDerNaehe = Menge.Von(8);
         }
         KarteZeichnen();
     }
