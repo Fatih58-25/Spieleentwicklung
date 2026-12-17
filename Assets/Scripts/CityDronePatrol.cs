@@ -81,6 +81,74 @@ public class CityDronePatrol : MonoBehaviour
     private float pausedTimer;
     private bool stopped;
 
+    private Vector3 landePunkt;
+    private float fussHoehe, sinkTempo;
+    private bool landung, gemessen;
+
+    public bool Gelandet { get; private set; }
+
+    private void Landen(float dt)
+    {
+        if (Gelandet) return;
+        if (!landung)
+        {
+            landung = true;
+            transform.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+            var lauf = GetComponent<MaschinenLaufanimation>();
+            if (lauf != null) lauf.enabled = false;
+            foreach (var a in GetComponentsInChildren<Animator>()) a.speed = 0f;
+            return;
+        }
+        if (!gemessen)
+        {
+            gemessen = true;
+            var teile = System.Array.FindAll(GetComponentsInChildren<Renderer>(), r => r is MeshRenderer || r is SkinnedMeshRenderer);
+            fussHoehe = transform.position.y - EnemyHitReceiver.TiefsterPunkt(teile);
+            landePunkt = LandePlatz();
+        }
+        var oben = new Vector3(landePunkt.x, transform.position.y, landePunkt.z);
+        if ((oben - transform.position).sqrMagnitude > 0.01f)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, oben, moveSpeed * dt);
+            return;
+        }
+        sinkTempo = Mathf.Min(sinkTempo + 3f * dt, 5f);
+        float ziel = landePunkt.y + fussHoehe;
+        var ort = transform.position;
+        ort.y = Mathf.MoveTowards(ort.y, ziel, sinkTempo * dt);
+        transform.position = ort;
+        if (Mathf.Abs(ort.y - ziel) > 0.001f) return;
+        Gelandet = true;
+    }
+
+    private bool BodenUnter(Vector3 von, out Vector3 punkt)
+    {
+        punkt = von;
+        float beste = float.MaxValue;
+        foreach (var h in Physics.RaycastAll(von, Vector3.down, 200f, obstacleLayers, QueryTriggerInteraction.Ignore))
+        {
+            if (h.collider.transform.IsChildOf(transform) || h.collider is CharacterController || h.collider.GetComponentInParent<EnemyHitReceiver>() != null) continue;
+            if (h.distance >= beste) continue;
+            beste = h.distance;
+            punkt = h.point;
+        }
+        return beste < float.MaxValue;
+    }
+
+    private Vector3 LandePlatz()
+    {
+        var pos = transform.position;
+        float strasse = GameObject.FindWithTag("Player") is GameObject held && held.transform.position.y < 400f ? Mathf.Min(held.transform.position.y, 0f) : 0f;
+        for (int ring = 0; ring <= 12; ring++)
+            for (int i = 0; i < (ring == 0 ? 1 : 12); i++)
+            {
+                var versatz = Quaternion.Euler(0f, i * 30f, 0f) * Vector3.forward * (ring * 4f);
+                if (ring > 0 && !HasClearPath(pos, pos + versatz, bodyRadius)) continue;
+                if (BodenUnter(pos + versatz, out var p) && p.y < strasse + 1f) return p;
+            }
+        return BodenUnter(pos, out var unten) ? unten : new Vector3(pos.x, strasse, pos.z);
+    }
+
     // Buffer'lar (her karede bellek ayirmamak icin)
     private readonly RaycastHit[] hitBuffer = new RaycastHit[16];
     private readonly Collider[] overlapBuffer = new Collider[16];
@@ -128,7 +196,12 @@ public class CityDronePatrol : MonoBehaviour
     void Update()
     {
         float dt = Time.deltaTime;
-        if (dt <= 0f || stopped || Anlage.Stillgelegt) return;
+        if (dt <= 0f || stopped) return;
+        if (Anlage.Stillgelegt)
+        {
+            Landen(dt);
+            return;
+        }
 
         // Hasar alma / durdurma: yerinde sonumle, hover ve egilme devam etsin
         if (pausedTimer > 0f)

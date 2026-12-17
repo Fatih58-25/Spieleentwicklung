@@ -45,6 +45,7 @@ public class BewohnerVerwaltung : MonoBehaviour
     public Vector3[] heime;
     public Vector3[] heimTueren;
     public float sichtweite = 150f;
+    public int gruppenNah = 9;
     public float abstand = 1.1f;
     public Vector2 schichtDauer = new Vector2(45f, 110f);
     public Vector2 pauseDauer = new Vector2(55f, 120f);
@@ -383,7 +384,7 @@ public class BewohnerVerwaltung : MonoBehaviour
             if (d < 170f) nahe++;
             else if (d > 260f && (weit == null || Random.value < 0.3f)) weit = r;
         }
-        if (weit == null || nahe >= 9) return;
+        if (weit == null || nahe >= gruppenNah) return;
         int knoten = netz.ImRing(spieler.position, 45f, 140f);
         if (knoten < 0) return;
         var ort = netz.punkte[knoten];

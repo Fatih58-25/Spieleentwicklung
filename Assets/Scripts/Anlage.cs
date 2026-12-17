@@ -68,6 +68,7 @@ public class Anlage : MonoBehaviour
     bool hatSicher;
     CameraClearFlags himmel;
     Color grund;
+    bool gaengeBesetzt, lagerBestueckt, lagerSiebenBestueckt;
 
     public bool Drinnen { get; private set; }
     public bool RechnerAus(int i) => aus[i];
@@ -152,6 +153,7 @@ public class Anlage : MonoBehaviour
         if (!SpielerFinden()) return;
         Drinnen = raum.gameObject.activeInHierarchy && spieler.position.y > 1000f;
         NaheKamera(Drinnen);
+        Bestuecken();
         if (!Drinnen)
         {
             if (raum.gameObject.activeSelf && !TuerBlende.Laeuft && spieler.position.y < 400f) raum.gameObject.SetActive(false);
@@ -169,11 +171,124 @@ public class Anlage : MonoBehaviour
                 if (kernDreh[i] != null && !aus[i]) kernDreh[i].Rotate(Vector3.up, 40f * dt, Space.World);
 
         Saetze();
-        if (laeuft || Stillgelegt || (Geschichte.Instanz != null && Geschichte.ImFilm)) return;
+        if (Stillgelegt)
+        {
+            Fuehren(wachen, dt);
+            Fuehren(gebaut, dt);
+            return;
+        }
+        if (laeuft || (Geschichte.Instanz != null && Geschichte.ImFilm)) return;
         Fuehren(wachen, dt);
         Fuehren(gebaut, dt);
         Bauen();
         BossFuehren(dt);
+    }
+
+    void Bestuecken()
+    {
+        if (spieler.position.y < 1000f || raum.parent == null) return;
+        var sieben = raum.parent.Find("Raum_Lager7");
+        if (!lagerSiebenBestueckt && sieben != null && sieben.gameObject.activeInHierarchy)
+        {
+            lagerSiebenBestueckt = true;
+            var frei = new List<Transform>();
+            foreach (Transform t in sieben)
+                if (t.name.StartsWith("Lager7_") && !t.name.EndsWith("Licht")) frei.Add(t);
+            Abstellen(sieben, frei, 14);
+        }
+        if (!Drinnen) return;
+        var halle = raum.Find("Lager_Zentrale");
+        if (!lagerBestueckt && halle != null)
+        {
+            lagerBestueckt = true;
+            var frei = new List<Transform>();
+            foreach (var t in raum.GetComponentsInChildren<AnlageTuer>(true)) frei.Add(t.transform);
+            Abstellen(halle, frei, 10);
+        }
+        if (!gaengeBesetzt)
+        {
+            gaengeBesetzt = true;
+            GaengeBesetzen();
+        }
+    }
+
+    void Abstellen(Transform halle, List<Transform> frei, int anzahl)
+    {
+        var teile = halle.GetComponentsInChildren<Renderer>();
+        if (teile.Length == 0 || vorlagen.Length == 0) return;
+        var grenzen = teile[0].bounds;
+        foreach (var r in teile) grenzen.Encapsulate(r.bounds);
+        Physics.SyncTransforms();
+        const int alles = ~(1 << 2);
+        var seiten = new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.right };
+        var orte = new List<KeyValuePair<Vector3, Vector3>>();
+        for (float x = grenzen.min.x + 2f; x < grenzen.max.x - 2f; x += 2.2f)
+            for (float z = grenzen.min.z + 2f; z < grenzen.max.z - 2f; z += 2.2f)
+            {
+                if (!Physics.Raycast(new Vector3(x, bodenY + 3f, z), Vector3.down, out var boden, 4f, alles, QueryTriggerInteraction.Ignore) || Mathf.Abs(boden.point.y - bodenY) > 0.35f) continue;
+                if (Physics.CheckBox(boden.point + Vector3.up * 1.8f, new Vector3(1.7f, 1.4f, 1.7f), Quaternion.identity, alles, QueryTriggerInteraction.Ignore)) continue;
+                var ort = boden.point;
+                if (frei.Exists(t => new Vector2(t.position.x - ort.x, t.position.z - ort.z).sqrMagnitude < 49f)) continue;
+                var blick = Vector3.zero;
+                float wand = 6f;
+                foreach (var seite in seiten)
+                    if (Physics.Raycast(ort + Vector3.up * 1.2f, seite, out var treffer, wand, alles, QueryTriggerInteraction.Ignore))
+                    {
+                        wand = treffer.distance;
+                        blick = -seite;
+                    }
+                if (blick != Vector3.zero) orte.Add(new KeyValuePair<Vector3, Vector3>(ort, blick));
+            }
+        var zufall = new System.Random(7);
+        for (int i = orte.Count - 1; i > 0; i--)
+        {
+            int k = zufall.Next(i + 1);
+            (orte[i], orte[k]) = (orte[k], orte[i]);
+        }
+        var belegt = new List<Vector3>();
+        foreach (var o in orte)
+        {
+            if (belegt.Count >= anzahl) break;
+            if (belegt.Exists(p => (p - o.Key).sqrMagnitude < 25f)) continue;
+            Abgestellt(vorlagen[belegt.Count % vorlagen.Length], halle, o.Key, Quaternion.LookRotation(o.Value));
+            belegt.Add(o.Key);
+        }
+    }
+
+    static void Abgestellt(GameObject vorlage, Transform eltern, Vector3 ort, Quaternion dreh)
+    {
+        var halter = new GameObject("Abstellen");
+        halter.SetActive(false);
+        var roboter = Instantiate(vorlage, halter.transform);
+        var mech = roboter.GetComponent<MechGang>();
+        if (mech != null && mech.gang != null) mech.gang.localRotation = Quaternion.Euler(16f, 0f, 0f) * mech.gang.localRotation;
+        foreach (var art in new[] { typeof(Waechter), typeof(MechGang), typeof(RoboterWaffe), typeof(EnemyHitReceiver) })
+            foreach (var teil in roboter.GetComponentsInChildren(art, true)) DestroyImmediate(teil);
+        roboter.name = "Abgestellt_" + vorlage.name;
+        roboter.transform.SetParent(eltern, false);
+        roboter.transform.SetPositionAndRotation(ort, dreh);
+        roboter.SetActive(true);
+        var formen = System.Array.FindAll(roboter.GetComponentsInChildren<Renderer>(), r => r is MeshRenderer || r is SkinnedMeshRenderer);
+        float unten = EnemyHitReceiver.TiefsterPunkt(formen);
+        if (formen.Length > 0) roboter.transform.position += Vector3.up * (ort.y - unten);
+        Destroy(halter);
+    }
+
+    void GaengeBesetzen()
+    {
+        var plan = Resources.Load<ZentralePlan>("ZentralePlan");
+        if (plan == null || plan.wachen == null || vorlagen.Length == 0) return;
+        GameObject trooper = null;
+        foreach (var v in FindObjectsByType<WaechterVerwaltung>(FindObjectsSortMode.None))
+            if (v.immerFeindlich) trooper = v.Vorlage("Trooper");
+        for (int i = 0; i < plan.wachen.Length; i++)
+        {
+            var w = Aufstellen(trooper != null && i % 3 != 2 ? trooper : vorlagen[0], plan.wachen[i], Quaternion.Euler(0f, i * 97f, 0f));
+            if (w == null) continue;
+            w.netz = null;
+            w.immerFeindlich = false;
+            wachen.Add(w);
+        }
     }
 
     void Auffangen()
@@ -491,6 +606,7 @@ public class Anlage : MonoBehaviour
         }
         Stillgelegt = true;
         SpielStand.Setze("Zentrale_Aus");
+        Volk.Feiern();
         for (int i = 0; i < meisterLicht.Length; i++) meisterLicht[i].intensity = staerken[i] * 0.4f;
         yield return new WaitForSeconds(1.5f);
         if (g != null)

@@ -15,4 +15,5 @@ public class ZentralePlan : ScriptableObject
     public Vector2 ecke;
     public Vector2 groesse;
     public Ort[] orte;
+    public Vector3[] wachen;
 }

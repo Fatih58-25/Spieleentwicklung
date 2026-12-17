@@ -134,6 +134,56 @@ public static class PlanErzeugen
         Marke("Kern", "M_KernRaum1");
         Marke("Kern", "M_KernRaum2");
 
+        var meiden = new List<KeyValuePair<Vector3, float>>();
+        void Meiden(string marke, float weite)
+        {
+            var t = M(marke);
+            if (t != null) meiden.Add(new KeyValuePair<Vector3, float>(t.position, weite));
+        }
+        Meiden("Anlage_Ankunft", 32f);
+        Meiden("M_Computer1", 9f);
+        Meiden("M_Computer2", 9f);
+        Meiden("M_Boss", 34f);
+        Meiden("M_Meister", 34f);
+        Meiden("M_KernRaum1", 8f);
+        Meiden("M_KernRaum2", 8f);
+        foreach (var t in anlage.raum.GetComponentsInChildren<AnlageTuer>(true)) meiden.Add(new KeyValuePair<Vector3, float>(t.transform.position, 5f));
+        foreach (var p in anlage.wachPlaetze) meiden.Add(new KeyValuePair<Vector3, float>(p.position, 12f));
+
+        int Lauf(int x, int z, int dx, int dz)
+        {
+            int n = 0;
+            while (n < 40)
+            {
+                x += dx;
+                z += dz;
+                if (x < 0 || z < 0 || x >= breit || z >= hoch || !feld[x, z]) break;
+                n++;
+            }
+            return n;
+        }
+        float Flach(Vector3 a, Vector3 b) => new Vector2(a.x - b.x, a.z - b.z).magnitude;
+        var gang = orte.Where(p =>
+        {
+            int x = Mathf.FloorToInt((p.x - minX) / Zelle), z = Mathf.FloorToInt((p.z - minZ) / Zelle);
+            int l = Lauf(x, z, -1, 0), r = Lauf(x, z, 1, 0), u = Lauf(x, z, 0, -1), o = Lauf(x, z, 0, 1);
+            bool quer = l + r >= 6 && l + r <= 18 && Mathf.Abs(l - r) <= 1 && u + o >= 14;
+            bool laengs = u + o >= 6 && u + o <= 18 && Mathf.Abs(u - o) <= 1 && l + r >= 14;
+            return (quer || laengs) && !meiden.Any(m => Flach(m.Key, p) < m.Value);
+        }).ToList();
+        var wachen = new List<Vector3>();
+        var abstand = gang.Select(p => 1000f).ToArray();
+        while (wachen.Count < 18 && gang.Count > 0)
+        {
+            int beste = 0;
+            for (int i = 1; i < gang.Count; i++)
+                if (abstand[i] > abstand[beste]) beste = i;
+            if (abstand[beste] < 14f) break;
+            wachen.Add(gang[beste]);
+            for (int i = 0; i < gang.Count; i++) abstand[i] = Mathf.Min(abstand[i], Flach(gang[i], gang[beste]));
+        }
+        Debug.Log("Spiel: Gangwachen " + wachen.Count + " aus " + gang.Count + " Gangfeldern");
+
         var plan = AssetDatabase.LoadAssetAtPath<ZentralePlan>(Ordner + "/ZentralePlan.asset");
         if (plan == null)
         {
@@ -144,6 +194,7 @@ public static class PlanErzeugen
         plan.ecke = new Vector2(minX, minZ);
         plan.groesse = new Vector2(breit * Zelle, hoch * Zelle);
         plan.orte = liste.ToArray();
+        plan.wachen = wachen.ToArray();
         EditorUtility.SetDirty(plan);
         AssetDatabase.SaveAssets();
         Debug.Log("Spiel: Plan der Zentrale " + bild.width + "x" + bild.height + ", Felder " + orte.Count);

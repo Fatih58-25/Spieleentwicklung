@@ -455,8 +455,18 @@ public class Menschenstadt : MonoBehaviour
         }
         var alt = bewohner != null ? bewohner.netz : roboter != null ? roboter.netz : null;
         var netz = NetzBauen(alt);
-        if (bewohner != null) bewohner.NeuVerteilen(netz, Ersetzt);
-        if (roboter != null) roboter.NeuVerteilen(netz, Ersetzt);
+        if (bewohner != null)
+        {
+            bewohner.NeuVerteilen(netz, Ersetzt);
+            bewohner.gruppenNah = 16;
+            Volk.Spazieren(netz, bewohner, 48);
+        }
+        if (roboter != null)
+        {
+            roboter.NeuVerteilen(netz, Ersetzt);
+            roboter.Verstaerken(16);
+            roboter.inDerNaehe = 8;
+        }
         KarteZeichnen();
     }
 

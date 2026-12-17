@@ -1522,6 +1522,36 @@ public class Geschichte : MonoBehaviour
         if (schritt == Schritt.Schluessel) redeZone.Aktiv = true;
     }
 
+    bool gratuliert, begruesst;
+
+    void Gratulation()
+    {
+        if (imFilm || laeuftSzene || rurik == null) return;
+        var ort = rurik.transform.position;
+        if (!Nah(ort, 40f)) { begruesst = false; return; }
+        if (begruesst || !Nah(ort, 7f) || buccaneerGruppe == null || !buccaneerGruppe.activeInHierarchy) return;
+        begruesst = true;
+        if (!gratuliert) StartCoroutine(Glueckwunsch());
+        else gespraech.Zuruf(MeisterName, "Dein Opa wäre stolz auf dich. Habt vielen Dank, {name}!", 5f);
+    }
+
+    IEnumerator Glueckwunsch()
+    {
+        gratuliert = true;
+        laeuftSzene = true;
+        FilmStart(true);
+        rurik.Blicke(spieler.position);
+        sela.Blicke(spieler.position);
+        yield return Sagt(rurik, MeisterName, "{name}! Du hast es wirklich geschafft. Die Maschinen stehen still.");
+        sela.Lache(3f);
+        yield return Sagt(sela, FrauName, "Alle Buccaneers feiern mit dir. Herzlichen Glückwunsch!");
+        yield return Sagt(rurik, MeisterName, "Dein Opa wäre stolz auf dich.");
+        rurik.Lache(3f);
+        yield return Sagt(rurik, MeisterName, "Habt vielen Dank, {name}!");
+        FilmEnde();
+        laeuftSzene = false;
+    }
+
     IEnumerator Rueckkehr()
     {
         laeuftSzene = true;
@@ -1657,6 +1687,7 @@ public class Geschichte : MonoBehaviour
             if (Tasten.Gedrueckt(Tasten.Aktion.Interagieren) || k.spaceKey.wasPressedThisFrame || zeigtSkizze && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) overlayZu = true;
         }
         if (!Bereit || Time.timeScale <= 0f) return;
+        if (Anlage.Stillgelegt) Gratulation();
         if (ich && !imFilm)
         {
             if (spieler.position.y < 400f) IchAus();

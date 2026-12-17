@@ -48,6 +48,50 @@ public class WaechterVerwaltung : MonoBehaviour
             foreach (var r in rebellen) r.figur.Verstecken(true);
         aufstand = Time.time + Random.Range(10f, 25f);
         VorlagenBauen();
+        if (immerFeindlich)
+        {
+            Verstaerken(45);
+            inDerNaehe = 12;
+        }
+    }
+
+    public GameObject Vorlage(string art) => vorlagen.TryGetValue(art, out var v) ? v : null;
+
+    public void Verstaerken(int anzahl)
+    {
+        if (eintraege == null || netz == null || netz.punkte.Length == 0) return;
+        var figuren = new List<Waechter>(waechter);
+        var liste = new List<Eintrag>(eintraege);
+        var muster = System.Array.FindAll(eintraege, e => e != null);
+        if (muster.Length == 0) return;
+        var orte = new List<Vector3>();
+        foreach (var w in waechter)
+            if (w != null) orte.Add(w.transform.position);
+        for (int versuch = 0, neu = 0; neu < anzahl && versuch < anzahl * 40; versuch++)
+        {
+            var ort = netz.punkte[Random.Range(0, netz.punkte.Length)];
+            if (immerFeindlich && Friedenszone.Gilt(ort) || orte.Exists(o => Flach(o, ort) < 22f)) continue;
+            var m = muster[neu % muster.Length];
+            if (!vorlagen.TryGetValue(m.art, out var vorlage) || vorlage == null) continue;
+            var go = Instantiate(vorlage, m.eltern, false);
+            go.name = m.art + "_" + (++zaehler + 100);
+            go.transform.SetPositionAndRotation(ort, Quaternion.Euler(0f, Random.value * 360f, 0f));
+            go.SetActive(true);
+            var w = go.GetComponentInChildren<Waechter>();
+            if (w == null)
+            {
+                Destroy(go);
+                continue;
+            }
+            w.netz = netz;
+            w.immerFeindlich = immerFeindlich;
+            figuren.Add(w);
+            liste.Add(new Eintrag { art = m.art, heimat = ort, eltern = m.eltern });
+            orte.Add(ort);
+            neu++;
+        }
+        waechter = figuren.ToArray();
+        eintraege = liste.ToArray();
     }
 
     public void NeuVerteilen(WegNetz neu, System.Func<Vector3, bool> ersetzt)
